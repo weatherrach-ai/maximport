@@ -1,0 +1,32 @@
+name: Update outage graphics
+on:
+  schedule:
+    - cron: '4-59/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['outages/**', '.github/workflows/outages.yml']
+permissions:
+  contents: write
+concurrency:
+  group: outages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow
+      - run: python outages/make_graphics.py /tmp/live
+      - name: Put the pictures on the live branch (always one commit, so the repo stays small)
+        run: |
+          cd /tmp/live
+          git init -q -b live
+          git config user.name "outage-updater"
+          git config user.email "actions@github.com"
+          git add outages-county.jpg outages-town.jpg
+          git commit -qm "Outage graphics"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
