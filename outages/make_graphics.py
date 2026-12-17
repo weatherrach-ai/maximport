@@ -16,7 +16,7 @@ UI_TOWNS = ['ANSONIA','BRIDGEPORT','DERBY','EAST HAVEN','EASTON','FAIRFIELD','HA
 RAMP = ['#E8EEF6', '#BDE3FB', '#59C8FF', '#285DA3', '#022E67']
 NODATA, NAVY, WHITE, LIGHT = '#A3B1CB', '#022E67', '#FFFFFF', '#59C8FF'
 BREAKS = {'county': [1, 500, 2500, 10000], 'town': [1, 50, 250, 1000]}
-COUNTY_FIT = {'TOLLAND': 112, 'MIDDLESEX': 128, 'FAIRFIELD': 128, 'WINDHAM': 130}
+COUNTY_FIT = {'TOLLAND': 102, 'MIDDLESEX': 118, 'FAIRFIELD': 128, 'WINDHAM': 130}
 GEO = json.loads((A / 'geo.json').read_text())
 
 
@@ -122,7 +122,7 @@ def graphic(kind, T, total, when, with_ui):
         for n, (x, y) in GEO['county_label'].items():
             c = ink(tier(C.get(n, 0), kind))
             write(im, 'cname', [n], X + x, Y + y - 20, c)
-            write(im, 'ccount', f'{C.get(n, 0):,}', X + x, Y + y + 17, c, fit=COUNTY_FIT.get(n, 180))
+            write(im, 'ccount', f'{C.get(n, 0):,}', X + x + (4 if n == 'TOLLAND' else 0), Y + y + 17, c, fit=COUNTY_FIT.get(n, 180))
     else:
         pins = [GEO['towns'][n]['c'] for n, _ in top]
         for n, (x, y) in GEO['cities'].items():
