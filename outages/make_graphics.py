@@ -121,7 +121,7 @@ def graphic(kind, T, total, when, with_ui):
     if kind == 'county':
         for n, (x, y) in GEO['county_label'].items():
             c = ink(tier(C.get(n, 0), kind))
-            write(im, 'cname', [n], X + x, Y + y - 20, c)
+            write(im, 'cname', [n], X + x, Y + y - 20, c, fit=106 if n == 'MIDDLESEX' else None)
             write(im, 'ccount', f'{C.get(n, 0):,}', X + x + (4 if n == 'TOLLAND' else 0), Y + y + 17, c, fit=COUNTY_FIT.get(n, 180))
     else:
         pins = [GEO['towns'][n]['c'] for n, _ in top]
