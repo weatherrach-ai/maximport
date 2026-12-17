@@ -1,0 +1,12 @@
+name: probe
+on: {push: {branches: [probe-ui]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          curl -sS -m 30 -o ui.html -w "UI %{http_code} %{size_download}\n" https://portal.uinet.com/outages/list/ || true
+          head -c 6000 ui.html || true
+          echo; grep -o 'NEW HAVEN' ui.html | head -2 || true
+          curl -sS --compressed -m 30 -w "\nEV %{http_code}\n" https://outagemap.eversource.com/resources/data/external/interval_generation_data/metadata.json || true
