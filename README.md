@@ -15,6 +15,7 @@ Finished FOX61 Weather Impact graphics for TruVu Max. Each address below always 
   3. Press **Commit changes**. The graphics rebuild in about a minute.
 - UI numbers more than 1 hour old are ignored. The graphics then say **EVERSOURCE ONLY** and the UI area turns gray on the town map.
 - If Eversource's data stops updating, the last picture stays up. Always check the AS OF time.
+- When more than **50,000** customers are out, the same addresses switch to the red **Weather Impact Alert** look. They switch back at 50,000 or fewer. The number is `ALERT_OVER` in `outages/make_graphics.py`.
 - Towns with their own electric company (Norwich, Wallingford and others) are not covered.
 
 To update right now: **Actions > Update outage graphics > Run workflow**. To stop it: **Actions > Update outage graphics > ... > Disable workflow**.

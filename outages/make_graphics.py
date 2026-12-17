@@ -16,6 +16,11 @@ UI_TOWNS = ['ANSONIA','BRIDGEPORT','DERBY','EAST HAVEN','EASTON','FAIRFIELD','HA
 RAMP = ['#E8EEF6', '#BDE3FB', '#59C8FF', '#285DA3', '#022E67']
 NODATA, NAVY, WHITE, LIGHT = '#A3B1CB', '#022E67', '#FFFFFF', '#59C8FF'
 BREAKS = {'county': [1, 500, 2500, 10000], 'town': [1, 50, 250, 1000]}
+# Over this many customers out, the red WEATHER IMPACT ALERT look is used
+ALERT_OVER = 50_000
+ALERT_RAMP = ['#E8EEF6', '#BDE3FB', '#59C8FF', '#285DA3', '#FFD83A', '#D71B32']
+ALERT_BREAKS = {'county': [1, 500, 2500, 5000, 10000], 'town': [1, 50, 250, 1000, 2500]}
+ALERT_NODATA = '#6F7C92'
 COUNTY_FIT = {'TOLLAND': 102, 'MIDDLESEX': 118, 'FAIRFIELD': 128, 'WINDHAM': 130}
 GEO = json.loads((A / 'geo.json').read_text())
 
@@ -95,12 +100,16 @@ def write(im, style, parts, x, y, color, align='c', gap=0, fit=None):
     return w
 
 
-def tier(v, m): return sum(v >= b for b in BREAKS[m])
-def ink(t): return WHITE if t >= 3 else NAVY
+def shade(v, kind, alert):
+    """Fill color and readable text color for a count."""
+    ramp, breaks = (ALERT_RAMP, ALERT_BREAKS) if alert else (RAMP, BREAKS)
+    fill = ramp[sum(v >= b for b in breaks[kind])]
+    return fill, WHITE if fill in ('#285DA3', '#022E67', '#D71B32') else NAVY
 
 
 def graphic(kind, T, total, when, with_ui):
-    im = Image.open(A / f"base_{kind}_{'all' if with_ui else 'ev'}.png").convert('RGB')
+    alert = total > ALERT_OVER
+    im = Image.open(A / f"{'alert' if alert else 'base'}_{kind}_{'all' if with_ui else 'ev'}.png").convert('RGB')
     X, Y = 82, 200
     C = {}
     for n, v in T.items():
@@ -110,17 +119,17 @@ def graphic(kind, T, total, when, with_ui):
     shift = lambda ring: [(x + X, y + Y) for x, y in ring]
     if kind == 'county':
         for n, rings in GEO['counties'].items():
-            for r in rings: d.polygon(shift(r), fill=RAMP[tier(C.get(n, 0), kind)])
+            for r in rings: d.polygon(shift(r), fill=shade(C.get(n, 0), kind, alert)[0])
     else:
         for n, t in GEO['towns'].items():
             v = T.get(n, 0)
             hide = not with_ui and n in UI_TOWNS and v == 0
-            for r in t['rings']: d.polygon(shift(r), fill=NODATA if hide else RAMP[tier(v, kind)])
+            for r in t['rings']: d.polygon(shift(r), fill=(ALERT_NODATA if alert else NODATA) if hide else shade(v, kind, alert)[0])
     over = Image.open(A / f'over_{kind}.png').convert('RGBA')
     im.paste(over, (X, Y), over)
     if kind == 'county':
         for n, (x, y) in GEO['county_label'].items():
-            c = ink(tier(C.get(n, 0), kind))
+            c = shade(C.get(n, 0), kind, alert)[1]
             write(im, 'cname', [n], X + x, Y + y - 20, c, fit=106 if n == 'MIDDLESEX' else None)
             write(im, 'ccount', f'{C.get(n, 0):,}', X + x + (4 if n == 'TOLLAND' else 0), Y + y + 17, c, fit=COUNTY_FIT.get(n, 180))
     else:
@@ -158,13 +167,15 @@ def graphic(kind, T, total, when, with_ui):
     write(im, 'lab2', [l2], x + nw + 36, PY + 96, LIGHT, 'l')
     d = ImageDraw.Draw(im)
     for i, (n, v) in enumerate(top):
-        y0 = PY + 198 + i * 86; x0 = PX + 20; t = tier(v, 'town')
+        y0 = PY + 198 + i * 86; x0 = PX + 20
+        # the list matches the map key on the town map; on the county map it is one plain color
+        fill, text = shade(v, 'town', alert) if kind == 'town' else ('#285DA3', WHITE)
         d.rectangle((x0, y0, x0 + 671, y0 + 75), fill=RAMP[0])
         d.rectangle((x0, y0, x0 + 71, y0 + 75), fill=NAVY)
-        d.rectangle((x0 + 472, y0, x0 + 671, y0 + 75), fill=RAMP[t])
+        d.rectangle((x0 + 472, y0, x0 + 671, y0 + 75), fill=fill)
         write(im, 'rank', [str(i + 1)], x0 + 36, y0 + 38, WHITE)
         write(im, 'name', [n], x0 + 94, y0 + 38, NAVY, 'l', fit=366)
-        write(im, 'val', f'{v:,}', x0 + 572, y0 + 38, ink(t), fit=184)
+        write(im, 'val', f'{v:,}', x0 + 572, y0 + 38, text, fit=184)
     if not top:
         write(im, 'lab1', ['NO OUTAGES REPORTED'], PX + 356, PY + 400, NAVY)
     x = PX + 20
