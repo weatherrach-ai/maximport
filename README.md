@@ -11,7 +11,7 @@ Finished FOX61 Weather Impact graphics for TruVu Max. Each address below always 
 | Christmas outlook, full screen | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/christmas/full-screen.jpg |
 | Christmas outlook, feed (1080 x 1350) | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/christmas/feed.jpg |
 
-The Christmas outlook was made Dec 17, 2026 and does not update by itself. Data: ECMWF, NOAA, Environment Canada, modified.
+The Christmas outlook was updated Dec 21, 2026 and does not update by itself. Data: ECMWF, NOAA, Environment Canada, modified.
 
 ## How the outage graphics update
 - **Eversource** loads by itself. The job is set for every 10 minutes, but GitHub can run it late.
