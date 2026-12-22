@@ -12,6 +12,7 @@ API = 'https://api.water.noaa.gov/nwps/v1/gauges/'
 PAST = dt.timedelta(hours=36)            # how much observed history to show
 OBS_MAX_AGE = dt.timedelta(hours=6)      # older readings: keep the last picture
 NAVY, BLUE, LIGHT, PALE, GRAY, WHITE = '#022E67', '#285DA3', '#59C8FF', '#E8EEF6', '#A3B1CB', '#FFFFFF'
+RED = '#D71B32'                          # alert look: used when any flooding is happening or forecast
 X0, X1, Y0, Y1 = 180, 1512, 285, 705     # chart box
 LET = json.loads((A / 'letters.json').read_text())
 SHEET = {k: Image.open(A / f'{k}.png').convert('L') for k in LET['styles']}
@@ -93,7 +94,9 @@ def graphic(r, info, flow, now):
     X = lambda t: X0 + (X1 - X0) * (t - t0).total_seconds() / (t1 - t0).total_seconds()
     Y = lambda v: Y1 - (Y1 - Y0) * (v - lo) / (hi - lo)
 
-    im = Image.open(A / 'base.png').convert('RGB')
+    alert = high >= stages['minor']
+    zone, line = ('#FBDDE1', RED) if alert else ('#D3EFFF', LIGHT)
+    im = Image.open(A / ('base_alert.png' if alert else 'base.png')).convert('RGB')
     write(im, 'title', r['river'], 1213, 79, NAVY)
     write(im, 'sub', r['place'], 1213, 140, BLUE)
     d = ImageDraw.Draw(im)
@@ -121,7 +124,7 @@ def graphic(r, info, flow, now):
     big = im.crop((ox, oy, ox + W, oy + H)).resize((W * K, H * K))
     g = ImageDraw.Draw(big)
     P = lambda x, y: ((x - ox) * K, (y - oy) * K)
-    g.rectangle((*P(X0, Y0 - 29), *P(X1, Y(stages['minor']))), fill='#D3EFFF')     # flood zone
+    g.rectangle((*P(X0, Y0 - 29), *P(X1, Y(stages['minor']))), fill=zone)     # flood zone
     v = lo
     while v <= hi:
         g.line((*P(X0, Y(v)), *P(X1, Y(v))), fill='#D0D9E6', width=2 * K); v += step
@@ -130,7 +133,7 @@ def graphic(r, info, flow, now):
         g.line((*P(X(day), Y0 - 29), *P(X(day), Y1)), fill=GRAY, width=2 * K); day += dt.timedelta(days=1)
     shown = {k: s for k, s in stages.items() if s <= hi}
     for s in shown.values():
-        g.line((*P(X0, Y(s)), *P(X1, Y(s))), fill=LIGHT, width=5 * K)
+        g.line((*P(X0, Y(s)), *P(X1, Y(s))), fill=line, width=5 * K)
     g.line((*P(X0, Y1), *P(X1, Y1)), fill=NAVY, width=3 * K)
 
     def path(pts, col, w):
@@ -171,7 +174,8 @@ def graphic(r, info, flow, now):
     for i in range(len(ys) - 2, -1, -1):
         ys[i] = max(ys[i], ys[i + 1] + 50)
     for y, (_, k, s) in zip(ys, tags):
-        d.rectangle((X1 + 24, y - 22, 1812, y + 22), fill={'minor': LIGHT, 'moderate': BLUE, 'major': NAVY}[k])
+        d.rectangle((X1 + 24, y - 22, 1812, y + 22), fill=({'minor': '#F4A3AD', 'moderate': RED, 'major': '#8E0F20'} if alert else
+                                                   {'minor': LIGHT, 'moderate': BLUE, 'major': NAVY})[k])
         write(im, 'tag', f'{k.upper()} {ft(s)} FT', (X1 + 24 + 1812) / 2, y, NAVY if k == 'minor' else WHITE)
     # number labels on the two dots
     for i, (t, v, c) in enumerate(marks):
@@ -198,11 +202,13 @@ def graphic(r, info, flow, now):
     cells = [(300, 'LATEST LEVEL', f'{v_obs:.1f} FT', clock(t_obs))]
     cells.append((775, 'FORECAST HIGH', f'{peak:.1f} FT', ('STILL RISING ' if rising else '') + clock(peak_t)) if fc else (775, 'FORECAST', 'NONE', 'NOT ISSUED BY NWS'))
     cells.append((1400, head, big_t, last))
+    if alert:   # red box behind the flooding words
+        d.rectangle((1020, 781, 1812, 909), fill=RED)
     for x, a, b, c in cells:
-        write(im, 'small', a, x, 796, LIGHT)
+        write(im, 'small', a, x, 796, WHITE if alert and x == 1400 else LIGHT)
         write(im, 'big', b, x, 844, WHITE)
-        write(im, 'small', c, x, 893, WHITE)
-    for x in (530, 1020):
+        write(im, 'small', c, x, 890, WHITE)
+    for x in ((530,) if alert else (530, 1020)):
         d.rectangle((x, 790, x + 2, 901), fill=BLUE)
     return im, f"{r['file']}: {v_obs:.1f} ft at {clock(t_obs)}, high {peak}, {big_t}"
 

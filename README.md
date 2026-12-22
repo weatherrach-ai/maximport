@@ -47,6 +47,7 @@ To update right now: **Actions > Update outage graphics > Run workflow**. To sto
 - Levels, forecasts and flood stages load by themselves from NOAA. Solid line: what has been measured. Dotted line: the National Weather Service forecast.
 - The job is set for 23 minutes past each hour, but GitHub can run it late or skip an hour. Always check the time under LATEST LEVEL.
 - NWS forecasts stop after 2 to 3 days. When a river is still climbing at that point, the graph says **STILL RISING**, and the real crest may be higher.
+- When minor or worse flooding is forecast or happening, that river's graph switches to the red **Weather Impact Alert** look at the same address. It switches back when neither is true.
 - If a gauge goes down, its last picture stays up and the others keep updating.
 - To add a river, add a line to `rivers/rivers.json` with its gauge code from [water.noaa.gov](https://water.noaa.gov).
 
