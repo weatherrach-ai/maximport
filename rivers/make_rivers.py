@@ -11,9 +11,11 @@ ET = ZoneInfo('America/New_York')
 API = 'https://api.water.noaa.gov/nwps/v1/gauges/'
 PAST = dt.timedelta(hours=36)            # how much observed history to show
 OBS_MAX_AGE = dt.timedelta(hours=6)      # older readings: keep the last picture
-NAVY, BLUE, LIGHT, PALE, GRAY, WHITE = '#022E67', '#285DA3', '#59C8FF', '#E8EEF6', '#A3B1CB', '#FFFFFF'
+NAVY, BLUE, WHITE, GRID = '#022E67', '#1C74D0', '#FFFFFF', '#C9D3E2'
 RED = '#D71B32'                          # alert look: used when any flooding is happening or forecast
-X0, X1, Y0, Y1 = 180, 1512, 285, 705     # chart box
+# stage: (line and tag, tag lettering, pale band)
+STAGE = {'minor': ('#FFD83A', NAVY, '#FFF6D0'), 'moderate': ('#F68B1F', NAVY, '#FDE3CB'), 'major': (RED, WHITE, '#F6CDD2')}
+X0, X1, Y0, Y1 = 186, 1262, 220, 722     # chart box; everything right of x=1300 stays open for the presenter
 LET = json.loads((A / 'letters.json').read_text())
 SHEET = {k: Image.open(A / f'{k}.png').convert('L') for k in LET['styles']}
 
@@ -79,138 +81,165 @@ def graphic(r, info, flow, now):
     peak_t, peak = max(fc, key=lambda p: p[1]) if fc else (None, None)
     high = max(v_obs, peak or v_obs)
 
-    # vertical scale: always shows flood stage, and the next stage up once flooding is expected
+    rising = bool(fc) and peak_t == fc[-1][0] and peak > (fc[-2][1] if len(fc) > 1 else v_obs)
+
+    # which stages to show: minor always, and the next one up once flooding is expected
     vals = [v for _, v in obs + fc]
-    top = max(vals + [stages['minor']])
-    for lo, hi in (('minor', 'moderate'), ('moderate', 'major')):
-        if high >= stages.get(lo, 1e9) and hi in stages:
-            top = max(top, stages[hi])
-    lo = min(vals)
-    step = next(s for s in (1, 2, 5, 10) if (top - lo) / s <= 6)
-    lo = math.floor(lo / step) * step
-    if min(vals) - lo < .1 * step and lo > 0:
+    need = [stages['minor']]
+    for a, b in (('minor', 'moderate'), ('moderate', 'major')):
+        if high >= stages.get(a, 1e9) and b in stages:
+            need.append(stages[b])
+    step = next(k for k in (1, 2, 5, 10, 20) if (max(vals + need) - min(vals)) / k <= 5)
+    lo = math.floor(min(vals) / step) * step
+    if min(vals) - lo < .15 * step and lo > 0:
         lo -= step
-    hi = top + (top - lo) * .09
+    # leave room above the top stage for its tag, and above the peak for its number box
+    span = Y1 - Y0
+    hi = max(lo + (max(need) - lo) * span / (span - 62), lo + (max(vals) - lo) * span / (span - 150))
     X = lambda t: X0 + (X1 - X0) * (t - t0).total_seconds() / (t1 - t0).total_seconds()
     Y = lambda v: Y1 - (Y1 - Y0) * (v - lo) / (hi - lo)
-
+    shown = {k: v for k, v in stages.items() if Y(v) - 56 >= Y0}
     alert = high >= stages['minor']
-    zone, line = ('#FBDDE1', RED) if alert else ('#D3EFFF', LIGHT)
+
     im = Image.open(A / ('base_alert.png' if alert else 'base.png')).convert('RGB')
-    write(im, 'title', r['river'], 1213, 79, NAVY)
-    write(im, 'sub', r['place'], 1213, 140, BLUE)
-    d = ImageDraw.Draw(im)
-    # day header
-    d.rectangle((82, 196, 1825, 255), fill=NAVY)
-    day = t0.replace(hour=0, minute=0, second=0, microsecond=0)
-    n = 0
-    while day < t1:
-        nxt = (day + dt.timedelta(days=1)).replace(hour=0)
-        a, b = max(X0, X(day)), min(X1, X(nxt))
-        d.rectangle((a, 196, b, 255), fill=NAVY if n % 2 else BLUE)
-        for s in (f'{day:%A} {day.month}/{day.day}'.upper(), f'{day:%a} {day.month}/{day.day}'.upper(), f'{day:%a}'.upper()):
-            if width('day', s) < b - a - 16:
-                write(im, 'day', s, (a + b) / 2, 226, WHITE)
-                break
-        noon = day.replace(hour=12)
-        if t0 <= noon <= t1 and X0 + 45 < X(noon) < X1 - 45:
-            d.line((X(noon), Y1, X(noon), Y1 + 10), fill=GRAY, width=3)
-            write(im, 'axis', 'NOON', X(noon), Y1 + 32, BLUE)
-        day = nxt; n += 1
+    write(im, 'title', r['river'], 1213, 77, NAVY)
+    write(im, 'sub', r['place'], 1213, 141, NAVY)
 
     # chart art, drawn at 3x and scaled down so lines are smooth
     K = 3
-    ox, oy, W, H = 82, 256, 1744, 460
+    ox, oy, W, H = 82, 200, 1216, 540
     big = im.crop((ox, oy, ox + W, oy + H)).resize((W * K, H * K))
     g = ImageDraw.Draw(big)
     P = lambda x, y: ((x - ox) * K, (y - oy) * K)
-    g.rectangle((*P(X0, Y0 - 29), *P(X1, Y(stages['minor']))), fill=zone)     # flood zone
+    order = sorted(shown, key=shown.get)
+    for k in order:
+        g.rectangle((*P(X0, Y0), *P(X1, Y(shown[k]))), fill=STAGE[k][2])
+    pts_o = [P(X(t), Y(v)) for t, v in obs]
+    pts_f = [P(X(t), Y(v)) for t, v in [(t_obs, v_obs)] + fc]
+    shade = Image.new('L', big.size)
+    sd = ImageDraw.Draw(shade)
+    base = P(0, Y1)[1]
+    if fc:
+        sd.polygon(pts_f + [(pts_f[-1][0], base), (pts_f[0][0], base)], fill=50)
+    sd.polygon(pts_o + [(pts_o[-1][0], base), (pts_o[0][0], base)], fill=105)
+    big.paste(Image.new('RGB', big.size, BLUE), (0, 0), shade)
     v = lo
-    while v <= hi:
-        g.line((*P(X0, Y(v)), *P(X1, Y(v))), fill='#D0D9E6', width=2 * K); v += step
-    day = t0.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)
+    while Y(v) >= Y0:
+        g.line((*P(X0, Y(v)), *P(X1, Y(v))), fill=GRID, width=2 * K); v += step
+    midnight = t0.replace(hour=0, minute=0, second=0, microsecond=0)
+    day = midnight + dt.timedelta(days=1)
     while day < t1:
-        g.line((*P(X(day), Y0 - 29), *P(X(day), Y1)), fill=GRAY, width=2 * K); day += dt.timedelta(days=1)
-    shown = {k: s for k, s in stages.items() if s <= hi}
-    for s in shown.values():
-        g.line((*P(X0, Y(s)), *P(X1, Y(s))), fill=line, width=5 * K)
-    g.line((*P(X0, Y1), *P(X1, Y1)), fill=NAVY, width=3 * K)
+        g.line((*P(X(day), Y0), *P(X(day), Y1)), fill=GRID, width=2 * K); day += dt.timedelta(days=1)
+    for k in order:
+        g.line((*P(X0, Y(shown[k])), *P(X1, Y(shown[k]))), fill=STAGE[k][0], width=6 * K)
+    g.line((*P(X0, Y1), *P(X1, Y1)), fill=NAVY, width=4 * K)
 
-    def path(pts, col, w):
-        q = [P(X(t), Y(v)) for t, v in pts]
+    def stroke(q, w, col):
         g.line(q, fill=col, width=w * K, joint='curve')
         for x, y in (q[0], q[-1]):
             g.ellipse((x - w * K / 2, y - w * K / 2, x + w * K / 2, y + w * K / 2), fill=col)
 
-    def dots(pts, col, radius, gap):
-        q = [(X(t), Y(v)) for t, v in pts]; left = gap
+    def dashes(q, on, off, w, col):
+        on, off = on * K, off * K
+        cut, pos, drawing = [q[0]], 0, True
         for (ax, ay), (bx, by) in zip(q, q[1:]):
-            L = math.hypot(bx - ax, by - ay); s = left
-            while s <= L:
-                x, y = P(ax + (bx - ax) * s / L, ay + (by - ay) * s / L)
-                g.ellipse((x - radius * K, y - radius * K, x + radius * K, y + radius * K), fill=col); s += gap
-            left = s - L
+            L = math.hypot(bx - ax, by - ay); s = 0
+            while L and pos + (L - s) >= (on if drawing else off):
+                s += (on if drawing else off) - pos
+                c = (ax + (bx - ax) * s / L, ay + (by - ay) * s / L)
+                if drawing:
+                    stroke(cut + [c], w, col)
+                cut, pos, drawing = [c], 0, not drawing
+            pos += L - s; cut.append((bx, by))
+        if drawing and len(cut) > 1:
+            stroke(cut, w, col)
 
-    path(obs, NAVY, 9)
     if fc:
-        dots([(t_obs, v_obs)] + fc, BLUE, 5.5, 19)
-    marks = [(t_obs, v_obs, NAVY)] + ([(peak_t, peak, BLUE)] if fc else [])
-    for t, v, c in marks:
+        dashes(pts_f, 20, 19, 10, BLUE)
+    stroke(pts_o, 12, NAVY)
+    marks = [(t_obs, v_obs, NAVY, f'NOW {v_obs:.1f} FT', f"AT {clock(t_obs)[:-4]}")]
+    if fc:
+        marks.append((peak_t, peak, BLUE, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'CREST ') + clock(peak_t)))
+    for t, v, c, *_ in marks:
         x, y = P(X(t), Y(v))
-        for rad, col in ((17, WHITE), (13, c)):
+        for rad, col in ((21, WHITE), (16, c)):
             g.ellipse((x - rad * K, y - rad * K, x + rad * K, y + rad * K), fill=col)
     im.paste(big.resize((W, H), Image.LANCZOS), (ox, oy))
     d = ImageDraw.Draw(im)
 
     v = lo
-    while v <= hi:
+    while Y(v) >= Y0 + 16:
         write(im, 'axis', ft(v), X0 - 18, Y(v), NAVY, 'r'); v += step
-    # stage tags at right, pushed apart when close together
-    tags = sorted(((Y(s), k, s) for k, s in shown.items()), reverse=True)
-    ys = [t[0] for t in tags]
-    for i in range(1, len(ys)):
-        ys[i] = min(ys[i], ys[i - 1] - 50)
-    ys[-1] = max(ys[-1], 284)            # stay below the day header
-    for i in range(len(ys) - 2, -1, -1):
-        ys[i] = max(ys[i], ys[i + 1] + 50)
-    for y, (_, k, s) in zip(ys, tags):
-        d.rectangle((X1 + 24, y - 22, 1812, y + 22), fill=({'minor': '#F4A3AD', 'moderate': RED, 'major': '#8E0F20'} if alert else
-                                                   {'minor': LIGHT, 'moderate': BLUE, 'major': NAVY})[k])
-        write(im, 'tag', f'{k.upper()} {ft(s)} FT', (X1 + 24 + 1812) / 2, y, NAVY if k == 'minor' else WHITE)
-    # number labels on the two dots
-    for i, (t, v, c) in enumerate(marks):
-        s = f'{v:.1f} FT'; w = width('day', s)
-        x = min(max(X(t), X0 + w / 2 + 14), X1 - w / 2 - 12)
-        y = Y(v) - 42
-        if y < Y0 - 5: y = Y(v) + 42
-        d.rectangle((x - w / 2 - 10, y - 20, x + w / 2 + 10, y + 20), fill=c)
-        write(im, 'day', s, x, y, WHITE)
+    # day names, only where the day has room
+    day = midnight
+    while day < t1:
+        a, b = max(X0, X(day)), min(X1, X(day + dt.timedelta(days=1)))
+        s = f'{day:%a}'.upper()
+        if width('day', s) + 10 < b - a:
+            write(im, 'day', s, (a + b) / 2, Y1 + 42, NAVY)
+        day += dt.timedelta(days=1)
 
-    # bottom strip
+    # stage tags sit on their lines at the left; when two lines are close the next tag moves right
+    taken, tags = [], []
+    def draw_tag(box, s, k):
+        d.rectangle(box, fill=STAGE[k][0])
+        write(im, 'tag', s, (box[0] + box[2]) / 2, box[1] + 27, STAGE[k][1])
+    hits = lambda b, o: b[0] < o[2] and b[2] > o[0] and b[1] < o[3] and b[3] > o[1]
+    for k in order:
+        s = f'{k.upper()} {ft(shown[k])} FT'
+        w, y, x = width('tag', s) + 28, Y(shown[k]), X0
+        while any(hits((x, y - 52, x + w, y), o) for o in taken):
+            x = max(o[2] for o in taken if hits((x, y - 52, x + w, y), o)) + 8
+        box = (x, y - 52, x + w, y + 2)
+        draw_tag(box, s, k)
+        tags.append((box, s, k))
+        taken.append(box)
+
+    # number boxes: the spot that covers the least of the line, tags and dots
+    line = [(x / K + ox, y / K + oy) for x, y in pts_o + pts_f]
+    line = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for a, b in zip(line, line[1:])
+            for n in [max(1, round(math.dist(a, b) / 6))] for i in range(n)]
+    for t, v, c, s1, s2 in reversed(marks):
+        w = max(width('num', s1), width('when', s2)) + 36; h = 112
+        cx, cy = X(t), Y(v)
+        best = None
+        for x in range(X0 + 8, int(X1 - w) + 25, 12):
+            for y in range(Y0 - 4, Y1 - h - 6, 12):
+                b = (x, y, x + w, y + h)
+                gap = math.hypot(max(b[0] - cx, 0, cx - b[2]), max(b[1] - cy, 0, cy - b[3]))
+                if gap < 24:
+                    continue
+                cost = gap + .12 * abs(x + w / 2 - cx) + (12 if y > cy else 0)
+                cost += 5000 * sum(hits(b, o) for o in taken)
+                cost += 5000 * any(hits(b, (X(m[0]) - 24, Y(m[1]) - 24, X(m[0]) + 24, Y(m[1]) + 24)) for m in marks)
+                cost += 40 * sum(b[0] - 10 < px < b[2] + 10 and b[1] - 10 < py < b[3] + 10 for px, py in line)
+                if best is None or cost < best[0]:
+                    best = (cost, b, gap)
+        b = best[1]
+        if best[2] > 60:   # far from its dot: join them with a line
+            ex, ey = min(max(cx, b[0]), b[2]), min(max(cy, b[1]), b[3])
+            k = 20 / best[2]
+            d.line((cx + (ex - cx) * k, cy + (ey - cy) * k, ex, ey), fill=c, width=5)
+            for tag in tags:   # keep the stage names readable
+                draw_tag(*tag)
+        d.rectangle(b, fill=c, outline=WHITE, width=4)
+        write(im, 'num', s1, (b[0] + b[2]) / 2, b[1] + 41, WHITE)
+        write(im, 'when', s2, (b[0] + b[2]) / 2, b[1] + 88, WHITE)
+        taken.append(b)
+
+    # one headline under the chart
     cat = lambda v: next((k.upper() for k in ('major', 'moderate', 'minor') if v >= stages.get(k, 1e9)), None)
     now_c, fc_c = cat(v_obs), cat(peak) if fc else None
-    order = [None, 'MINOR', 'MODERATE', 'MAJOR']
-    if order.index(fc_c) > order.index(now_c):
-        head, big_t = 'FORECAST', f'{fc_c} FLOODING'
+    rank = [None, 'MINOR', 'MODERATE', 'MAJOR'].index
+    if rank(fc_c) > rank(now_c):
+        head = f'{fc_c} FLOODING FORECAST'
     elif now_c:
-        head, big_t = 'HAPPENING NOW', f'{now_c} FLOODING'
+        head = f'{now_c} FLOODING NOW'
     else:
-        head, big_t = ('FORECAST' if fc else 'RIGHT NOW'), 'NO FLOODING'
-    # NWS forecasts stop after 2 to 3 days, so say so when the river is still going up at the end
-    rising = fc and peak_t == fc[-1][0] and peak > (fc[-2][1] if len(fc) > 1 else v_obs)
-    last = f"THROUGH {clock(fc[-1][0])}" if fc and big_t == 'NO FLOODING' else f"FLOOD STAGE {ft(stages['minor'])} FT"
-    cells = [(300, 'LATEST LEVEL', f'{v_obs:.1f} FT', clock(t_obs))]
-    cells.append((775, 'FORECAST HIGH', f'{peak:.1f} FT', ('STILL RISING ' if rising else '') + clock(peak_t)) if fc else (775, 'FORECAST', 'NONE', 'NOT ISSUED BY NWS'))
-    cells.append((1400, head, big_t, last))
-    if alert:   # red box behind the flooding words
-        d.rectangle((1020, 781, 1812, 909), fill=RED)
-    for x, a, b, c in cells:
-        write(im, 'small', a, x, 796, WHITE if alert and x == 1400 else LIGHT)
-        write(im, 'big', b, x, 844, WHITE)
-        write(im, 'small', c, x, 890, WHITE)
-    for x in ((530,) if alert else (530, 1020)):
-        d.rectangle((x, 790, x + 2, 901), fill=BLUE)
-    return im, f"{r['file']}: {v_obs:.1f} ft at {clock(t_obs)}, high {peak}, {big_t}"
+        head = f'NO FLOODING THROUGH {clock(fc[-1][0])}' if fc else 'NO FLOODING NOW'
+    d.rectangle((82, 804, 1299, 919), fill=RED if alert else NAVY, outline=WHITE, width=5)
+    write(im, 'head', head, 690, 862, WHITE)
+    return im, f"{r['file']}: {v_obs:.1f} ft at {clock(t_obs)}, high {peak}, {head}"
 
 
 if __name__ == '__main__':
