@@ -1,0 +1,16 @@
+[
+ {"gauge":"HFDC3","file":"connecticut-hartford","river":"CONNECTICUT RIVER","place":"AT HARTFORD"},
+ {"gauge":"TMVC3","file":"connecticut-thompsonville","river":"CONNECTICUT RIVER","place":"AT THOMPSONVILLE"},
+ {"gauge":"MHDC3","file":"connecticut-middle-haddam","river":"CONNECTICUT RIVER","place":"AT MIDDLE HADDAM"},
+ {"gauge":"SIMC3","file":"farmington-simsbury","river":"FARMINGTON RIVER","place":"AT SIMSBURY"},
+ {"gauge":"TARC3","file":"farmington-tariffville","river":"FARMINGTON RIVER","place":"AT TARIFFVILLE"},
+ {"gauge":"UNVC3","file":"farmington-unionville","river":"FARMINGTON RIVER","place":"AT UNIONVILLE"},
+ {"gauge":"FLVC3","file":"housatonic-falls-village","river":"HOUSATONIC RIVER","place":"AT FALLS VILLAGE"},
+ {"gauge":"GAYC3","file":"housatonic-gaylordsville","river":"HOUSATONIC RIVER","place":"AT GAYLORDSVILLE"},
+ {"gauge":"STVC3","file":"housatonic-stevenson","river":"HOUSATONIC RIVER","place":"AT STEVENSON"},
+ {"gauge":"BEAC3","file":"naugatuck-beacon-falls","river":"NAUGATUCK RIVER","place":"AT BEACON FALLS"},
+ {"gauge":"JCYC3","file":"quinebaug-jewett-city","river":"QUINEBAUG RIVER","place":"AT JEWETT CITY"},
+ {"gauge":"PUTC3","file":"quinebaug-putnam","river":"QUINEBAUG RIVER","place":"AT PUTNAM"},
+ {"gauge":"WLMC3","file":"shetucket-willimantic","river":"SHETUCKET RIVER","place":"AT WILLIMANTIC"},
+ {"gauge":"YTCC3","file":"yantic-yantic","river":"YANTIC RIVER","place":"AT YANTIC"}
+]

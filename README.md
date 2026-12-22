@@ -25,3 +25,29 @@ The Christmas outlook was updated Dec 21, 2026 and does not update by itself. Da
 - Towns with their own electric company (Norwich, Wallingford and others) are not covered.
 
 To update right now: **Actions > Update outage graphics > Run workflow**. To stop it: **Actions > Update outage graphics > ... > Disable workflow**.
+
+## River level graphs (update every hour)
+| River | Address |
+|---|---|
+| Connecticut River at Hartford | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/connecticut-hartford.jpg |
+| Connecticut River at Thompsonville | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/connecticut-thompsonville.jpg |
+| Connecticut River at Middle Haddam | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/connecticut-middle-haddam.jpg |
+| Farmington River at Simsbury | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/farmington-simsbury.jpg |
+| Farmington River at Tariffville | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/farmington-tariffville.jpg |
+| Farmington River at Unionville | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/farmington-unionville.jpg |
+| Housatonic River at Falls Village | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/housatonic-falls-village.jpg |
+| Housatonic River at Gaylordsville | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/housatonic-gaylordsville.jpg |
+| Housatonic River at Stevenson | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/housatonic-stevenson.jpg |
+| Naugatuck River at Beacon Falls | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/naugatuck-beacon-falls.jpg |
+| Quinebaug River at Jewett City | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/quinebaug-jewett-city.jpg |
+| Quinebaug River at Putnam | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/quinebaug-putnam.jpg |
+| Shetucket River at Willimantic | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/shetucket-willimantic.jpg |
+| Yantic River at Yantic | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/yantic-yantic.jpg |
+
+- Levels, forecasts and flood stages load by themselves from NOAA. Solid line: what has been measured. Dotted line: the National Weather Service forecast.
+- The job is set for 23 minutes past each hour, but GitHub can run it late or skip an hour. Always check the time under LATEST LEVEL.
+- NWS forecasts stop after 2 to 3 days. When a river is still climbing at that point, the graph says **STILL RISING**, and the real crest may be higher.
+- If a gauge goes down, its last picture stays up and the others keep updating.
+- To add a river, add a line to `rivers/rivers.json` with its gauge code from [water.noaa.gov](https://water.noaa.gov).
+
+To update right now: **Actions > Update river graphs > Run workflow**. To stop it: **Actions > Update river graphs > ... > Disable workflow**.

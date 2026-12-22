@@ -1,0 +1,39 @@
+name: Update river graphs
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['rivers/**', '.github/workflows/rivers.yml']
+permissions:
+  contents: write
+concurrency:
+  group: rivers
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow
+      - name: Start from the last pictures, so a gauge that is down keeps its old one
+        run: |
+          mkdir -p /tmp/rivers
+          if git ls-remote --exit-code --heads origin rivers >/dev/null; then
+            git fetch -q --depth 1 origin rivers
+            git archive FETCH_HEAD | tar -x -C /tmp/rivers
+          fi
+      - run: python rivers/make_rivers.py /tmp/rivers
+      - name: Put the pictures on the rivers branch (always one commit, so the repo stays small)
+        run: |
+          cd /tmp/rivers
+          git init -q -b rivers
+          git config user.name "river-updater"
+          git config user.email "actions@github.com"
+          git add *.jpg
+          git commit -qm "River graphs"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rivers
