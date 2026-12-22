@@ -179,18 +179,17 @@ def graphic(r, info, flow, now):
             write(im, 'day', s, (a + b) / 2, Y1 + 42, NAVY)
         day += dt.timedelta(days=1)
 
-    # stage tags sit on their lines at the left; when two lines are close the next tag moves right
+    # stage tags: one tidy column at the left, same width; when lines are close the lower tag slides down
     taken, tags = [], []
     def draw_tag(box, s, k):
         d.rectangle(box, fill=STAGE[k][0])
         write(im, 'tag', s, (box[0] + box[2]) / 2, box[1] + 27, STAGE[k][1])
     hits = lambda b, o: b[0] < o[2] and b[2] > o[0] and b[1] < o[3] and b[3] > o[1]
-    for k in order:
-        s = f'{k.upper()} {ft(shown[k])} FT'
-        w, y, x = width('tag', s) + 28, Y(shown[k]), X0
-        while any(hits((x, y - 52, x + w, y), o) for o in taken):
-            x = max(o[2] for o in taken if hits((x, y - 52, x + w, y), o)) + 8
-        box = (x, y - 52, x + w, y + 2)
+    names = {k: f'{k.upper()} {ft(shown[k])} FT' for k in order}
+    w, floor = max(width('tag', n) for n in names.values()) + 28, 0
+    for k in reversed(order):
+        s, y = names[k], max(Y(shown[k]) - 51, floor)
+        box = (X0, y, X0 + w, y + 54); floor = y + 57
         draw_tag(box, s, k)
         tags.append((box, s, k))
         taken.append(box)
