@@ -9,13 +9,13 @@ HERE = Path(__file__).parent
 A = HERE / 'assets'
 ET = ZoneInfo('America/New_York')
 API = 'https://api.water.noaa.gov/nwps/v1/gauges/'
-PAST = dt.timedelta(hours=36)            # how much observed history to show
+PAST = dt.timedelta(hours=30)            # how much observed history to show
 OBS_MAX_AGE = dt.timedelta(hours=6)      # older readings: keep the last picture
-NAVY, BLUE, WHITE, GRID = '#022E67', '#1C74D0', '#FFFFFF', '#BAC7DA'
-RED = '#D71B32'                          # alert look: used when any flooding is happening or forecast
-# stage: (line and tag, tag lettering, pale band)
-STAGE = {'minor': ('#FFD83A', NAVY, '#FFEB9C'), 'moderate': ('#F68B1F', NAVY, '#FBC48C'), 'major': (RED, WHITE, '#EB8E99')}
-X0, X1, Y0, Y1 = 186, 1262, 220, 722     # chart box; everything right of x=1300 stays open for the presenter
+NAVY, SKY, WHITE = '#022E67', '#59C8FF', '#FFFFFF'
+# flood stage colors match NOAA's flood maps: (band, lettering)
+STAGE = {'minor': ('#F8962A', NAVY), 'moderate': ('#DE3535', WHITE), 'major': ('#A33AD1', WHITE)}
+X0, X1, Y0, Y1, BAND = 356, 1300, 196, 716, 108   # chart; everything right of x=1300 stays open for the presenter
+TIDES = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=today&product=water_level&datum=MLLW&time_zone=gmt&units=english&format=json&application=fox61&station='
 LET = json.loads((A / 'letters.json').read_text())
 SHEET = {k: Image.open(A / f'{k}.png').convert('L') for k in LET['styles']}
 
@@ -65,198 +65,204 @@ def ft(v):
     return f'{v:.1f}'.removesuffix('.0')
 
 
+def smooth(pts, n=12):
+    """A smooth curve through the points that never goes above or below them."""
+    x, y = [t.timestamp() for t, _ in pts], [v for _, v in pts]
+    h = [b - a for a, b in zip(x, x[1:])]
+    s = [(b - a) / k for a, b, k in zip(y, y[1:], h)]
+    m = [s[0]] + [0 if a * b <= 0 else 2 * a * b / (a + b) for a, b in zip(s, s[1:])] + [s[-1]]
+    out = []
+    for i in range(len(h)):
+        for j in range(n):
+            t = j / n
+            out.append((x[i] + t * h[i], (1 + 2 * t) * (1 - t) ** 2 * y[i] + t * (1 - t) ** 2 * h[i] * m[i]
+                        + t * t * (3 - 2 * t) * y[i + 1] + t * t * (t - 1) * h[i] * m[i + 1]))
+    return out + [(x[-1], y[-1])]
+
+
+def newest_tides(station, after):
+    """Latest readings straight from the NOAA tide gauge; if it is down, the regular feed is used alone."""
+    try:
+        with urllib.request.urlopen(TIDES + station, timeout=30) as r:
+            rows = json.load(r)['data']
+        got = [(dt.datetime.strptime(x['t'], '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone.utc).astimezone(ET), float(x['v']))
+               for x in rows if x['v']]
+        return [p for p in got if p[0] > after]
+    except Exception as e:
+        print(f'tide gauge {station} not used: {e}')
+        return []
+
+
 def graphic(r, info, flow, now):
     stages = {k: (info['flood']['categories'].get(k) or {}).get('stage') for k in ('minor', 'moderate', 'major')}
     stages = {k: v for k, v in stages.items() if v is not None and v > -900}
     if 'minor' not in stages:
         raise ValueError('no flood stage')
     obs = points(flow.get('observed'))
+    if obs and r.get('station'):
+        obs += newest_tides(r['station'], obs[-1][0])
     if not obs or now - obs[-1][0] > OBS_MAX_AGE:
         raise ValueError(f'no recent reading (last: {obs[-1][0] if obs else None})')
     t_obs, v_obs = obs[-1]
-    coast = r.get('kind') == 'coast'   # tides: the peak is a high tide, and enough history that the stage tags only cover past tides
-    t0 = t_obs - (dt.timedelta(hours=44) if coast else PAST)
+    coast = r.get('kind') == 'coast'
+    t0 = t_obs - PAST
     obs = [p for p in obs if p[0] >= t0]
     fc = [p for p in points(flow.get('forecast')) if p[0] > t_obs]
     t1 = max(fc[-1][0] if fc else t_obs, t_obs + dt.timedelta(hours=24))
     peak_t, peak = max(fc, key=lambda p: p[1]) if fc else (None, None)
-    high = max(v_obs, peak or v_obs)
-
     rising = bool(fc) and peak_t == fc[-1][0] and peak > (fc[-2][1] if len(fc) > 1 else v_obs)
 
-    # which stages to show: minor always, and the next one up once flooding is expected
-    vals = [v for _, v in obs + fc]
-    need = [stages['minor']]
-    for a, b in (('minor', 'moderate'), ('moderate', 'major')):
-        if high >= stages.get(a, 1e9) and b in stages:
-            need.append(stages[b])
-    step = next(k for k in (1, 2, 5, 10, 20) if (max(vals + need) - min(vals)) / k <= 5)
-    lo = math.floor(min(vals) / step) * step
-    if min(vals) - lo < .15 * step and lo > 0:
-        lo -= step
-    # leave room above the top stage for its tag, and above the peak for its number box
-    span = Y1 - Y0
-    top = lambda lo: max(lo + (max(need) - lo) * span / (span - 62), lo + (max(vals) - lo) * span / (span - 150))
-    hi = top(lo)
-    if coast:   # leave just enough room under low tide for the current level
-        lo = min(vals)
-        while (min(vals) - lo) / (hi - lo) * span < 66:
-            lo -= .05; hi = top(lo)
-    grid = max(0, math.ceil(lo / step) * step) if coast else lo   # first number on the scale
-    X = lambda t: X0 + (X1 - X0) * (t - t0).total_seconds() / (t1 - t0).total_seconds()
-    Y = lambda v: Y1 - (Y1 - Y0) * (v - lo) / (hi - lo)
-    shown = {k: v for k, v in stages.items() if Y(v) - 56 >= Y0}
-    alert = high >= stages['minor']
+    cat = lambda v: next((k for k in ('major', 'moderate', 'minor') if v >= stages.get(k, 1e9)), None)
+    rank = [None, 'minor', 'moderate', 'major'].index
+    now_c, fc_c = cat(v_obs), cat(peak) if fc else None
+    level = max(now_c, fc_c, key=rank)
 
-    im = Image.open(A / ('base_alert.png' if alert else 'base.png')).convert('RGB')
+    # vertical scale: each flood stage gets a band of the same height
+    order = sorted(stages, key=stages.get)
+    base = Y0 + BAND * len(order)
+    vals = [v for _, v in obs + fc]
+    lo = min(min(vals), stages['minor'] - 1)
+    last = stages[order[-1]]
+    gap = last - stages[order[-2]] if len(order) > 1 else 2
+    knots = [(lo, Y1 - (24 if coast else 40))] + [(stages[k], base - i * BAND) for i, k in enumerate(order)]
+    knots.append((max(last + max(1, gap), last + (max(vals) - last) * 1.35), Y0))
+
+    def Y(v):
+        for (a, ya), (b, yb) in zip(knots, knots[1:]):
+            if v <= b or b == knots[-1][0]:
+                return ya + (yb - ya) * (v - a) / (b - a)
+    XS = lambda s: X0 + (X1 - 30 - X0) * (s - t0.timestamp()) / (t1 - t0).total_seconds()
+    X = lambda t: XS(t.timestamp())
+
+    im = Image.open(A / ('base_alert.png' if level else 'base.png')).convert('RGB')
     tx = max(1030, 640 + width('title', r['river']) / 2)   # long names stay clear of the logo
     write(im, 'title', r['river'], tx, 77, NAVY)
     write(im, 'sub', r['place'], tx, 141, NAVY)
 
     # chart art, drawn at 3x and scaled down so lines are smooth
     K = 3
-    ox, oy, W, H = 82, 200, 1216, 540
+    ox, oy, W, H = 82, 196, 1218, 530
     big = im.crop((ox, oy, ox + W, oy + H)).resize((W * K, H * K))
     g = ImageDraw.Draw(big)
     P = lambda x, y: ((x - ox) * K, (y - oy) * K)
-    order = sorted(shown, key=shown.get)
-    for k in order:
-        g.rectangle((*P(X0, Y0), *P(X1, Y(shown[k]))), fill=STAGE[k][2])
-    pts_o = [P(X(t), Y(v)) for t, v in obs]
-    pts_f = [P(X(t), Y(v)) for t, v in [(t_obs, v_obs)] + fc]
-    base = P(0, Y1)[1]
-    if fc:   # solid water colors, so the flood bands behind never turn them muddy
-        g.polygon(pts_f + [(pts_f[-1][0], base), (pts_f[0][0], base)], fill='#B9D9F7')
-    g.polygon(pts_o + [(pts_o[-1][0], base), (pts_o[0][0], base)], fill='#7FB4EA')
-    v = grid
-    while Y(v) >= Y0:
-        g.line((*P(X0, Y(v)), *P(X1, Y(v))), fill=GRID, width=2 * K); v += step
+    for i, k in enumerate(order):
+        g.rectangle((*P(82, base - (i + 1) * BAND), *P(1300, base - i * BAND)), fill=STAGE[k][0])
     midnight = t0.replace(hour=0, minute=0, second=0, microsecond=0)
+    veil = Image.new('L', big.size)
+    vd = ImageDraw.Draw(veil)
     day = midnight + dt.timedelta(days=1)
     while day < t1:
-        g.line((*P(X(day), Y0), *P(X(day), Y1)), fill=GRID, width=2 * K); day += dt.timedelta(days=1)
-    for k in order:
-        g.line((*P(X0, Y(shown[k])), *P(X1, Y(shown[k]))), fill=STAGE[k][0], width=6 * K)
-    g.line((*P(X0, Y1), *P(X1, Y1)), fill=NAVY, width=4 * K)
+        vd.line((*P(X(day), Y0), *P(X(day), Y1)), fill=72, width=3 * K); day += dt.timedelta(days=1)
+    big.paste(Image.new('RGB', big.size, WHITE), (0, 0), veil)
+    for i in range(1, len(order)):
+        g.line((*P(82, base - i * BAND), *P(1300, base - i * BAND)), fill=NAVY, width=5 * K)
+    g.line((*P(X0, Y0), *P(X0, base)), fill=NAVY, width=5 * K)
+    g.line((*P(82, base), *P(1300, base)), fill=WHITE, width=5 * K)
+    g.line((*P(X0, Y1), *P(X1, Y1)), fill=WHITE, width=4 * K)
 
     def stroke(q, w, col):
         g.line(q, fill=col, width=w * K, joint='curve')
         for x, y in (q[0], q[-1]):
             g.ellipse((x - w * K / 2, y - w * K / 2, x + w * K / 2, y + w * K / 2), fill=col)
 
-    def dashes(q, on, off, w, col):
-        on, off = on * K, off * K
-        cut, pos, drawing = [q[0]], 0, True
-        for (ax, ay), (bx, by) in zip(q, q[1:]):
-            L = math.hypot(bx - ax, by - ay); s = 0
-            while L and pos + (L - s) >= (on if drawing else off):
-                s += (on if drawing else off) - pos
-                c = (ax + (bx - ax) * s / L, ay + (by - ay) * s / L)
-                if drawing:
-                    stroke(cut + [c], w, col)
-                cut, pos, drawing = [c], 0, not drawing
-            pos += L - s; cut.append((bx, by))
-        if drawing and len(cut) > 1:
-            stroke(cut, w, col)
-
+    def dot(x, y, *rings):
+        for rad, col in rings:
+            cx, cy = P(x, y)
+            g.ellipse((cx - rad * K, cy - rad * K, cx + rad * K, cy + rad * K), fill=col)
+    path_o = [(X(t), Y(v)) for t, v in obs]
+    path_f = [(XS(s), Y(v)) for s, v in smooth([(t_obs, v_obs)] + fc)] if fc else []
+    for w, cf, co in ((22, NAVY, NAVY), (12, SKY, WHITE)):
+        if fc:
+            stroke([P(*p) for p in path_f], w, cf)
+        stroke([P(*p) for p in path_o], w, co)
+    nx, ny = X(t_obs), Y(v_obs)
+    dots = [(nx, ny)]
+    fill, ink = STAGE[fc_c] if fc_c else (SKY, NAVY)       # forecast box and dot: flood stage color
     if fc:
-        stroke(pts_f, 18, WHITE)   # white edge keeps the dashes clear on any color
-        dashes(pts_f, 20, 19, 10, BLUE)
-    stroke(pts_o, 12, NAVY)
-    marks = [(t_obs, v_obs, NAVY, f'NOW {v_obs:.1f} FT', f"AT {clock(t_obs)[:-4]}")]
-    if fc:
-        # forecast box and dot take the flood stage color; blue when no flooding is expected
-        stage = next((k for k in ('major', 'moderate', 'minor') if peak >= stages.get(k, 1e9)), None)
-        marks.append((peak_t, peak, STAGE[stage][0] if stage else BLUE, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + clock(peak_t)))
-    for t, v, c, *_ in marks:
-        x, y = P(X(t), Y(v))
-        for rad, col in ((21, WHITE), (16, c)):
-            g.ellipse((x - rad * K, y - rad * K, x + rad * K, y + rad * K), fill=col)
+        px, py = X(peak_t), Y(peak)
+        dots.append((px, py))
+        dot(px, py, (27, NAVY), (23, WHITE), (16, fill))
+    dot(nx, ny, (20, NAVY), (15, WHITE))
     im.paste(big.resize((W, H), Image.LANCZOS), (ox, oy))
     d = ImageDraw.Draw(im)
 
-    v = grid
-    while Y(v) >= Y0 + 16:
-        write(im, 'axis', ft(v), X0 - 18, Y(v), NAVY, 'r'); v += step
-    # day names, only where the day has room
+    for i, k in enumerate(order):
+        mid = base - (i + .5) * BAND
+        write(im, 'label', k.upper(), X0 - 18, mid - 18, STAGE[k][1], 'r')
+        write(im, 'feet', f'{ft(stages[k])} FT', X0 - 18, mid + 22, STAGE[k][1], 'r')
+    write(im, 'label', 'NORMAL', X0 - 18, (base + Y1) / 2, WHITE, 'r')
     day = midnight
-    while day < t1:
+    while day < t1:   # day names, only where the day has room
         a, b = max(X0, X(day)), min(X1, X(day + dt.timedelta(days=1)))
         s = f'{day:%a}'.upper()
-        if width('day', s) + 10 < b - a:
-            write(im, 'day', s, (a + b) / 2, Y1 + 42, NAVY)
+        if width('day', s) + 6 < b - a:
+            write(im, 'day', s, (a + b) / 2, Y1 + 42, WHITE)
         day += dt.timedelta(days=1)
 
-    # stage tags: one tidy column at the left, same width; when lines are close the lower tag slides down
-    taken, tags = [], []
-    def draw_tag(box, s, k):
-        d.rectangle(box, fill=STAGE[k][0])
-        write(im, 'tag', s, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, STAGE[k][1])
     hits = lambda b, o: b[0] < o[2] and b[2] > o[0] and b[1] < o[3] and b[3] > o[1]
-    names = {k: f'{k.upper()} {ft(shown[k])} FT' for k in order}
-    w, floor = max(width('tag', n) for n in names.values()) + 28, 0
-    th = 46 if coast else 54
-    for k in reversed(order):
-        s, y = names[k], max(Y(shown[k]) + 3 - th, floor)
-        box = (X0, y, X0 + w, y + th); floor = y + th + 3
-        draw_tag(box, s, k)
-        tags.append((box, s, k))
-        taken.append(box)
+    taken = []
+    if coast:   # current tide: a small tag on the bottom edge, straight below its dot
+        y = ny + 24
+        while y < Y1 - 52:
+            d.line((nx, y, nx, min(y + 6, Y1 - 50)), fill=WHITE, width=4); y += 15
+        s = f'{v_obs:.1f} FT AT {clock(t_obs)[:-4]}'
+        w = width('tag', s) + 28
+        x = nx - 3 if nx - 3 + w < X1 else nx + 3 - w
+        d.rectangle((x, Y1 - 50, x + w, Y1), fill=WHITE)
+        write(im, 'tag', s, x + w / 2, Y1 - 25, NAVY)
+        taken.append((x, Y1 - 50, x + w, Y1))
 
-    # number boxes: the spot that covers the least of the line, tags and dots
-    line = [(x / K + ox, y / K + oy) for x, y in pts_o + pts_f]
+    # number boxes: the nearest spot that keeps clear of the line and the dots
+    line = path_o + path_f
     line = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for a, b in zip(line, line[1:])
             for n in [max(1, round(math.dist(a, b) / 6))] for i in range(n)]
-    if coast:   # current tide: a small tag on the bottom edge, straight below its dot
-        s = f'{v_obs:.1f} FT AT {clock(t_obs)[:-4]}'
-        w, x = width('tag', s) + 28, X(t_obs)
-        d.line((x, Y(v_obs) + 20, x, Y1 - 52), fill=NAVY, width=5)
-        b = (x - 2, Y1 - 52, x + w, Y1)
-        d.rectangle(b, fill=NAVY)
-        write(im, 'tag', s, x + w / 2, Y1 - 26, WHITE)
-        taken.append(b)
-    for t, v, c, s1, s2 in reversed(marks[1:] if coast else marks):
-        w = max(width('num', s1), width('when', s2)) + 36; h = 112
-        cx, cy = X(t), Y(v)
+    boxes = []
+    if fc:
+        same = [t for t, v in fc if v == peak and dt.timedelta(0) <= t - peak_t <= dt.timedelta(hours=2)][-1]
+        when = clock(peak_t)
+        if same != peak_t and f'{same:%p%a}' == f'{peak_t:%p%a}':
+            when = f'{peak_t.hour % 12 or 12}-{clock(same)}'
+        boxes.append((px, py, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + when, fill, ink))
+    if not coast:
+        boxes.append((nx, ny, f'NOW {v_obs:.1f} FT', f'AT {clock(t_obs)[:-4]}', NAVY, WHITE))
+    placed = []
+    for cx, cy, s1, s2, bg, fg in boxes:
+        w, h = max(width('num', s1), width('when', s2)) + 40, 118
         best = None
-        for x in range(X0 + 8, int(X1 - w) + 25, 12):
-            for y in range(Y0 - 4, Y1 - h - 6, 12):
+        for x in range(X0 + 10, int(X1 - w) - 7, 10):
+            for y in range(Y0 + 8, Y1 - h - 6, 10):
                 b = (x, y, x + w, y + h)
                 gap = math.hypot(max(b[0] - cx, 0, cx - b[2]), max(b[1] - cy, 0, cy - b[3]))
-                if gap < 24:
+                if gap < 30:
                     continue
-                cost = gap + .12 * abs(x + w / 2 - cx) + (12 if y > cy else 0)
-                cost += 5000 * sum(hits(b, o) for o in taken)
-                cost += 5000 * any(hits(b, (X(m[0]) - 24, Y(m[1]) - 24, X(m[0]) + 24, Y(m[1]) + 24)) for m in marks)
-                cost += 40 * sum(b[0] - 10 < px < b[2] + 10 and b[1] - 10 < py < b[3] + 10 for px, py in line)
+                cost = gap + .12 * abs(x + w / 2 - cx) + (14 if y > cy else 0)
+                cost += 5000 * sum(hits(b, (o[0] - 8, o[1] - 8, o[2] + 8, o[3] + 8)) for o in taken)
+                cost += 5000 * any(hits(b, (q[0] - 30, q[1] - 30, q[0] + 30, q[1] + 30)) for q in dots)
+                cost += 40 * sum(b[0] - 13 < qx < b[2] + 13 and b[1] - 13 < qy < b[3] + 13 for qx, qy in line)
                 if best is None or cost < best[0]:
                     best = (cost, b, gap)
         b = best[1]
-        if best[2] > 60:   # far from its dot: join them with a line
+        if best[2] > 90:   # far from its dot: join them with a line
             ex, ey = min(max(cx, b[0]), b[2]), min(max(cy, b[1]), b[3])
-            k = 20 / best[2]
-            d.line((cx + (ex - cx) * k, cy + (ey - cy) * k, ex, ey), fill=c, width=5)
-            for tag in tags:   # keep the stage names readable
-                draw_tag(*tag)
-        d.rectangle(b, fill=c, outline=WHITE, width=4)
-        ink = next((i for f, i, _ in STAGE.values() if f == c), WHITE)
-        write(im, 'num', s1, (b[0] + b[2]) / 2, b[1] + 41, ink)
-        write(im, 'when', s2, (b[0] + b[2]) / 2, b[1] + 88, ink)
+            k = 27 / best[2]
+            d.line((cx + (ex - cx) * k, cy + (ey - cy) * k, ex, ey), fill=WHITE, width=5)
+        placed.append((b, s1, s2, bg, fg))
         taken.append(b)
+    for b, s1, s2, bg, fg in placed:   # boxes go on last, so a joining line never crosses a number
+        d.rectangle(b, fill=bg, outline=WHITE, width=6)
+        write(im, 'num', s1, (b[0] + b[2]) / 2, b[1] + 42, fg)
+        write(im, 'when', s2, (b[0] + b[2]) / 2, b[1] + 91, fg)
 
-    # one headline under the chart
-    cat = lambda v: next((k.upper() for k in ('major', 'moderate', 'minor') if v >= stages.get(k, 1e9)), None)
-    now_c, fc_c = cat(v_obs), cat(peak) if fc else None
-    rank = [None, 'MINOR', 'MODERATE', 'MAJOR'].index
+    # headline box under the chart, in the flood stage color
     if rank(fc_c) > rank(now_c):
-        head = f'{fc_c} FLOODING FORECAST'
+        head = f'{fc_c} FLOODING FORECAST'.upper()
     elif now_c:
-        head = f'{now_c} FLOODING NOW'
+        head = f'{now_c} FLOODING NOW'.upper()
     else:
         head = f'NO FLOODING THROUGH {clock(fc[-1][0])}' if fc else 'NO FLOODING NOW'
-    # always navy: the forecast number box carries the flood stage color
-    d.rectangle((82, 804, 1299, 919), fill=NAVY, outline=WHITE, width=5)
-    write(im, 'head', head, 690, 862, WHITE)
+    bg, fg = STAGE[level] if level else (NAVY, WHITE)
+    d.rectangle((82, 804, 1299, 919), fill=bg, outline=WHITE, width=5)
+    write(im, 'head', head, 690, 862, fg)
     return im, f"{r['file']}: {v_obs:.1f} ft at {clock(t_obs)}, high {peak}, {head}"
 
 
