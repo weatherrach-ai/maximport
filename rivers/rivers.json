@@ -14,5 +14,5 @@
  {"gauge":"WLMC3","file":"shetucket-willimantic","river":"SHETUCKET RIVER","place":"AT WILLIMANTIC"},
  {"gauge":"YTCC3","file":"yantic-yantic","river":"YANTIC RIVER","place":"IN NORWICH"},
  {"gauge":"BRHC3","file":"coastal-bridgeport","river":"BRIDGEPORT","place":"TIDE FORECAST","kind":"coast"},
- {"gauge":"NLHC3","file":"coastal-groton-new-london","river":"GROTON / NEW LONDON","place":"TIDE FORECAST","kind":"coast"}
+ {"gauge":"NLHC3","file":"coastal-groton-new-london","river":"NEW LONDON","place":"TIDE FORECAST","kind":"coast"}
 ]

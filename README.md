@@ -44,7 +44,7 @@ To update right now: **Actions > Update outage graphics > Run workflow**. To sto
 | Shetucket River at Willimantic | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/shetucket-willimantic.jpg |
 | Yantic River in Norwich | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/yantic-yantic.jpg |
 | Coastal: Bridgeport | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/coastal-bridgeport.jpg |
-| Coastal: Groton / New London | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/coastal-groton-new-london.jpg |
+| Coastal: New London | https://raw.githubusercontent.com/weatherrach-ai/maximport/rivers/coastal-groton-new-london.jpg |
 
 - Levels, forecasts and flood stages load by themselves from NOAA. Solid line: what has been measured. Dashed line: the National Weather Service forecast.
 - The job is set for 23 minutes past each hour, but GitHub can run it late or skip an hour. Always check the time in the NOW box.
@@ -53,7 +53,7 @@ To update right now: **Actions > Update outage graphics > Run workflow**. To sto
 - The headline box matches the flood stage: yellow for minor, orange for moderate, red for major, navy for no flooding.
 - The right side is left open for the presenter. Only the next flood stage above the forecast is drawn, so the graph stays big.
 - If a gauge goes down, its last picture stays up and the others keep updating.
-- The coastal graphs show NOAA tide levels in feet above MLLW (average low tide). Groton / New London uses the New London Harbor gauge.
+- The coastal graphs show NOAA tide levels in feet above MLLW (average low tide). New London uses the New London Harbor gauge.
 - To add a river, add a line to `rivers/rivers.json` with its gauge code from [water.noaa.gov](https://water.noaa.gov).
 
 To update right now: **Actions > Update river graphs > Run workflow**. To stop it: **Actions > Update river graphs > ... > Disable workflow**.
