@@ -74,8 +74,8 @@ def graphic(r, info, flow, now):
     if not obs or now - obs[-1][0] > OBS_MAX_AGE:
         raise ValueError(f'no recent reading (last: {obs[-1][0] if obs else None})')
     t_obs, v_obs = obs[-1]
-    coast = r.get('kind') == 'coast'   # tides: shorter history, and the peak is a high tide
-    t0 = t_obs - (dt.timedelta(hours=12) if coast else PAST)
+    coast = r.get('kind') == 'coast'   # tides: the peak is a high tide, and enough history that the stage tags only cover past tides
+    t0 = t_obs - (dt.timedelta(hours=44) if coast else PAST)
     obs = [p for p in obs if p[0] >= t0]
     fc = [p for p in points(flow.get('forecast')) if p[0] > t_obs]
     t1 = max(fc[-1][0] if fc else t_obs, t_obs + dt.timedelta(hours=24))
@@ -189,18 +189,14 @@ def graphic(r, info, flow, now):
     taken, tags = [], []
     def draw_tag(box, s, k):
         d.rectangle(box, fill=STAGE[k][0])
-        write(im, 'tag', s, (box[0] + box[2]) / 2, box[1] + 27, STAGE[k][1])
+        write(im, 'tag', s, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, STAGE[k][1])
     hits = lambda b, o: b[0] < o[2] and b[2] > o[0] and b[1] < o[3] and b[3] > o[1]
     names = {k: f'{k.upper()} {ft(shown[k])} FT' for k in order}
-    w, floor, floor_r = max(width('tag', n) for n in names.values()) + 28, 0, 0
+    w, floor = max(width('tag', n) for n in names.values()) + 28, 0
+    th = 46 if coast else 54
     for k in reversed(order):
-        s, y = names[k], max(Y(shown[k]) - 51, floor)
-        if coast and stages[k] not in need:   # far-off stage: label it at the right so the left tags stay small
-            y = max(Y(shown[k]) - 51, floor_r)
-            wr = max(width('tag', names[n]) for n in order if stages[n] not in need) + 28
-            box = (X1 - wr, y, X1, y + 54); floor_r = y + 57
-        else:
-            box = (X0, y, X0 + w, y + 54); floor = y + 57
+        s, y = names[k], max(Y(shown[k]) + 3 - th, floor)
+        box = (X0, y, X0 + w, y + th); floor = y + th + 3
         draw_tag(box, s, k)
         tags.append((box, s, k))
         taken.append(box)
