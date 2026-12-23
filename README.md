@@ -50,8 +50,8 @@ To update right now: **Actions > Update outage graphics > Run workflow**. To sto
 - The job is set for 23 minutes past each hour, but GitHub can run it late or skip an hour. Always check the time in the NOW box.
 - NWS forecasts stop after 2 to 3 days. When a river is still climbing at that point, the graph says **STILL RISING**, and the real crest may be higher.
 - When minor or worse flooding is forecast or happening, that river's graph switches to the red **Weather Impact Alert** look at the same address. It switches back when neither is true.
-- The forecast number box and its dot also use the flood stage color. They stay blue when no flooding is forecast.
-- The headline box matches the flood stage: yellow for minor, orange for moderate, red for major, navy for no flooding.
+- The forecast number box and its dot use the flood stage color: yellow for minor, orange for moderate, red for major. They stay blue when no flooding is forecast.
+- The headline box at the bottom is always navy.
 - The right side is left open for the presenter. Only the next flood stage above the forecast is drawn, so the graph stays big.
 - If a gauge goes down, its last picture stays up and the others keep updating.
 - The coastal graphs show NOAA tide levels in feet above MLLW (average low tide). New London uses the New London Harbor gauge.

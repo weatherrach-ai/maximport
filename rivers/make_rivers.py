@@ -254,11 +254,9 @@ def graphic(r, info, flow, now):
         head = f'{now_c} FLOODING NOW'
     else:
         head = f'NO FLOODING THROUGH {clock(fc[-1][0])}' if fc else 'NO FLOODING NOW'
-    # the headline box matches the flood stage it names: yellow minor, orange moderate, red major
-    level = max(now_c, fc_c, key=rank)
-    fill, ink = STAGE[level.lower()][:2] if level else (NAVY, WHITE)
-    d.rectangle((82, 804, 1299, 919), fill=fill, outline=WHITE, width=5)
-    write(im, 'head', head, 690, 862, ink)
+    # always navy: the forecast number box carries the flood stage color
+    d.rectangle((82, 804, 1299, 919), fill=NAVY, outline=WHITE, width=5)
+    write(im, 'head', head, 690, 862, WHITE)
     return im, f"{r['file']}: {v_obs:.1f} ft at {clock(t_obs)}, high {peak}, {head}"
 
 
