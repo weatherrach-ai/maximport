@@ -102,8 +102,8 @@ def graphic(r, info, flow, now):
     alert = high >= stages['minor']
 
     im = Image.open(A / ('base_alert.png' if alert else 'base.png')).convert('RGB')
-    write(im, 'title', r['river'], 1213, 77, NAVY)
-    write(im, 'sub', r['place'], 1213, 141, NAVY)
+    write(im, 'title', r['river'], 1030, 77, NAVY)
+    write(im, 'sub', r['place'], 1030, 141, NAVY)
 
     # chart art, drawn at 3x and scaled down so lines are smooth
     K = 3
