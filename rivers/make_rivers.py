@@ -11,10 +11,10 @@ ET = ZoneInfo('America/New_York')
 API = 'https://api.water.noaa.gov/nwps/v1/gauges/'
 PAST = dt.timedelta(hours=36)            # how much observed history to show
 OBS_MAX_AGE = dt.timedelta(hours=6)      # older readings: keep the last picture
-NAVY, BLUE, WHITE, GRID = '#022E67', '#1C74D0', '#FFFFFF', '#C9D3E2'
+NAVY, BLUE, WHITE, GRID = '#022E67', '#1C74D0', '#FFFFFF', '#BAC7DA'
 RED = '#D71B32'                          # alert look: used when any flooding is happening or forecast
 # stage: (line and tag, tag lettering, pale band)
-STAGE = {'minor': ('#FFD83A', NAVY, '#FFF6D0'), 'moderate': ('#F68B1F', NAVY, '#FDE3CB'), 'major': (RED, WHITE, '#F6CDD2')}
+STAGE = {'minor': ('#FFD83A', NAVY, '#FFEB9C'), 'moderate': ('#F68B1F', NAVY, '#FBC48C'), 'major': (RED, WHITE, '#EB8E99')}
 X0, X1, Y0, Y1 = 186, 1262, 220, 722     # chart box; everything right of x=1300 stays open for the presenter
 LET = json.loads((A / 'letters.json').read_text())
 SHEET = {k: Image.open(A / f'{k}.png').convert('L') for k in LET['styles']}
@@ -116,13 +116,10 @@ def graphic(r, info, flow, now):
         g.rectangle((*P(X0, Y0), *P(X1, Y(shown[k]))), fill=STAGE[k][2])
     pts_o = [P(X(t), Y(v)) for t, v in obs]
     pts_f = [P(X(t), Y(v)) for t, v in [(t_obs, v_obs)] + fc]
-    shade = Image.new('L', big.size)
-    sd = ImageDraw.Draw(shade)
     base = P(0, Y1)[1]
-    if fc:
-        sd.polygon(pts_f + [(pts_f[-1][0], base), (pts_f[0][0], base)], fill=50)
-    sd.polygon(pts_o + [(pts_o[-1][0], base), (pts_o[0][0], base)], fill=105)
-    big.paste(Image.new('RGB', big.size, BLUE), (0, 0), shade)
+    if fc:   # solid water colors, so the flood bands behind never turn them muddy
+        g.polygon(pts_f + [(pts_f[-1][0], base), (pts_f[0][0], base)], fill='#B9D9F7')
+    g.polygon(pts_o + [(pts_o[-1][0], base), (pts_o[0][0], base)], fill='#7FB4EA')
     v = lo
     while Y(v) >= Y0:
         g.line((*P(X0, Y(v)), *P(X1, Y(v))), fill=GRID, width=2 * K); v += step
@@ -155,6 +152,7 @@ def graphic(r, info, flow, now):
             stroke(cut, w, col)
 
     if fc:
+        stroke(pts_f, 18, WHITE)   # white edge keeps the dashes clear on any color
         dashes(pts_f, 20, 19, 10, BLUE)
     stroke(pts_o, 12, NAVY)
     marks = [(t_obs, v_obs, NAVY, f'NOW {v_obs:.1f} FT', f"AT {clock(t_obs)[:-4]}")]
