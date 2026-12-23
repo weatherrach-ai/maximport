@@ -165,7 +165,9 @@ def graphic(r, info, flow, now):
     stroke(pts_o, 12, NAVY)
     marks = [(t_obs, v_obs, NAVY, f'NOW {v_obs:.1f} FT', f"AT {clock(t_obs)[:-4]}")]
     if fc:
-        marks.append((peak_t, peak, BLUE, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + clock(peak_t)))
+        # forecast box and dot take the flood stage color; blue when no flooding is expected
+        stage = next((k for k in ('major', 'moderate', 'minor') if peak >= stages.get(k, 1e9)), None)
+        marks.append((peak_t, peak, STAGE[stage][0] if stage else BLUE, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + clock(peak_t)))
     for t, v, c, *_ in marks:
         x, y = P(X(t), Y(v))
         for rad, col in ((21, WHITE), (16, c)):
@@ -237,8 +239,9 @@ def graphic(r, info, flow, now):
             for tag in tags:   # keep the stage names readable
                 draw_tag(*tag)
         d.rectangle(b, fill=c, outline=WHITE, width=4)
-        write(im, 'num', s1, (b[0] + b[2]) / 2, b[1] + 41, WHITE)
-        write(im, 'when', s2, (b[0] + b[2]) / 2, b[1] + 88, WHITE)
+        ink = next((i for f, i, _ in STAGE.values() if f == c), WHITE)
+        write(im, 'num', s1, (b[0] + b[2]) / 2, b[1] + 41, ink)
+        write(im, 'when', s2, (b[0] + b[2]) / 2, b[1] + 88, ink)
         taken.append(b)
 
     # one headline under the chart
