@@ -74,7 +74,8 @@ def graphic(r, info, flow, now):
     if not obs or now - obs[-1][0] > OBS_MAX_AGE:
         raise ValueError(f'no recent reading (last: {obs[-1][0] if obs else None})')
     t_obs, v_obs = obs[-1]
-    t0 = t_obs - PAST
+    coast = r.get('kind') == 'coast'   # tides: shorter history, and the peak is a high tide
+    t0 = t_obs - (dt.timedelta(hours=12) if coast else PAST)
     obs = [p for p in obs if p[0] >= t0]
     fc = [p for p in points(flow.get('forecast')) if p[0] > t_obs]
     t1 = max(fc[-1][0] if fc else t_obs, t_obs + dt.timedelta(hours=24))
@@ -95,15 +96,22 @@ def graphic(r, info, flow, now):
         lo -= step
     # leave room above the top stage for its tag, and above the peak for its number box
     span = Y1 - Y0
-    hi = max(lo + (max(need) - lo) * span / (span - 62), lo + (max(vals) - lo) * span / (span - 150))
+    top = lambda lo: max(lo + (max(need) - lo) * span / (span - 62), lo + (max(vals) - lo) * span / (span - 150))
+    hi = top(lo)
+    if coast:   # leave just enough room under low tide for the current level
+        lo = min(vals)
+        while (min(vals) - lo) / (hi - lo) * span < 66:
+            lo -= .05; hi = top(lo)
+    grid = max(0, math.ceil(lo / step) * step) if coast else lo   # first number on the scale
     X = lambda t: X0 + (X1 - X0) * (t - t0).total_seconds() / (t1 - t0).total_seconds()
     Y = lambda v: Y1 - (Y1 - Y0) * (v - lo) / (hi - lo)
     shown = {k: v for k, v in stages.items() if Y(v) - 56 >= Y0}
     alert = high >= stages['minor']
 
     im = Image.open(A / ('base_alert.png' if alert else 'base.png')).convert('RGB')
-    write(im, 'title', r['river'], 1030, 77, NAVY)
-    write(im, 'sub', r['place'], 1030, 141, NAVY)
+    tx = max(1030, 640 + width('title', r['river']) / 2)   # long names stay clear of the logo
+    write(im, 'title', r['river'], tx, 77, NAVY)
+    write(im, 'sub', r['place'], tx, 141, NAVY)
 
     # chart art, drawn at 3x and scaled down so lines are smooth
     K = 3
@@ -120,7 +128,7 @@ def graphic(r, info, flow, now):
     if fc:   # solid water colors, so the flood bands behind never turn them muddy
         g.polygon(pts_f + [(pts_f[-1][0], base), (pts_f[0][0], base)], fill='#B9D9F7')
     g.polygon(pts_o + [(pts_o[-1][0], base), (pts_o[0][0], base)], fill='#7FB4EA')
-    v = lo
+    v = grid
     while Y(v) >= Y0:
         g.line((*P(X0, Y(v)), *P(X1, Y(v))), fill=GRID, width=2 * K); v += step
     midnight = t0.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -157,7 +165,7 @@ def graphic(r, info, flow, now):
     stroke(pts_o, 12, NAVY)
     marks = [(t_obs, v_obs, NAVY, f'NOW {v_obs:.1f} FT', f"AT {clock(t_obs)[:-4]}")]
     if fc:
-        marks.append((peak_t, peak, BLUE, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'CREST ') + clock(peak_t)))
+        marks.append((peak_t, peak, BLUE, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + clock(peak_t)))
     for t, v, c, *_ in marks:
         x, y = P(X(t), Y(v))
         for rad, col in ((21, WHITE), (16, c)):
@@ -165,7 +173,7 @@ def graphic(r, info, flow, now):
     im.paste(big.resize((W, H), Image.LANCZOS), (ox, oy))
     d = ImageDraw.Draw(im)
 
-    v = lo
+    v = grid
     while Y(v) >= Y0 + 16:
         write(im, 'axis', ft(v), X0 - 18, Y(v), NAVY, 'r'); v += step
     # day names, only where the day has room
@@ -184,10 +192,15 @@ def graphic(r, info, flow, now):
         write(im, 'tag', s, (box[0] + box[2]) / 2, box[1] + 27, STAGE[k][1])
     hits = lambda b, o: b[0] < o[2] and b[2] > o[0] and b[1] < o[3] and b[3] > o[1]
     names = {k: f'{k.upper()} {ft(shown[k])} FT' for k in order}
-    w, floor = max(width('tag', n) for n in names.values()) + 28, 0
+    w, floor, floor_r = max(width('tag', n) for n in names.values()) + 28, 0, 0
     for k in reversed(order):
         s, y = names[k], max(Y(shown[k]) - 51, floor)
-        box = (X0, y, X0 + w, y + 54); floor = y + 57
+        if coast and stages[k] not in need:   # far-off stage: label it at the right so the left tags stay small
+            y = max(Y(shown[k]) - 51, floor_r)
+            wr = max(width('tag', names[n]) for n in order if stages[n] not in need) + 28
+            box = (X1 - wr, y, X1, y + 54); floor_r = y + 57
+        else:
+            box = (X0, y, X0 + w, y + 54); floor = y + 57
         draw_tag(box, s, k)
         tags.append((box, s, k))
         taken.append(box)
@@ -196,7 +209,15 @@ def graphic(r, info, flow, now):
     line = [(x / K + ox, y / K + oy) for x, y in pts_o + pts_f]
     line = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for a, b in zip(line, line[1:])
             for n in [max(1, round(math.dist(a, b) / 6))] for i in range(n)]
-    for t, v, c, s1, s2 in reversed(marks):
+    if coast:   # current tide: a small tag on the bottom edge, straight below its dot
+        s = f'{v_obs:.1f} FT AT {clock(t_obs)[:-4]}'
+        w, x = width('tag', s) + 28, X(t_obs)
+        d.line((x, Y(v_obs) + 20, x, Y1 - 52), fill=NAVY, width=5)
+        b = (x - 2, Y1 - 52, x + w, Y1)
+        d.rectangle(b, fill=NAVY)
+        write(im, 'tag', s, x + w / 2, Y1 - 26, WHITE)
+        taken.append(b)
+    for t, v, c, s1, s2 in reversed(marks[1:] if coast else marks):
         w = max(width('num', s1), width('when', s2)) + 36; h = 112
         cx, cy = X(t), Y(v)
         best = None
