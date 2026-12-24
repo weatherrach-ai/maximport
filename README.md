@@ -10,8 +10,10 @@ Finished FOX61 Weather Impact graphics for TruVu Max. Each address below always 
 | Christmas outlook, stand right | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/christmas/stand-right.jpg |
 | Christmas outlook, full screen | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/christmas/full-screen.jpg |
 | Christmas outlook, feed (1080 x 1350) | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/christmas/feed.jpg |
+| Rain so far | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/rain-so-far.jpg |
+| Peak gusts so far | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/peak-gusts-so-far.jpg |
 
-The Christmas outlook was updated Dec 21, 2026 and does not update by itself. Data: ECMWF, NOAA, Environment Canada, modified.
+The Christmas outlook was updated Dec 21, 2026 and does not update by itself. The rain and peak gust maps do not either: ask Claude to "update the storm totals," and check the AS OF time. Data: ECMWF, NOAA, Environment Canada, modified.
 
 ## How the outage graphics update
 - **Eversource** loads by itself. The job is set for every 10 minutes, but GitHub can run it late.
