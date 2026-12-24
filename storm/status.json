@@ -1,14 +1,14 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-24T20:04+00:00",
- "made": "2026-12-24T20:20+00:00",
+ "asof": "2026-12-24T20:29+00:00",
+ "made": "2026-12-24T20:35+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
-   "value": 1.71,
-   "time": "2026-12-24T19:51+00:00",
+   "value": 1.85,
+   "time": "2026-12-24T20:20+00:00",
    "source": "BDL airport gauge"
   },
   {
@@ -63,8 +63,8 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 4.49,
-   "time": "2026-12-24T19:53+00:00",
+   "value": 4.64,
+   "time": "2026-12-24T20:27+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -77,8 +77,8 @@
   {
    "map": "rain",
    "town": "Oxford",
-   "value": 4.78,
-   "time": "2026-12-24T19:56+00:00",
+   "value": 4.85,
+   "time": "2026-12-24T20:29+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -91,8 +91,8 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 1.01,
-   "time": "2026-12-24T19:53+00:00",
+   "value": 1.05,
+   "time": "2026-12-24T20:23+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -105,8 +105,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 1.14,
-   "time": "2026-12-24T20:04+00:00",
+   "value": 1.18,
+   "time": "2026-12-24T20:19+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 0.83,
-   "time": "2026-12-24T19:56+00:00",
+   "value": 0.9,
+   "time": "2026-12-24T20:22+00:00",
    "source": "GON airport gauge"
   },
   {
