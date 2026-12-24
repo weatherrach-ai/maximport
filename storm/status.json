@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-24T19:25+00:00",
- "made": "2026-12-24T19:37+00:00",
+ "asof": "2026-12-24T19:37+00:00",
+ "made": "2026-12-24T19:51+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -35,8 +35,8 @@
   {
    "map": "rain",
    "town": "Willimantic",
-   "value": 1.53,
-   "time": "2026-12-24T19:22+00:00",
+   "value": 1.55,
+   "time": "2026-12-24T19:30+00:00",
    "source": "IJD airport gauge"
   },
   {
@@ -63,8 +63,8 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 4.32,
-   "time": "2026-12-24T19:14+00:00",
+   "value": 4.38,
+   "time": "2026-12-24T19:31+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -77,8 +77,8 @@
   {
    "map": "rain",
    "town": "Oxford",
-   "value": 4.54,
-   "time": "2026-12-24T18:56+00:00",
+   "value": 4.71,
+   "time": "2026-12-24T19:32+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -92,7 +92,7 @@
    "map": "rain",
    "town": "New Haven",
    "value": 1.0,
-   "time": "2026-12-24T19:25+00:00",
+   "time": "2026-12-24T19:37+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 0.82,
-   "time": "2026-12-24T19:09+00:00",
+   "value": 0.83,
+   "time": "2026-12-24T19:34+00:00",
    "source": "GON airport gauge"
   },
   {
