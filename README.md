@@ -59,3 +59,13 @@ To update right now: **Actions > Update outage graphics > Run workflow**. To sto
 - To add a river, add a line to `rivers/rivers.json` with its gauge code from [water.noaa.gov](https://water.noaa.gov).
 
 To update right now: **Actions > Update river graphs > Run workflow**. To stop it: **Actions > Update river graphs > ... > Disable workflow**.
+
+## Smaller rivers board (set to update every 15 minutes)
+https://raw.githubusercontent.com/weatherrach-ai/maximport/streams/smaller-rivers.jpg
+
+- Nine smaller rivers with a live USGS gauge and an official flood stage. These are levels right now, not forecasts.
+- The river closest to flooding is at the top. The trend compares the level with three hours earlier: rising is 0.2 ft or more, rising fast is 1 ft or more.
+- GitHub can run late, so always check the AS OF time. A gauge with no reading in the last 3 hours is left off.
+- The rivers, towns and flood stages are in `rivers/streams.json`. If the Weather Service changes a flood stage, change it there.
+
+To update right now: **Actions > Update smaller rivers board > Run workflow**.

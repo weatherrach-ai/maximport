@@ -1,0 +1,11 @@
+[
+ {"site":"01184490","name":"BROAD BROOK","town":"EAST WINDSOR","minor":7},
+ {"site":"01188000","name":"BUNNELL BROOK","town":"BURLINGTON","minor":7,"moderate":8,"major":9},
+ {"site":"01192500","name":"HOCKANUM RIVER","town":"EAST HARTFORD","minor":9,"moderate":11,"major":13},
+ {"site":"01121000","name":"MOUNT HOPE RIVER","town":"ASHFORD","minor":7,"moderate":8,"major":10},
+ {"site":"01191000","name":"N. BRANCH PARK RIVER","town":"HARTFORD","minor":8,"moderate":11,"major":13},
+ {"site":"01204000","name":"POMPERAUG RIVER","town":"SOUTHBURY","minor":9,"moderate":10,"major":12},
+ {"site":"01196500","name":"QUINNIPIAC RIVER","town":"WALLINGFORD","minor":10,"moderate":11.8,"major":13},
+ {"site":"01201487","name":"STILL RIVER","town":"BROOKFIELD","minor":12,"moderate":14,"major":16},
+ {"site":"01119500","name":"WILLIMANTIC RIVER","town":"COVENTRY","minor":8,"moderate":11,"major":14}
+]
