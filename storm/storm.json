@@ -1,0 +1,13 @@
+{
+ "_note": "One storm at a time. start and end are Eastern. After end, the pictures stop changing. Positions are label centers on the 1920 x 1080 basemap.",
+ "name": "CHRISTMAS EVE STORM",
+ "start": "2026-12-23T22:00",
+ "end": "2026-12-25T15:00",
+ "airports": {"BDL": "Windsor Locks", "HFD": "Hartford", "IJD": "Willimantic", "MMK": "Meriden", "DXR": "Danbury", "OXC": "Oxford", "HVN": "New Haven", "BDR": "Bridgeport", "GON": "Groton", "SNC": null},
+ "rain_observers": {"Norfolk": {"lat": 41.972, "lon": -73.221, "coop": "NFKC3"}, "Newtown": {"lat": 41.394, "lon": -73.33}, "Litchfield": {"lat": 41.77, "lon": -73.17}},
+ "gust_observers": {"Litchfield": {"lat": 41.73, "lon": -73.21}, "Stamford": {"lat": 41.045, "lon": -73.55}},
+ "positions": {
+  "rain": {"Norfolk": [655,262], "Litchfield": [672,415], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [518,580], "Oxford": [722,560], "Newtown": [615,700], "New Haven": [885,694], "Bridgeport": [700,826], "Groton": [1385,706]},
+  "gust": {"Litchfield": [672,400], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [520,608], "Oxford": [722,560], "New Haven": [885,694], "Bridgeport": [680,800], "Stamford": [455,905], "Groton": [1385,706]}
+ }
+}

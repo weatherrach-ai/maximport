@@ -1,0 +1,43 @@
+name: Update storm totals
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['storm/*.py', 'storm/storm.json', 'storm/assets/**', '.github/workflows/storm.yml']
+permissions:
+  contents: write
+concurrency:
+  group: storm
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow numpy eccodes
+      - name: Rebuild both maps three times, 14 minutes apart (GitHub starts timers late, so one run covers 40 minutes)
+        run: |
+          git config user.name "storm-updater"
+          git config user.email "actions@github.com"
+          ok=0
+          for pass in 1 2 3; do
+            rm -rf /tmp/storm
+            if python -W ignore storm/make_totals.py /tmp/storm; then
+              ok=1
+              if [ ! -f /tmp/storm/status.json ]; then echo "Storm is over"; break; fi
+              for try in 1 2 3 4; do
+                git fetch -q --depth 1 origin main && git reset -q --hard origin/main
+                cp /tmp/storm/* storm/
+                git add storm/rain-so-far.jpg storm/peak-gusts-so-far.jpg storm/status.json
+                git commit -qm "Storm totals" && git push -q origin HEAD:main && break
+                sleep 5
+              done
+            fi
+            if [ $pass -lt 3 ]; then sleep 840; fi
+          done
+          [ $ok = 1 ]

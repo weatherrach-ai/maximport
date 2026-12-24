@@ -13,7 +13,7 @@ Finished FOX61 Weather Impact graphics for TruVu Max. Each address below always 
 | Rain so far | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/rain-so-far.jpg |
 | Peak gusts so far | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/peak-gusts-so-far.jpg |
 
-The Christmas outlook was updated Dec 21, 2026 and does not update by itself. The rain and peak gust maps do not either: ask Claude to "update the storm totals," and check the AS OF time. Data: ECMWF, NOAA, Environment Canada, modified.
+The Christmas outlook was updated Dec 21, 2026 and does not update by itself. Data: ECMWF, NOAA, Environment Canada, modified.
 
 ## How the outage graphics update
 - **Eversource** loads by itself. The job is set for every 10 minutes, but GitHub can run it late.
@@ -27,6 +27,15 @@ The Christmas outlook was updated Dec 21, 2026 and does not update by itself. Th
 - Towns with their own electric company (Norwich, Wallingford and others) are not covered.
 
 To update right now: **Actions > Update outage graphics > Run workflow**. To stop it: **Actions > Update outage graphics > ... > Disable workflow**.
+
+## Storm totals: rain so far and peak gusts so far
+Measured numbers only, no forecasts. Also shown at https://weatherrach-ai.github.io/Model-blender-public-/storm-totals.html with the source and time of every number.
+- The job rebuilds both maps about every 15 minutes. GitHub can start it late, so always check the AS OF time.
+- Nine airports update by themselves. Norfolk, Newtown and Litchfield come from weather observers and change only when a new report is sent. When radar and nearby gauges show a report has fallen well behind, that town is left off until a newer one arrives.
+- If most airports stop reporting or the radar data is old, the last pictures stay up.
+- **For a new storm:** edit the name, start and end in `storm/storm.json`. After the end time the pictures stop changing. Titles, background and letters are pictures in `storm/assets/`, drawn from the style guide.
+
+To update right now: **Actions > Update storm totals > Run workflow**.
 
 ## River level graphs (update every hour)
 | River | Address |
