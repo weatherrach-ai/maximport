@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-24T22:22+00:00",
- "made": "2026-12-24T22:36+00:00",
+ "asof": "2026-12-24T22:43+00:00",
+ "made": "2026-12-24T22:51+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -35,8 +35,8 @@
   {
    "map": "rain",
    "town": "Willimantic",
-   "value": 2.23,
-   "time": "2026-12-24T22:16+00:00",
+   "value": 2.33,
+   "time": "2026-12-24T22:30+00:00",
    "source": "IJD airport gauge"
   },
   {
@@ -49,8 +49,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 3.44,
-   "time": "2026-12-24T22:19+00:00",
+   "value": 3.48,
+   "time": "2026-12-24T22:43+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -105,8 +105,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 1.36,
-   "time": "2026-12-24T21:52+00:00",
+   "value": 1.41,
+   "time": "2026-12-24T22:32+00:00",
    "source": "BDR airport gauge"
   },
   {
