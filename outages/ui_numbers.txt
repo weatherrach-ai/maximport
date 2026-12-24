@@ -1,21 +1,21 @@
 # United Illuminating numbers. Copy them from https://www.uinet.com/outages/reportviewoutage/viewoutagelist
 # Change the time AND the 'Current Num Out' for each town, then press Commit changes.
 # Numbers more than 1 hour old are ignored, and the graphic says EVERSOURCE ONLY.
-TIME: 12/24/2026 10:44 AM
-ANSONIA 8
-BRIDGEPORT 2
+TIME: 12/24/2026 1:34 PM
+ANSONIA 2639
+BRIDGEPORT 3
 DERBY 0
 EAST HAVEN 0
-EASTON 173
-FAIRFIELD 1474
-HAMDEN 26
-MILFORD 1
-NEW HAVEN 0
+EASTON 627
+FAIRFIELD 514
+HAMDEN 80
+MILFORD 44
+NEW HAVEN 8
 NORTH BRANFORD 4
-NORTH HAVEN 15
+NORTH HAVEN 69
 ORANGE 3
-SHELTON 4
-STRATFORD 578
-TRUMBULL 3
+SHELTON 20
+STRATFORD 121
+TRUMBULL 52
 WEST HAVEN 0
-WOODBRIDGE 37
+WOODBRIDGE 39
