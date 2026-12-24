@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Flood Hub</title>
+<meta name="claude:search" content="River Flood Hub: a Connecticut flood desk page. A town map with river gauges colored by flood category, a ranked list of rivers with level, flood stage, forecast crest and a chart for each, CREST maximum unit streamflow from NOAA's MRMS FLASH system for flash flooding, active National Weather Service flood alerts, a log of new alerts, and every other USGS stream gauge in the state. Navy, white and light blue broadcast weather styling.">
+<meta name="robots" content="noindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a35);--pan:light-dark(#e9f3fc,#0f2a50);--ink:light-dark(#022E67,#eaf3ff);--sub:light-dark(#285DA3,#9cc4f2);--line:light-dark(#c3d3e8,#2a4a78);--c1:#F99729;--c2:#E03535;--c3:#A238D1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding-inline:16px}section{padding-block:34px}section.alt{background:var(--pan)}
+h1,h2,h3,b,th{font-weight:800}h2{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0 0 8px;text-transform:uppercase}h3{font-size:19px;margin:22px 0 6px}
+.n{color:var(--sub);margin:0 0 14px;max-width:70ch}a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px;padding:0 14px;border:2px solid var(--sub);background:transparent;color:var(--ink)}
+button[aria-pressed=true]{background:#022E67;border-color:#022E67;color:#fff;font-weight:800}:root[data-theme=dark] button[aria-pressed=true]{background:#59C8FF;border-color:#59C8FF;color:#022E67}
+:focus-visible{outline:3px solid #59C8FF;outline-offset:2px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+svg{display:block;width:100%}svg text{font-family:Figtree,system-ui,sans-serif;font-weight:800}
+.tag{display:inline-block;padding:2px 9px;font-weight:800;font-size:14px;background:#285DA3;color:#fff;white-space:nowrap}.tag.k1{background:var(--c1);color:#022E67}.tag.k2{background:var(--c2)}.tag.k3{background:var(--c3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#022E67 url(bg_blue.webp) center/cover;color:#fff;padding:20px 0 26px}
+.bar{background:#fff;color:#022E67;display:flex;align-items:center;gap:10px 28px;padding:12px 20px;flex-wrap:wrap}.bar img{height:58px;max-width:100%}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1;margin:0;text-transform:uppercase}
+#top{padding:16px 20px;margin-top:14px;background:#022E67;border:4px solid #fff}#top.k1{background:var(--c1);color:#022E67}#top.k2{background:var(--c2)}#top.k3{background:var(--c3)}
+#top b{display:block;font-size:clamp(23px,3.6vw,38px);line-height:1.08;text-transform:uppercase}#top span{display:block;margin-top:6px;font-size:17px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.keys div{background:#fff;color:#022E67;padding:12px 16px}.keys strong{display:block;font-weight:800;font-size:clamp(36px,5vw,58px);line-height:1}.keys span{display:block;line-height:1.25}
+#upd{margin:12px 0 0;background:#022E67;padding:8px 16px;font-size:15px}#upd.old{background:#D71B32;font-weight:800}
+@media(max-width:800px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.bar img{height:44px}}
+</style>
+<header><div class="w"><div class="bar"><img src="logo.png" alt="FOX61 Weather Impact"><h1>River Flood Hub</h1></div>
+<div id="top"><b>Loading river data</b></div><div class="keys" id="keys"></div><p id="upd" role="status"></p></div></header>
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}#mapbox{position:sticky;top:12px}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}#mapbox{position:static}}
+#map{background:#285DA3}#map .tn{fill:#fff;stroke:#A3B1CB;stroke-width:1}#map .rv{fill:none;stroke:#59C8FF;stroke-width:4;stroke-linejoin:round}#map .ln{fill:none;stroke:#7f93b5;stroke-width:1}
+#map g[role=button]{cursor:pointer}#map .lb{font-size:27px;fill:#022E67;stroke:#fff;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:15px}.key i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #022E67}
+#list{border-top:2px solid var(--ink)}.rw{border-bottom:1px solid var(--line)}.rw>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;padding:11px 2px;align-items:center;line-height:1.3}
+.rw>button b{font-size:18px}.rw>button small{font-size:15px;color:var(--sub);grid-column:1/-1}.rw>button[aria-expanded=true]{border-bottom:0}.sh{margin:20px 0 8px}
+.ch{padding:0 0 16px}.ch p{margin:8px 0 0;font-size:15px;color:var(--sub)}
+</style>
+<section id="rivers"><div class="w"><h2>Rivers</h2><p class="n">Every Connecticut river gauge with an official flood stage. Tap a dot or a river for its chart.</p>
+<div class="duo"><div id="mapbox"><div class="tabs" id="mv" role="group" aria-label="Map view"><button data-v="f" aria-pressed="true">Worst ahead</button><button data-v="o" aria-pressed="false">Right now</button><button data-v="c" aria-pressed="false">CREST streamflow</button></div><svg id="map" viewBox="0 0 1000 765" role="img" aria-label="Connecticut map of river gauges"></svg><div class="key" id="mk"></div></div><div id="list"></div></div></div></section>
+<style>.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}.lv div{padding:12px 14px;border:3px solid var(--k);background:var(--bg)}.lv .on{background:var(--k);color:var(--t)}.lv b{display:block;font-size:19px;line-height:1.15}.lv span{font-size:15px;display:block;line-height:1.35}@media(max-width:600px){.lv{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--sub)}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:800}@media(max-width:600px){th,td{font-size:14px;padding:8px 4px}}</style>
+<section id="crest" class="alt"><div class="w"><h2>CREST unit streamflow</h2><p class="n">CREST maximum unit streamflow from NOAA's MRMS system: how much water each square kilometer of land is sending into streams, at its highest from 30 minutes ago to 12 hours ahead. It uses only rain that radar has already seen, so it can jump quickly in a downpour.</p>
+<p id="cs" style="font-size:20px;font-weight:800;line-height:1.3"></p><div class="lv" id="lv"></div>
+<div class="duo"><div><h3 style="margin-top:0">Highest value in Connecticut, last 24 hours</h3><svg id="ch" role="img" aria-label="CREST maximum over the last 24 hours"></svg></div><div><h3 style="margin-top:0">Highest towns in the last hour</h3><table id="ct"></table></div></div>
+<p class="n" style="margin-top:16px">On quiet days a few tiny brooks still show about 1.2. This is a model estimate and not a flood report. <a href="https://mrms.nssl.noaa.gov/qvs/product_viewer/">Open the MRMS viewer</a></p></div></section>
+<style>.al{border-bottom:1px solid var(--line);padding:12px 0}.al b{font-size:18px}.al p{margin:4px 0 0;max-width:75ch}</style>
+<section id="nws"><div class="w"><h2>NWS flood alerts</h2><div id="na"></div></div></section>
+<section id="log" class="alt"><div class="w"><h2>Alert log</h2><p class="n">A new line is added when a river reaches flood stage or a higher category, a forecast calls for flooding, the Weather Service issues a flood alert for Connecticut, CREST reaches 2.0 in a town, or a river with no flood stage reaches its typical yearly high.</p><div id="lg"></div></div></section>
+<section id="other"><div class="w"><h2>Rivers with no official flood stage</h2><p class="n">The Weather Service has not set flood stages for these USGS gauges. The hub compares the flow with each river's own yearly highs since 1986. 100% matches its typical highest flow of the year, and that is when you get an alert. It means high water, not confirmed flooding. A dash means there is not enough history or no flow reading now, so no alert.</p><table id="ot"></table><button id="om" style="margin-top:12px">Show all</button></div></section>
+<section class="alt"><div class="w"><h2>Sources</h2><p class="n">This page is not an official warning. For safety decisions, follow the National Weather Service. Levels: USGS, provisional. Flood stages and forecasts: NOAA National Water Prediction Service. Alerts: National Weather Service. CREST: NOAA MRMS/FLASH. The 2.0 level comes from an NWS Memphis study and 3.0 from an NWS Burlington study. The 1.5 level is this page's own early heads-up. River forecasts stop after 2 to 3 days. Tides are not included, except in the NWS alerts.</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),Z='America/New_York';
+const F=(t,o)=>new Date(t*1e3).toLocaleString('en-US',{timeZone:Z,...o}),hr=t=>F(t,t%3600?{hour:'numeric',minute:'2-digit'}:{hour:'numeric'}),dy=t=>F(t,{weekday:'short'}),wh=t=>hr(t)+' '+dy(t);
+const CN=['No flooding','Minor','Moderate','Major'],CC=['#59C8FF','#F99729','#E03535','#A238D1'],ft=v=>v.toFixed(1)+' ft';
+let D,G,view='f',open=null,all=false;
+const X=o=>(o+73.74)*.749/1.4755*1000,Y=a=>(42.07-a)/1.4755*1000,P=r=>'M'+r.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L');
+const pk=r=>r.pk?.c||0,worst=r=>Math.max(r.c,pk(r));
+const mv=d=>d>=.05?`up ${d.toFixed(1)} ft in 3 hours`:d<=-.05?`down ${(-d).toFixed(1)} ft in 3 hours`:'steady';
+const cc=v=>v<.5?null:v<1.5?'#9fdcff':v<2?'#285DA3':v<3?'#F99729':'#E03535';
+function top(){
+ const f=D.rivers.filter(r=>r.c),a=D.rivers.filter(r=>!r.c&&pk(r)),r=D.rivers[0],cl=D.crest?.l||0,rl=r?worst(r):0,hw=D.other.filter(o=>o.h);let h,s,k=rl;
+ if(cl>=2&&cl>rl){k=cl;h='CREST streamflow is '+(cl==3?'serious':'concerning');s=D.crest.towns.filter(t=>t.l>=2).map(t=>t.n).join(', ')}
+ else if(r&&r.c&&r.c>=pk(r)){h=`${r.name}: ${CN[r.c]} flooding now`;s=`${ft(r.v)} at ${wh(r.t)}. Flood stage is ${r.th.minor} ft.`}
+ else if(rl){h=`${r.name}: ${CN[rl]} flooding forecast`;s=`${ft(r.v)} now, ${ft(r.pk.v)} around ${wh(r.pk.t)}. ${r.pk.fs&&!r.c?'Reaches flood stage around '+wh(r.pk.fs)+'.':''}`}
+ else{h='No river flooding now or in the forecast';s='Every gauge with a flood stage is below it.'}
+ $('top').className='k'+k;$('top').innerHTML=`<b>${E(h)}</b><span>${E(s)}</span>${hw.length?`<span>High water with no official flood stage: ${E(hw.map(o=>o.name).join(', '))}</span>`:''}`;
+ $('keys').innerHTML=[[f.length,f.length==1?'river flooding now':'rivers flooding now'],[a.length,a.length==1?'river forecast to flood':'rivers forecast to flood'],[D.nws.length,'NWS flood alerts in Connecticut'],[D.crest?D.crest.pk.toFixed(1):'–','CREST high. Concerning starts at 2.0']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+ const m=Math.round((Date.now()/1e3-D.made)/60),u=$('upd');u.className=m>180?'old':'';
+ u.textContent=(D.live?`River levels loaded ${hr(D.live)}. Forecasts, alerts and CREST updated `:`Updated `)+`${hr(D.made)} ${F(D.made,{weekday:'long',month:'short',day:'numeric'})}`+(m>180?`. This data is ${Math.round(m/60)} hours old. Check the live gauges before using it.`:'')+(D.errs.length?`. Did not load, so older or missing here: ${D.errs.join(', ')}.`:'')}
+function map(){
+ let h='';for(const t of G.towns)h+=`<path class="tn" d="${t.map(P).join('Z')}Z"/>`;
+ if(view=='c'&&D.crest){const g=G.grid,b=atob(D.crest.g),t=atob(g.b),w=.749*.01/1.4755*1000+.4,q=.01/1.4755*1000+.4;let c='';
+  for(let i=0;i<b.length;i++){if(!t.charCodeAt(i))continue;const k=cc(b.charCodeAt(i)/20);if(k)c+=`<rect x="${X(g.x0+(i%g.w-.5)*.01).toFixed(1)}" y="${Y(g.y0-((i/g.w|0)-.5)*.01).toFixed(1)}" width="${w}" height="${q}" fill="${k}"/>`}
+  h+=c;for(const t of G.towns)h+=`<path class="ln" d="${t.map(P).join('Z')}Z"/>`}
+ else{for(const r of G.rivers)h+=`<path class="rv" d="${P(r)}"/>`;
+  const lv=r=>view=='o'?r.c:worst(r);
+  [...D.rivers].sort((a,b)=>lv(a)-lv(b)).forEach(r=>{const c=lv(r),x=X(r.lon),y=Y(r.lat),R=c?17:10,l=x>800;
+   h+=`<g role="button" tabindex="0" data-id="${E(r.id)}" aria-label="${E(r.name)}, ${CN[c]}"><circle cx="${x}" cy="${y}" r="30" fill="transparent"/><circle cx="${x}" cy="${y}" r="${R}" fill="${CC[c]}" stroke="${r.id==open?'#59C8FF':'#022E67'}" stroke-width="${r.id==open?8:4}"/>${c?`<text class="lb" x="${x+(l?-24:24)}" y="${y+(x>870?-20:9)}" text-anchor="${l?'end':'start'}">${(view=='o'||r.c>=pk(r)?r.v:r.pk.v).toFixed(1)} ft</text>`:''}</g>`})}
+ $('map').innerHTML=h;
+ $('mk').innerHTML=(view=='c'?[['#9fdcff','0.5 to 1.5'],['#285DA3','1.5 Keep an eye on it'],['#F99729','2.0 Concerning'],['#E03535','3.0 Serious']]:CN.map((n,i)=>[CC[i],n])).map(k=>`<span><i style="background:${k[0]}"></i>${k[1]}</span>`).join('')+(view=='c'&&D.crest?`<span>Model time ${wh(D.crest.t)}</span>`:'')}
+function chart(el,r){
+ const W=el.clientWidth||340,H=300,L=W<420?82:104,B=34,th=['minor','moderate','major'].filter(k=>r.th[k]!=null),n=th.length,bh=52,z=H-B,y0=n*bh+4,pts=[...r.ob,...(r.fc||[])];
+ const mn=Math.min(...pts.map(p=>p[1])),lo=Math.min(mn,r.th.minor)-Math.max(.6,(r.th.minor-mn)*.18),hi=Math.max(r.th[th[n-1]]*1.15,...pts.map(p=>p[1]*1.03)),ed=[...th.map(k=>r.th[k]),hi];
+ const y=v=>{if(v<=ed[0])return z-(v-lo)/(ed[0]-lo)*(z-y0);for(let i=0;i<n;i++)if(v<=ed[i+1])return y0-(i+(v-ed[i])/(ed[i+1]-ed[i]))*bh;return 4};
+ const a=pts[0][0],b=pts[pts.length-1][0],x=t=>L+(t-a)/(b-a)*(W-L-12);
+ let h=`<rect width="${W}" height="${H}" fill="#022E67"/>`;
+ th.forEach((k,i)=>{const c=CC[{minor:1,moderate:2,major:3}[k]],t=y0-(i+1)*bh;h+=`<rect y="${t}" width="${W}" height="${bh-2}" fill="${c}"/><text x="8" y="${t+22}" font-size="14" fill="${k=='minor'?'#022E67':'#fff'}">${k[0].toUpperCase()+k.slice(1)}</text><text x="8" y="${t+40}" font-size="14" fill="${k=='minor'?'#022E67':'#fff'}">${r.th[k]} ft</text>`});
+ let seen='';for(let t=Math.ceil(a/3600)*3600;t<=b;t+=3600){const q=+F(t,{hour:'numeric',hour12:false});if(q%24==0)h+=`<path d="M${x(t)} 4V${z}" stroke="#fff" stroke-opacity=".35"/>`;if(q==12)h+=`<text x="${x(t)}" y="${H-11}" text-anchor="middle" font-size="15" fill="#fff">${dy(t)}</text>`}
+ const line=(p,c)=>{const d='M'+p.map(q=>x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('L');return `<path d="${d}" fill="none" stroke="#022E67" stroke-width="9" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`};
+ if(r.fc)h+=line([[r.t,r.v],...r.fc],'#59C8FF');h+=line(r.ob,'#fff');
+ const tx=(X,Y,s,an)=>`<text x="${X}" y="${Y}" text-anchor="${an}" font-size="17" fill="#fff" stroke="#022E67" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${s}</text>`;
+ const nx=x(r.t);h+=`<circle cx="${nx}" cy="${y(r.v)}" r="7" fill="#fff" stroke="#022E67" stroke-width="2"/>`+tx(Math.max(L+4,Math.min(nx,W-90)),y(r.v)-16>20?y(r.v)-16:y(r.v)+28,'Now '+ft(r.v),nx>W*.7?'end':'middle');
+ if(r.pk&&r.pk.v>r.v+.3){const px=x(r.pk.t),py=y(r.pk.v);h+=`<circle cx="${px}" cy="${py}" r="8" fill="${CC[r.pk.c]}" stroke="#fff" stroke-width="3"/>`+tx(px>W*.75?px-14:px,py+(px>W*.75?6:30),ft(r.pk.v),px>W*.75?'end':'middle')}
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.style.height=H+'px';el.innerHTML=h}
+function list(){
+ const row=r=>{const w=worst(r),o=r.id==open,now=r.c&&r.c>=pk(r);
+  return `<div class="rw" id="r-${E(r.id)}"><button aria-expanded="${o}" data-id="${E(r.id)}"><b>${E(r.name)}</b><span class="tag k${w}">${w?CN[w]+(now?' now':' forecast'):r.v>=(r.th.action??1e9)?'Near flood stage':'Below'}</span><small>${ft(r.v)} now, ${mv(r.d3)}. Flood stage ${r.th.minor} ft.${r.pk&&r.pk.v>r.v+.3?` Forecast ${ft(r.pk.v)} ${wh(r.pk.t)}${r.pk.up?', still rising':''}.`:''}</small></button>${o?`<div class="ch"><svg role="img" aria-label="Level chart for ${E(r.name)}"></svg><p>White is measured, light blue is the NWS forecast. Bands are equal height, so the climb is not to scale. Reading from ${wh(r.t)}${r.old?' (gauge did not load this time)':''}.${r.q!=null?` Flow ${r.q.toLocaleString()} cubic feet per second.`:''}${r.pk?.fs&&!r.c?` Reaches flood stage around ${wh(r.pk.fs)}.`:''} <a href="https://water.noaa.gov/gauges/${E(r.id)}">NWS gauge page</a></p></div>`:''}</div>`};
+ const a=D.rivers.filter(worst),b=D.rivers.filter(r=>!worst(r));
+ $('list').innerHTML=(a.length?`<h3 class="sh">Flooding or forecast to flood</h3>`+a.map(row).join(''):'')+`<h3 class="sh">Below flood stage</h3>`+b.map(row).join('');
+ const s=document.querySelector('.ch svg'),r=D.rivers.find(r=>r.id==open);if(s)chart(s,r)}
+function pick(id,go){open=open==id&&!go?null:id;list();map();if(go)$('r-'+id)?.scrollIntoView({block:'nearest'})}
+function crest(){const c=D.crest;if(!c){$('cs').textContent='CREST data did not load.';return}
+ $('cs').textContent=c.l==0?`Not concerning now. The highest value in Connecticut in the last hour is ${c.pk.toFixed(1)}.`:`${c.n[0]} ${c.n[0]==1?'town is':'towns are'} at 1.5 or higher, ${c.n[1]} at 2.0 or higher and ${c.n[2]} at 3.0 or higher.`;
+ $('lv').innerHTML=[['Keep an eye on it','#285DA3','#fff','Early heads-up'],['Concerning','#F99729','#022E67','Flash flooding becomes possible. You get an alert.'],['Serious','#E03535','#fff','Flash flooding is more likely']].map((l,i)=>`<div class="${c.l==i+1?'on':''}" style="--k:${l[1]};--t:${l[2]}"><b>${l[0]}: ${D.lim[i].toFixed(1)}+</b><span>About ${Math.round(D.lim[i]*91.47/5)*5} cfs per square mile. ${l[3]}</span></div>`).join('');
+ $('ct').innerHTML='<tr><th>Town</th><th>m³/s/km²</th><th>cfs/mi²</th></tr>'+c.towns.slice(0,c.l?15:6).map(t=>`<tr><td>${E(t.n)}${t.l?` <span class="tag k${t.l-1}">${['','Keep an eye','Concerning','Serious'][t.l]}</span>`:''}</td><td>${t.m.toFixed(1)}</td><td>${Math.round(t.m*91.47/5)*5}</td></tr>`).join('');
+ const s=$('ch'),W=s.clientWidth||340,H=230,m=Math.max(4,...c.hist.map(h=>h[1]*1.1)),a=c.hist[0][0],b=c.hist[c.hist.length-1][0],x=t=>34+(t-a)/((b-a)||1)*(W-46),y=v=>H-28-v/m*(H-40);
+ let h=[[0,'#59C8FF',.18],[1.5,'#285DA3',.35],[2,'#F99729',.55],[3,'#E03535',.55]].map((q,i,A)=>{const t=y(A[i+1]?.[0]??m);return `<rect x="34" y="${t}" width="${W-46}" height="${y(q[0])-t}" fill="${q[1]}" opacity="${q[2]}"/><text x="28" y="${y(q[0])+5}" text-anchor="end" font-size="14" fill="var(--ink)">${q[0]}</text>`}).join('');
+ h+=`<path d="M${c.hist.map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><text x="34" y="${H-6}" font-size="14" fill="var(--ink)">${wh(a)}</text><text x="${W-12}" y="${H-6}" text-anchor="end" font-size="14" fill="var(--ink)">${wh(b)}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';s.innerHTML=h}
+function rest(){
+ $('na').innerHTML=D.nws.length?D.nws.map(a=>`<div class="al"><b>${E(a.e)}</b><p>${a.r?E(a.r)+'. ':''}${E(a.w)}</p><p style="color:var(--sub)">${E(a.a.join(', '))}. ${a.on*1e3>Date.now()?'From '+wh(a.on)+' until':'Until'} ${wh(a.end)}.</p></div>`).join(''):'<p>No flood alerts for Connecticut right now.</p>';
+ $('lg').innerHTML=D.log.length?D.log.slice(0,25).map(a=>`<div class="al"><span class="tag k${(a.k=='nws'&&a.l<3?0:a.l)}">${wh(a.t)}</span><p>${E(a.x)}</p></div>`).join(''):'<p>Nothing yet.</p>';
+ $('ot').innerHTML='<tr><th>Gauge</th><th>Now</th><th>3-hour change</th><th>Of typical yearly high</th></tr>'+(all?D.other:D.other.slice(0,8)).map(o=>`<tr><td><a href="https://waterdata.usgs.gov/monitoring-location/USGS-${E(o.id)}/">${E(o.name)}</a>${o.h?` <span class="tag k${o.h-1}">${['','High water','Very high','Highest since 1986'][o.h]}</span>`:''}</td><td>${ft(o.v)}</td><td>${Math.abs(o.d3)<.05?'steady':(o.d3>0?'+':'−')+ft(Math.abs(o.d3))}</td><td>${o.p==null?'–':o.p+'%'}</td></tr>`).join('');$('om').textContent=all?'Show fewer':`Show all ${D.other.length}`}
+$('mv').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const q of $('mv').children)q.setAttribute('aria-pressed',q==b);map()};
+$('map').onclick=e=>{const g=e.target.closest('g');if(g)pick(g.dataset.id,1)};$('map').onkeydown=e=>{const g=e.target.closest('g');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(g.dataset.id,1)}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)};$('om').onclick=()=>{all=!all;rest()};
+// Fresh USGS levels, straight from USGS each time the page opens and every 10 minutes
+async function live(){try{
+ const by={};for(const r of D.rivers)if(r.same&&r.usgs)by[r.usgs]=[r,1];for(const o of D.other)by[o.id]=[o,0];
+ const j=await(await fetch('https://waterservices.usgs.gov/nwis/iv/?format=json&parameterCd=00065,00060&period=PT4H&sites='+Object.keys(by).join(','))).json();
+ for(const s of j.value.timeSeries){const x=by[s.sourceInfo.siteCode[0].value];if(!x)continue;const o=x[0],p=s.values[0].value.map(v=>[Date.parse(v.dateTime)/1e3,+v.value]).filter(v=>v[1]>-900);if(!p.length)continue;const z=p[p.length-1];
+  if(s.variable.variableCode[0].value=='00060'){o.q=Math.round(z[1]);const k=G.peaks[o.id];if(k&&!x[1]){o.p=Math.round(100*o.q/k.y);o.h=o.q>=k.m?3:o.q>=k.x?2:o.q>=k.y?1:0}}
+  else if(z[0]>=o.t){const a=p.reduce((a,b)=>Math.abs(b[0]-z[0]+10800)<Math.abs(a[0]-z[0]+10800)?b:a);if(x[1]){o.ob.push(...p.filter(v=>v[0]>o.t));o.c=['minor','moderate','major'].reduce((c,k,i)=>o.th[k]!=null&&z[1]>=o.th[k]?i+1:c,0);if(o.fc)o.fc=o.fc.filter(v=>v[0]>z[0])}o.t=z[0];o.v=z[1];o.d3=z[1]-a[1]}}
+ D.rivers.sort((a,b)=>worst(b)-worst(a)||b.c-a.c);D.other.sort((a,b)=>(b.p??-1)-(a.p??-1));D.live=Math.floor(Date.now()/6e4)*60;top();map();list();rest()}catch(e){console.warn('Live USGS levels did not load',e)}}
+Promise.all(['data.json','geo.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()))).then(([d,g])=>{D=d;G=g;open=D.rivers[0]?.id;top();map();list();crest();rest();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;list();crest()}});setInterval(top,60000);live();setInterval(live,600000)}).catch(e=>{$('top').innerHTML='<b>The river data did not load</b><span>Reload the page to try again.</span>';console.error(e)});
+}</script></body></html>

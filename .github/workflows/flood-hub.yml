@@ -1,0 +1,57 @@
+name: Update flood hub
+on:
+  schedule:
+    - cron: '11,26,41,56 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['hub/**', '.github/workflows/flood-hub.yml']
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: flood-hub
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q eccodes numpy
+      - name: Start from the last data, which remembers what was already alerted
+        run: |
+          mkdir -p /tmp/hub
+          cp hub/site/* /tmp/hub/
+          refs=$(git ls-remote --heads origin flood-hub)
+          if [ -n "$refs" ]; then
+            git fetch -q --depth 1 origin flood-hub
+            git show FETCH_HEAD:data.json > /tmp/hub/data.json
+          fi
+      - run: python hub/collect.py /tmp/hub | tee /tmp/out.txt
+      - name: Send new alerts as a GitHub issue, which GitHub emails to the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python - <<'P'
+          import os
+          a=[l[2:] for l in open('/tmp/out.txt').read().partition('NEW ALERTS:\n')[2].splitlines() if l.startswith('- ')]
+          if a:
+              t=a[0].split(': ')[0].split('. ')[0][:110]
+              open('/tmp/title','w').write(t+(f' (+{len(a)-1} more)' if len(a)>1 else ''))
+              open('/tmp/body','w').write('@'+os.environ['OWNER']+'\n\n'+'\n'.join('- '+x for x in a)+'\n\nAutomatic check of USGS, NWS and NOAA MRMS data. CREST is a model estimate, and "high water" is not an NWS flood category. Follow NWS warnings first.\n')
+          P
+          if [ -f /tmp/title ]; then gh issue create -R "$GITHUB_REPOSITORY" --title "$(cat /tmp/title)" --body-file /tmp/body; fi
+      - name: Put the page on the flood-hub branch (always one commit, so the repo stays small)
+        run: |
+          cd /tmp/hub
+          touch .nojekyll
+          git init -q -b flood-hub
+          git config user.name "flood-hub-updater"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -qm "Flood hub"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" flood-hub
