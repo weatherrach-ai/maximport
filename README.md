@@ -75,6 +75,7 @@ Page, once GitHub Pages is on: https://weatherrach-ai.github.io/maximport/
 
 - To turn the page on, one time: **Settings > Pages > Deploy from a branch > `flood-hub`, `/ (root)` > Save**.
 - Covers Connecticut river gauges with official flood stages and forecasts, other USGS gauges, NWS flood alerts, and CREST unit streamflow from NOAA MRMS.
+- The Smaller Rivers board is on the page too, under the river list. It always shows the newest picture.
 - River levels load fresh from USGS each time the page is opened. Everything else is as new as the last check. GitHub can run late, so look at the time at the top.
 - New alerts are posted under **Issues**, and GitHub emails them to the owner. An alert goes out when a river reaches a flood category or is forecast to, when NWS issues a flood alert for Connecticut, when CREST reaches 2.0 in a town, or when a river with no flood stage reaches its typical yearly high.
 - "High water" is a comparison with each river's own yearly highs since 1986. It is not an NWS flood category.
