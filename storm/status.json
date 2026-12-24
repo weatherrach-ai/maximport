@@ -1,14 +1,14 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-24T17:57+00:00",
- "made": "2026-12-24T18:10+00:00",
+ "asof": "2026-12-24T18:15+00:00",
+ "made": "2026-12-24T18:24+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
-   "value": 1.3,
-   "time": "2026-12-24T17:51+00:00",
+   "value": 1.34,
+   "time": "2026-12-24T18:06+00:00",
    "source": "BDL airport gauge"
   },
   {
@@ -49,8 +49,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 2.01,
-   "time": "2026-12-24T17:53+00:00",
+   "value": 2.24,
+   "time": "2026-12-24T18:12+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -64,7 +64,7 @@
    "map": "rain",
    "town": "Danbury",
    "value": 4.06,
-   "time": "2026-12-24T17:57+00:00",
+   "time": "2026-12-24T18:12+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -105,8 +105,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 0.92,
-   "time": "2026-12-24T17:52+00:00",
+   "value": 0.95,
+   "time": "2026-12-24T18:05+00:00",
    "source": "BDR airport gauge"
   },
   {
