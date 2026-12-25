@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T03:28+00:00",
- "made": "2026-12-25T03:32+00:00",
+ "asof": "2026-12-25T03:36+00:00",
+ "made": "2026-12-25T03:46+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -21,8 +21,8 @@
   {
    "map": "rain",
    "town": "Hartford",
-   "value": 2.36,
-   "time": "2026-12-25T02:53+00:00",
+   "value": 2.45,
+   "time": "2026-12-25T03:36+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -91,8 +91,8 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 2.12,
-   "time": "2026-12-25T03:21+00:00",
+   "value": 2.14,
+   "time": "2026-12-25T03:29+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 2.32,
-   "time": "2026-12-25T03:16+00:00",
+   "value": 2.41,
+   "time": "2026-12-25T03:31+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -133,8 +133,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 2.24,
-   "time": "2026-12-25T02:15+00:00",
+   "value": 2.28,
+   "time": "2026-12-25T03:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
