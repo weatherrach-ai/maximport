@@ -84,6 +84,36 @@ def corrected(rad,gauges):
         for b,c,r in C:q=1/(((a-b)**2+((o-c)*.75)**2)/.01+.15);s=s+q*r;w=w+q
         return rad(a,o)*np.exp(s/w)
     return f
+def gauges():
+    """rain since START at the river-network gauges in storm.json: NOAA HADS running totals and USGS 15-minute amounts. {town: (lat, lon, rain, last time, source)}"""
+    L=CFG.get('rain_gauges',{});out={};a,b=START.astimezone(U),NOW+timedelta(hours=1);H={c['hads']:n for n,c in L.items() if 'hads' in c}
+    def keep(n,v,t,s):
+        if t and NOW-t<timedelta(hours=3) and v>0:out[n]=(L[n]['lat'],L[n]['lon'],round(v,2),t,s)
+        else:print(n,'gauge is not current, left off',t,v)
+    if H:
+        try:
+            t=get('https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?network=CT_DCP&what=txt&delim=comma&threshold=-99&'+'&'.join('stations='+x for x in H)+f'&sts={a-timedelta(hours=1):%Y-%m-%dT%H:%MZ}&ets={b:%Y-%m-%dT%H:%MZ}').decode();by={}
+            for r in csv.DictReader(io.StringIO(t)):
+                v=next((v for k,v in r.items() if k and k.startswith('PCI') and v not in('','M',None)),None)
+                if v:by.setdefault(r['station'],[]).append((datetime.strptime(r['utc_valid'],'%Y-%m-%d %H:%M:%S').replace(tzinfo=U),float(v)))
+            for s,n in H.items():
+                R=sorted(by.get(s,[]));B=[x for x in R if x[0]<=a+timedelta(minutes=30)]
+                if not B:print(n,'gauge has no reading at the start, left off');continue
+                R=[x for x in R if x[0]>=B[-1][0]];D=[y[1]-x[1] for x,y in zip(R,R[1:])]
+                if min(D,default=0)<-.02 or max(D,default=0)>1.5:print(n,'gauge jumped or was reset, left off');continue
+                keep(n,R[-1][1]-R[0][1],R[-1][0],f'{s} river-network gauge (NOAA HADS)')
+        except Exception as e:print('HADS',repr(e)[:100])
+    for n,c in L.items():
+        if 'usgs' not in c:continue
+        try:
+            V=[(datetime.fromisoformat(x['dateTime']),float(x['value'])) for q in js(f"https://waterservices.usgs.gov/nwis/iv/?format=json&sites={c['usgs']}&parameterCd=00045&startDT={a:%Y-%m-%dT%H:%MZ}")['value']['timeSeries'] for x in q['values'][0]['value']]
+            V=[x for x in V if x[0]>START]
+            if any(not 0<=v<1.5 for _,v in V):print(n,'gauge has a bad reading, left off');continue
+            hrs=(V[-1][0]-START).total_seconds()/3600
+            if len(V)<hrs*4*.9:print(n,'gauge is missing readings, left off');continue
+            keep(n,sum(v for _,v in V),V[-1][0],f"USGS rain gauge {c['usgs']}")
+        except Exception as e:print('USGS',n,repr(e)[:100])
+    return out
 # ---------- drawing (same math as style-guide/maps/storm-set/map.js) ----------
 MU=(-72.74598257383484,45.58912906387735);P=np.array([[591.1950007034916,1.9084694011581835,.0032515351138717266],[100.17970812435033,-497.04798286389195,.10364603745529377],[929.2988222155964,612.8613750272591,1]]);INV=np.linalg.inv(P)
 def px(lo,la):
@@ -132,7 +162,15 @@ def main():
     try:storm=[f for f in js(f"https://mesonet.agron.iastate.edu/geojson/lsr.php?sts={START.astimezone(U):%Y-%m-%dT%H:%MZ}&ets={NOW+timedelta(hours=1):%Y-%m-%dT%H:%MZ}&wfos=BOX,OKX,ALY")['features']]
     except Exception as e:storm=[];print('storm reports',repr(e)[:100])
     hidden=[]
+    for n,(a,o,v,w,s) in gauges().items():
+        est=float(fix(np.array(a),np.array(o)));bad=v<est*.6-.1 or v>est*1.7+.5
+        print(f'{n}: {v} at {clock(w)} ({s}); radar and gauges say about {est:.2f}'+(' -> DOES NOT FIT, left off' if bad else ''))
+        if bad:hidden.append((n,f'{v} at {clock(w)} does not fit radar and nearby gauges',est))
+        else:add('rain',n,a,o,v,w,s)
+    for n in CFG.get('rain_gauges',{}):
+        if n not in rain and n not in [h[0] for h in hidden]:hidden.append((n,'gauge not reporting',0))
     for n,c in CFG['rain_observers'].items():
+        if c.get('unless') in rain:hidden.append((n,f"{c['unless']} has a live gauge in the same spot on the map",0));continue
         # volunteer networks checked by people, not automated home stations
         C=[(v,w,f'{p} observer, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='rain' and near(pl,n) and re.search('cocorahs|co-?op|trained|spotter|asos|public',p,re.I)]
         for f in storm:
