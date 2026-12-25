@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T01:22+00:00",
- "made": "2026-12-25T01:36+00:00",
+ "asof": "2026-12-25T01:38+00:00",
+ "made": "2026-12-25T01:51+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -21,8 +21,8 @@
   {
    "map": "rain",
    "town": "Hartford",
-   "value": 2.13,
-   "time": "2026-12-25T00:53+00:00",
+   "value": 2.18,
+   "time": "2026-12-25T01:37+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -91,8 +91,8 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 1.78,
-   "time": "2026-12-25T01:13+00:00",
+   "value": 1.81,
+   "time": "2026-12-25T01:38+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 1.81,
-   "time": "2026-12-25T01:22+00:00",
+   "value": 1.85,
+   "time": "2026-12-25T01:36+00:00",
    "source": "GON airport gauge"
   },
   {
