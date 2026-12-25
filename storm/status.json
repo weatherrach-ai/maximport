@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T13:35+00:00",
- "made": "2026-12-25T13:46+00:00",
+ "asof": "2026-12-25T13:42+00:00",
+ "made": "2026-12-25T14:01+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -120,7 +120,7 @@
    "map": "rain",
    "town": "Groton",
    "value": 3.16,
-   "time": "2026-12-25T13:12+00:00",
+   "time": "2026-12-25T13:42+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -134,21 +134,21 @@
    "map": "rain",
    "town": "Falls Village",
    "value": 2.9,
-   "time": "2026-12-25T13:15+00:00",
+   "time": "2026-12-25T13:45+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thomaston",
    "value": 4.38,
-   "time": "2026-12-25T12:30+00:00",
+   "time": "2026-12-25T13:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 4.48,
-   "time": "2026-12-25T12:30+00:00",
+   "value": 4.5,
+   "time": "2026-12-25T13:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
