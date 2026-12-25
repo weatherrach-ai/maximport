@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T04:17+00:00",
- "made": "2026-12-25T04:22+00:00",
+ "asof": "2026-12-25T04:27+00:00",
+ "made": "2026-12-25T04:37+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -77,8 +77,8 @@
   {
    "map": "rain",
    "town": "Oxford",
-   "value": 5.31,
-   "time": "2026-12-25T03:56+00:00",
+   "value": 5.32,
+   "time": "2026-12-25T04:27+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -106,7 +106,7 @@
    "map": "rain",
    "town": "Bridgeport",
    "value": 1.81,
-   "time": "2026-12-25T04:09+00:00",
+   "time": "2026-12-25T04:20+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -133,8 +133,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 2.28,
-   "time": "2026-12-25T03:15+00:00",
+   "value": 2.29,
+   "time": "2026-12-25T04:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
