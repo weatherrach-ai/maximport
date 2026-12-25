@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T08:16+00:00",
- "made": "2026-12-25T08:29+00:00",
+ "asof": "2026-12-25T08:38+00:00",
+ "made": "2026-12-25T08:45+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -21,8 +21,8 @@
   {
    "map": "rain",
    "town": "Hartford",
-   "value": 2.65,
-   "time": "2026-12-25T08:10+00:00",
+   "value": 2.68,
+   "time": "2026-12-25T08:35+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -31,13 +31,6 @@
    "value": 61,
    "time": "2026-12-24T14:06+00:00",
    "source": "HFD airport"
-  },
-  {
-   "map": "rain",
-   "town": "Willimantic",
-   "value": 3.19,
-   "time": "2026-12-25T07:52+00:00",
-   "source": "IJD airport gauge"
   },
   {
    "map": "gust",
@@ -49,8 +42,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 4.18,
-   "time": "2026-12-25T07:53+00:00",
+   "value": 4.22,
+   "time": "2026-12-25T08:22+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -63,8 +56,8 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 5.21,
-   "time": "2026-12-25T07:53+00:00",
+   "value": 5.25,
+   "time": "2026-12-25T08:23+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -105,8 +98,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 1.92,
-   "time": "2026-12-25T07:52+00:00",
+   "value": 1.95,
+   "time": "2026-12-25T08:31+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -119,8 +112,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 2.83,
-   "time": "2026-12-25T08:16+00:00",
+   "value": 2.87,
+   "time": "2026-12-25T08:38+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -133,8 +126,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 2.65,
-   "time": "2026-12-25T07:15+00:00",
+   "value": 2.78,
+   "time": "2026-12-25T08:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
