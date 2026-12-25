@@ -1,14 +1,14 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T06:49+00:00",
- "made": "2026-12-25T06:51+00:00",
+ "asof": "2026-12-25T06:57+00:00",
+ "made": "2026-12-25T07:07+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
-   "value": 2.62,
-   "time": "2026-12-25T06:27+00:00",
+   "value": 2.64,
+   "time": "2026-12-25T06:57+00:00",
    "source": "BDL airport gauge"
   },
   {
@@ -22,7 +22,7 @@
    "map": "rain",
    "town": "Hartford",
    "value": 2.52,
-   "time": "2026-12-25T06:41+00:00",
+   "time": "2026-12-25T06:53+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -36,7 +36,7 @@
    "map": "rain",
    "town": "Willimantic",
    "value": 3.16,
-   "time": "2026-12-25T06:29+00:00",
+   "time": "2026-12-25T06:52+00:00",
    "source": "IJD airport gauge"
   },
   {
@@ -49,8 +49,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 4.09,
-   "time": "2026-12-25T06:27+00:00",
+   "value": 4.1,
+   "time": "2026-12-25T06:53+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -63,8 +63,8 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 5.15,
-   "time": "2026-12-25T06:15+00:00",
+   "value": 5.16,
+   "time": "2026-12-25T06:53+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -77,8 +77,8 @@
   {
    "map": "rain",
    "town": "Oxford",
-   "value": 5.39,
-   "time": "2026-12-25T06:49+00:00",
+   "value": 5.4,
+   "time": "2026-12-25T06:56+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -92,7 +92,7 @@
    "map": "rain",
    "town": "New Haven",
    "value": 2.2,
-   "time": "2026-12-25T06:43+00:00",
+   "time": "2026-12-25T06:53+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -106,7 +106,7 @@
    "map": "rain",
    "town": "Bridgeport",
    "value": 1.87,
-   "time": "2026-12-25T06:43+00:00",
+   "time": "2026-12-25T06:52+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 2.63,
-   "time": "2026-12-25T06:43+00:00",
+   "value": 2.65,
+   "time": "2026-12-25T06:56+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -140,22 +140,22 @@
   {
    "map": "rain",
    "town": "Thomaston",
-   "value": 4.1,
-   "time": "2026-12-25T05:30+00:00",
+   "value": 4.17,
+   "time": "2026-12-25T06:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 3.81,
-   "time": "2026-12-25T05:30+00:00",
+   "value": 3.89,
+   "time": "2026-12-25T06:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Norwich",
-   "value": 4.62,
-   "time": "2026-12-25T05:45+00:00",
+   "value": 4.82,
+   "time": "2026-12-25T06:45+00:00",
    "source": "YTCC3 river-network gauge (NOAA HADS)"
   },
   {
