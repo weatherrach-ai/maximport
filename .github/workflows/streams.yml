@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['rivers/make_streams.py', 'rivers/streams.json', '.github/workflows/streams.yml']
+    paths: ['rivers/make_streams.py', 'rivers/streams.json', 'rivers/make_flood_list.py', 'rivers/flood_spots.json', '.github/workflows/streams.yml']
 permissions:
   contents: write
 concurrency:
@@ -20,13 +20,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q pillow
-      - run: python rivers/make_streams.py /tmp/streams
-      - name: Put the picture on the streams branch (always one commit, so the repo stays small)
+      - name: Start from the last pictures, so one that fails keeps its old one
+        run: |
+          mkdir -p /tmp/streams
+          if git ls-remote --exit-code --heads origin streams >/dev/null; then
+            git fetch -q --depth 1 origin streams
+            git archive FETCH_HEAD | tar -x -C /tmp/streams
+          fi
+      - name: Make the pictures
+        run: |
+          ok=0
+          python rivers/make_streams.py /tmp/streams && ok=1 || echo "::warning::smaller rivers board not updated"
+          python rivers/make_flood_list.py /tmp/streams && ok=1 || echo "::warning::flooding list not updated"
+          [ $ok = 1 ]
+      - name: Put the pictures on the streams branch (always one commit, so the repo stays small)
         run: |
           cd /tmp/streams
           git init -q -b streams
           git config user.name "river-updater"
           git config user.email "actions@github.com"
           git add *.jpg
-          git commit -qm "Smaller rivers board"
+          git commit -qm "Smaller rivers board and flooding list"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" streams

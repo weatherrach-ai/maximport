@@ -94,3 +94,13 @@ Page, once GitHub Pages is on: https://weatherrach-ai.github.io/maximport/
 - The CREST levels are in the `CREST` line at the top of `hub/collect.py`.
 
 To update right now: **Actions > Update flood hub > Run workflow**. To stop it and its emails: **Actions > Update flood hub > ... > Disable workflow**.
+
+## Rivers flooding now, full screen list (set to update every 15 minutes)
+https://raw.githubusercontent.com/weatherrach-ai/maximport/streams/rivers-flooding-now.jpg
+
+- Lists every river spot above flood stage right now, worst first, out of 25 gauges with an official flood stage. Rivers join and drop off by themselves.
+- Arrows compare the level with three hours earlier and take the flood level color. STEADY means it moved less than 0.1 ft.
+- The time under the title is the oldest reading on the list. A gauge with no reading in the last 3 hours is left off.
+- With nothing flooding, it says NO RIVERS ABOVE FLOOD STAGE. With more than 14, it shows the worst 14.
+- It updates with the smaller rivers board: **Actions > Update smaller rivers board > Run workflow**.
+- Spots and flood stages are in `rivers/flood_spots.json`.
