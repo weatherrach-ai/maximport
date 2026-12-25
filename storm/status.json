@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T16:15+00:00",
- "made": "2026-12-25T16:27+00:00",
+ "asof": "2026-12-25T16:35+00:00",
+ "made": "2026-12-25T16:41+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -134,7 +134,7 @@
    "map": "rain",
    "town": "Falls Village",
    "value": 2.9,
-   "time": "2026-12-25T15:15+00:00",
+   "time": "2026-12-25T16:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -154,15 +154,15 @@
   {
    "map": "rain",
    "town": "Norwich",
-   "value": 5.85,
-   "time": "2026-12-25T15:45+00:00",
+   "value": 5.88,
+   "time": "2026-12-25T16:15+00:00",
    "source": "YTCC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Greenwich",
    "value": 2.56,
-   "time": "2026-12-25T14:45+00:00",
+   "time": "2026-12-25T15:45+00:00",
    "source": "USGS rain gauge 410051073373001"
   },
   {
