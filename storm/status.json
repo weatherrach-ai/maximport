@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T10:16+00:00",
- "made": "2026-12-25T10:29+00:00",
+ "asof": "2026-12-25T10:35+00:00",
+ "made": "2026-12-25T10:43+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -57,7 +57,7 @@
    "map": "rain",
    "town": "Danbury",
    "value": 5.31,
-   "time": "2026-12-25T09:53+00:00",
+   "time": "2026-12-25T10:31+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -70,8 +70,8 @@
   {
    "map": "rain",
    "town": "Oxford",
-   "value": 5.56,
-   "time": "2026-12-25T10:05+00:00",
+   "value": 5.57,
+   "time": "2026-12-25T10:28+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -112,8 +112,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 2.94,
-   "time": "2026-12-25T09:56+00:00",
+   "value": 2.99,
+   "time": "2026-12-25T10:34+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -126,8 +126,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 2.85,
-   "time": "2026-12-25T09:15+00:00",
+   "value": 2.9,
+   "time": "2026-12-25T10:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -154,8 +154,8 @@
   {
    "map": "rain",
    "town": "Greenwich",
-   "value": 2.51,
-   "time": "2026-12-25T08:45+00:00",
+   "value": 2.55,
+   "time": "2026-12-25T09:45+00:00",
    "source": "USGS rain gauge 410051073373001"
   },
   {
