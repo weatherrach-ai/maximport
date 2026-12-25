@@ -57,13 +57,13 @@ def reports():
             if datetime.fromisoformat(x['issuanceTime'])<START:continue
             try:t=js(x['@id'])['productText']
             except Exception:continue
-            ct=re.search(r'\.\.\.Connecticut\.\.\.(.*?)(?=\n\.\.\.(?:New York|New Jersey|Massachusetts|Vermont|Atlantic|Maritime|Long Island)[^\n]*\.\.\.|\n&&|\n\$\$)',t,re.S)
+            ct=re.search(r'\.\.\.Connecticut\.\.\.(.*?)(?=\n\.\.\.(?:New York|New Jersey|Massachusetts|Vermont|Atlantic|Maritime|Long Island)[^\n]*\.\.\.|\n&&|\n\$\$)',t,re.S|re.I) # some reports come in all capitals
             if not ct:continue
             for l in ct[1].split('\n'):
                 m=re.match(r'(.+?)\s+(\d+(?:\.\d+)?) (MPH|Inch|in)\s+(\d{4}) ([AP]M) (\d+)/(\d+)\s*(.*)',l.strip(),re.I)
                 if m:
                     w=datetime.strptime(f'{NOW.astimezone(E).year} {m[6]} {m[7]} {m[4]} {m[5]}','%Y %m %d %I%M %p').replace(tzinfo=E)
-                    if START<=w<=NOW+timedelta(minutes=10):out.append(('gust' if m[3].upper()=='MPH' else 'rain',m[1].strip(),float(m[2]),w,m[8].strip()))
+                    if START<=w<=NOW+timedelta(minutes=10):out.append(('gust' if m[3].upper()=='MPH' else 'rain',m[1].strip(),float(m[2]),w,'automated station' if re.match(r'\d+\.\d+N/',m[8]) else m[8].strip()))
     try:L=js('https://api.weather.gov/products/types/PNS/locations/BOX')['@graph'] # Boston covers northern Connecticut; its wind reports are read from the data lines
     except Exception as e:print('reports BOX',repr(e)[:100]);L=[]
     for x in L:
@@ -184,8 +184,8 @@ def main():
         if n not in rain and n not in [h[0] for h in hidden]:hidden.append((n,'gauge not reporting',0))
     for n,c in CFG['rain_observers'].items():
         if c.get('unless') in rain:hidden.append((n,f"{c['unless']} has a live gauge in the same spot on the map",0));continue
-        # volunteer networks checked by people, not automated home stations
-        C=[(v,w,f'{p} observer, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='rain' and near(pl,n) and re.search('cocorahs|co-?op|trained|spotter|asos|public',p,re.I)]
+        # volunteer networks checked by people, not automated home stations, unless storm.json says any_station (checked against radar)
+        C=[(v,w,f'{p} observer, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='rain' and near(pl,c.get('report',n)) and (c.get('any_station') or re.search('cocorahs|co-?op|trained|spotter|asos|public',p,re.I))]
         for f in storm:
             p=f['properties'];o,a=f['geometry']['coordinates'][:2]
             if p['typetext'].upper() in('RAIN','HEAVY RAIN') and p.get('magnitude') and km(a,o,c['lat'],c['lon'])<6.5:C.append((float(p['magnitude']),datetime.fromisoformat(p['valid'].replace('Z','+00:00')),f"{p['source']}, {p['city']}, in an NWS storm report"))
@@ -197,7 +197,7 @@ def main():
                     if q is None:break
                     tot+=q;C.append((round(tot,2),datetime(d.year,d.month,d.day,8,tzinfo=E),'NWS co-op climate station'));d+=timedelta(days=1)
             except Exception as e:print('co-op',repr(e)[:100])
-        est=float(fix(np.array(c['lat']),np.array(c['lon'])));C=[x for x in C if x[0]<=est*2.2+.75] # drops typos
+        est=float(fix(np.array(c['lat']),np.array(c['lon'])));C=[x for x in C if x[0]<=(est*1.5+.5 if c.get('any_station') else est*2.2+.75)] # drops typos
         if not C:hidden.append((n,'no report',est));continue
         v,w,s=max(C,key=lambda x:x[0]);old=v<est*.7-.1
         print(f'{n}: {v} at {clock(w)} ({s}); radar and gauges say about {est:.2f} now'+(' -> OUT OF DATE, left off' if old else ''))
@@ -205,7 +205,7 @@ def main():
         else:add('rain',n,c['lat'],c['lon'],round(v,2),w,s)
     cap=max(v[2] for v in gust.values())+12
     for n,c in CFG['gust_observers'].items():
-        C=[(round(v),w,f'{p}, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='gust' and near(pl,n) and v<=cap]
+        C=[(round(v),w,f'{p}, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='gust' and near(pl,c.get('report',n)) and v<=cap]
         if C:v,w,s=max(C,key=lambda x:x[0]);add('gust',n,c['lat'],c['lon'],v,w,s)
         else:hidden.append((n,'no gust report',0))
     if len(rain)<7 or len(gust)<7:sys.exit('Too few towns. Keeping the last pictures.')

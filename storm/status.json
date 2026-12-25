@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
  "asof": "2026-12-25T15:07+00:00",
- "made": "2026-12-25T15:12+00:00",
+ "made": "2026-12-25T15:14+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -148,7 +148,7 @@
    "map": "rain",
    "town": "Thompson",
    "value": 4.52,
-   "time": "2026-12-25T14:30+00:00",
+   "time": "2026-12-25T14:46+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -166,6 +166,20 @@
    "source": "USGS rain gauge 410051073373001"
   },
   {
+   "map": "rain",
+   "town": "Ridgefield",
+   "value": 6.52,
+   "time": "2026-12-25T00:25+00:00",
+   "source": "automated station observer, 1 N RIDGEFIELD, in an NWS report"
+  },
+  {
+   "map": "rain",
+   "town": "E. Hampton",
+   "value": 5.28,
+   "time": "2026-12-25T00:25+00:00",
+   "source": "automated station observer, 3 SW EAST HAMPTON, in an NWS report"
+  },
+  {
    "map": "gust",
    "town": "Litchfield",
    "value": 49,
@@ -175,9 +189,9 @@
   {
    "map": "gust",
    "town": "Stamford",
-   "value": 54,
-   "time": "2026-12-24T12:30+00:00",
-   "source": "CWOP, 1 SW Stamford, in an NWS report"
+   "value": 60,
+   "time": "2026-12-24T15:24+00:00",
+   "source": "CWOP, 1 NE STAMFORD, in an NWS report"
   },
   {
    "map": "gust",
