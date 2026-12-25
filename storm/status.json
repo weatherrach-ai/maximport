@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T12:25+00:00",
- "made": "2026-12-25T12:37+00:00",
+ "asof": "2026-12-25T12:45+00:00",
+ "made": "2026-12-25T12:58+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -22,7 +22,7 @@
    "map": "rain",
    "town": "Hartford",
    "value": 2.9,
-   "time": "2026-12-25T12:00+00:00",
+   "time": "2026-12-25T12:45+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -78,7 +78,7 @@
    "map": "rain",
    "town": "Oxford",
    "value": 5.57,
-   "time": "2026-12-25T11:56+00:00",
+   "time": "2026-12-25T12:40+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -141,14 +141,14 @@
    "map": "rain",
    "town": "Thomaston",
    "value": 4.38,
-   "time": "2026-12-25T11:30+00:00",
+   "time": "2026-12-25T12:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 4.39,
-   "time": "2026-12-25T11:30+00:00",
+   "value": 4.48,
+   "time": "2026-12-25T12:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -162,7 +162,7 @@
    "map": "rain",
    "town": "Greenwich",
    "value": 2.56,
-   "time": "2026-12-25T10:45+00:00",
+   "time": "2026-12-25T11:45+00:00",
    "source": "USGS rain gauge 410051073373001"
   },
   {
