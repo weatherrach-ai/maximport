@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T11:36+00:00",
- "made": "2026-12-25T11:46+00:00",
+ "asof": "2026-12-25T11:49+00:00",
+ "made": "2026-12-25T12:01+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -36,7 +36,7 @@
    "map": "rain",
    "town": "Willimantic",
    "value": 3.27,
-   "time": "2026-12-25T11:23+00:00",
+   "time": "2026-12-25T11:47+00:00",
    "source": "IJD airport gauge"
   },
   {
@@ -78,7 +78,7 @@
    "map": "rain",
    "town": "Oxford",
    "value": 5.57,
-   "time": "2026-12-25T11:25+00:00",
+   "time": "2026-12-25T11:49+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 3.09,
-   "time": "2026-12-25T11:29+00:00",
+   "value": 3.11,
+   "time": "2026-12-25T11:40+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -141,14 +141,14 @@
    "map": "rain",
    "town": "Thomaston",
    "value": 4.38,
-   "time": "2026-12-25T10:30+00:00",
+   "time": "2026-12-25T11:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 4.24,
-   "time": "2026-12-25T10:30+00:00",
+   "value": 4.39,
+   "time": "2026-12-25T11:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
