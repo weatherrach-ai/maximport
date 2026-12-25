@@ -1,14 +1,14 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T05:01+00:00",
- "made": "2026-12-25T05:19+00:00",
+ "asof": "2026-12-25T05:26+00:00",
+ "made": "2026-12-25T05:34+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
-   "value": 2.53,
-   "time": "2026-12-25T04:51+00:00",
+   "value": 2.54,
+   "time": "2026-12-25T05:13+00:00",
    "source": "BDL airport gauge"
   },
   {
@@ -49,8 +49,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 4.03,
-   "time": "2026-12-25T05:01+00:00",
+   "value": 4.05,
+   "time": "2026-12-25T05:26+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -63,8 +63,8 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 5.07,
-   "time": "2026-12-25T04:53+00:00",
+   "value": 5.12,
+   "time": "2026-12-25T05:14+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -91,8 +91,8 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 2.16,
-   "time": "2026-12-25T04:53+00:00",
+   "value": 2.17,
+   "time": "2026-12-25T05:14+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -105,8 +105,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 1.83,
-   "time": "2026-12-25T04:56+00:00",
+   "value": 1.84,
+   "time": "2026-12-25T05:18+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 2.55,
-   "time": "2026-12-25T04:56+00:00",
+   "value": 2.6,
+   "time": "2026-12-25T05:24+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -133,8 +133,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 2.29,
-   "time": "2026-12-25T04:15+00:00",
+   "value": 2.42,
+   "time": "2026-12-25T05:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -161,8 +161,8 @@
   {
    "map": "rain",
    "town": "Greenwich",
-   "value": 2.25,
-   "time": "2026-12-25T03:45+00:00",
+   "value": 2.28,
+   "time": "2026-12-25T04:45+00:00",
    "source": "USGS rain gauge 410051073373001"
   },
   {
