@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T09:35+00:00",
- "made": "2026-12-25T09:44+00:00",
+ "asof": "2026-12-25T09:45+00:00",
+ "made": "2026-12-25T09:59+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -21,8 +21,8 @@
   {
    "map": "rain",
    "town": "Hartford",
-   "value": 2.72,
-   "time": "2026-12-25T09:15+00:00",
+   "value": 2.78,
+   "time": "2026-12-25T09:43+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -63,8 +63,8 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 5.27,
-   "time": "2026-12-25T08:53+00:00",
+   "value": 5.31,
+   "time": "2026-12-25T09:45+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 2.89,
-   "time": "2026-12-25T08:56+00:00",
+   "value": 2.92,
+   "time": "2026-12-25T09:40+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -140,15 +140,15 @@
   {
    "map": "rain",
    "town": "Thomaston",
-   "value": 4.28,
-   "time": "2026-12-25T08:30+00:00",
+   "value": 4.34,
+   "time": "2026-12-25T09:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 4.1,
-   "time": "2026-12-25T08:47+00:00",
+   "value": 4.14,
+   "time": "2026-12-25T09:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -161,8 +161,8 @@
   {
    "map": "rain",
    "town": "Greenwich",
-   "value": 2.46,
-   "time": "2026-12-25T07:45+00:00",
+   "value": 2.51,
+   "time": "2026-12-25T08:45+00:00",
    "source": "USGS rain gauge 410051073373001"
   },
   {
