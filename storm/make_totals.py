@@ -59,11 +59,17 @@ def reports():
             except Exception:continue
             ct=re.search(r'\.\.\.Connecticut\.\.\.(.*?)(?=\n\.\.\.(?:New York|New Jersey|Massachusetts|Vermont|Atlantic|Maritime|Long Island)[^\n]*\.\.\.|\n&&|\n\$\$)',t,re.S|re.I) # some reports come in all capitals
             if not ct:continue
+            who={}
+            for l in t.split('\n'): # rain tables list a location instead of who measured it; the data lines have both
+                q=[z.strip() for z in l.split(',')]
+                if 'CT' in q[:4]:
+                    for i,z in enumerate(q[:-2]):
+                        if q[i+1].lower()=='inch':who[(q[1].upper(),z)]=q[i+2]
             for l in ct[1].split('\n'):
                 m=re.match(r'(.+?)\s+(\d+(?:\.\d+)?) (MPH|Inch|in)\s+(\d{4}) ([AP]M) (\d+)/(\d+)\s*(.*)',l.strip(),re.I)
                 if m:
                     w=datetime.strptime(f'{NOW.astimezone(E).year} {m[6]} {m[7]} {m[4]} {m[5]}','%Y %m %d %I%M %p').replace(tzinfo=E)
-                    if START<=w<=NOW+timedelta(minutes=10):out.append(('gust' if m[3].upper()=='MPH' else 'rain',m[1].strip(),float(m[2]),w,'automated station' if re.match(r'\d+\.\d+N/',m[8]) else m[8].strip()))
+                    if START<=w<=NOW+timedelta(minutes=10):out.append(('gust' if m[3].upper()=='MPH' else 'rain',m[1].strip(),float(m[2]),w,next((w for (h,z),w in who.items() if h==f'{m[4]} {m[5]}'.upper() and float(z)==float(m[2])),'automated station') if re.match(r'\d+\.\d+N/',m[8]) else m[8].strip()))
     try:L=js('https://api.weather.gov/products/types/PNS/locations/BOX')['@graph'] # Boston covers northern Connecticut; its wind reports are read from the data lines
     except Exception as e:print('reports BOX',repr(e)[:100]);L=[]
     for x in L:
