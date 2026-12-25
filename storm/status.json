@@ -1,7 +1,7 @@
 {
  "storm": "CHRISTMAS EVE STORM",
- "asof": "2026-12-25T02:17+00:00",
- "made": "2026-12-25T02:29+00:00",
+ "asof": "2026-12-25T02:38+00:00",
+ "made": "2026-12-25T02:43+00:00",
  "end": "2026-12-25T20:00+00:00",
  "towns": [
   {
@@ -35,8 +35,8 @@
   {
    "map": "rain",
    "town": "Willimantic",
-   "value": 2.94,
-   "time": "2026-12-25T02:17+00:00",
+   "value": 2.99,
+   "time": "2026-12-25T02:31+00:00",
    "source": "IJD airport gauge"
   },
   {
@@ -49,8 +49,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 3.78,
-   "time": "2026-12-25T02:06+00:00",
+   "value": 3.85,
+   "time": "2026-12-25T02:27+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -63,8 +63,8 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 4.85,
-   "time": "2026-12-25T01:53+00:00",
+   "value": 4.99,
+   "time": "2026-12-25T02:36+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -91,8 +91,8 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 1.86,
-   "time": "2026-12-25T01:53+00:00",
+   "value": 2.04,
+   "time": "2026-12-25T02:38+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -105,8 +105,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 1.55,
-   "time": "2026-12-25T01:52+00:00",
+   "value": 1.67,
+   "time": "2026-12-25T02:26+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 1.95,
-   "time": "2026-12-25T02:06+00:00",
+   "value": 2.11,
+   "time": "2026-12-25T02:33+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -133,8 +133,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 2.23,
-   "time": "2026-12-25T01:15+00:00",
+   "value": 2.24,
+   "time": "2026-12-25T02:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -178,6 +178,20 @@
    "value": 54,
    "time": "2026-12-24T12:30+00:00",
    "source": "CWOP, 1 SW Stamford, in an NWS report"
+  },
+  {
+   "map": "gust",
+   "town": "Ellington",
+   "value": 52,
+   "time": "2026-12-24T20:33+00:00",
+   "source": "DAVIS, 2 NNW Ellington, in an NWS report"
+  },
+  {
+   "map": "gust",
+   "town": "Hebron",
+   "value": 50,
+   "time": "2026-12-24T15:42+00:00",
+   "source": "DAVIS, 1 SSE Hebron, in an NWS report"
   }
  ],
  "left_off": [
