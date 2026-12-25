@@ -64,6 +64,19 @@ def reports():
                 if m:
                     w=datetime.strptime(f'{NOW.astimezone(E).year} {m[6]} {m[7]} {m[4]} {m[5]}','%Y %m %d %I%M %p').replace(tzinfo=E)
                     if START<=w<=NOW+timedelta(minutes=10):out.append(('gust' if m[3].upper()=='MPH' else 'rain',m[1].strip(),float(m[2]),w,m[8].strip()))
+    try:L=js('https://api.weather.gov/products/types/PNS/locations/BOX')['@graph'] # Boston covers northern Connecticut; its wind reports are read from the data lines
+    except Exception as e:print('reports BOX',repr(e)[:100]);L=[]
+    for x in L:
+        if datetime.fromisoformat(x['issuanceTime'])<START:continue
+        try:t=js(x['@id'])['productText']
+        except Exception:continue
+        for l in t.split('\n'):
+            q=[z.strip() for z in l.split(',')]
+            if len(q)<10 or q[2]!='CT' or 'PKGUST' not in q or not q[4]:continue
+            try:
+                i=q.index('PKGUST');w=datetime.strptime(q[0]+' '+q[1],'%m/%d/%Y %I%M %p').replace(tzinfo=E)
+                if START<=w<=NOW+timedelta(minutes=10) and q[i+2].lower()=='mph':out.append(('gust',q[4],float(q[i+1]),w,q[i+3]))
+            except Exception:continue
     return out
 def near(place,town):
     """'2 SW Newtown', 'Newtown 3.1 NE' or 'Newtown', within 4 miles. Not 'New Canaan' for 'Canaan'."""
@@ -143,7 +156,7 @@ def draw(kind,field,T,asof):
     text(im,'sub',f"{CFG['name']} • REPORTS AS OF {asof}",1230,140,BLUE)
     for n,(x,y) in CFG['positions'][kind].items():
         if n not in T:continue
-        x,y=82+(x-g['sx'])*.94,194+(y-g['sy'])*.94;v=f'{T[n][2]:.2f}"' if kind=='rain' else str(T[n][2]);st='n62' if len(v)>4 else 'n74'
+        x,y=82+(x-g['sx'])*.94,194+(y-g['sy'])*.94;v=f'{T[n][2]:.1f}"' if kind=='rain' else str(T[n][2]);st='n62' if len(v)>4 else 'n74'
         text(im,st,v,x,y-19,NAVY,st+'s');text(im,st,v,x,y-19,WHITE);w=width('tag',n.upper())+22;d.rectangle((round(x-w/2),round(y+19),round(x+w/2)-1,round(y+19)+36),fill=NAVY);text(im,'tag',n.upper(),x,y+38,WHITE)
     return im
 def main():
@@ -197,7 +210,8 @@ def main():
         else:hidden.append((n,'no gust report',0))
     if len(rain)<7 or len(gust)<7:sys.exit('Too few towns. Keeping the last pictures.')
     top=max(r['last'] for r in fresh.values());m=sum(v[2] for v in gust.values())/len(gust)
-    draw('rain',fix,rain,clock(top)).save(out/'rain-so-far.jpg',quality=88,subsampling=0);draw('gust',lambda a,o:np.full(np.shape(a),m),gust,clock(top)).save(out/'peak-gusts-so-far.jpg',quality=88,subsampling=0)
+    tenth=lambda v:math.floor(v*10+.5+1e-6)/10 # the map shows tenths, and colors match the number shown; status.json keeps hundredths
+    draw('rain',fix,{n:(a,o,tenth(v)) for n,(a,o,v) in rain.items()},clock(top)).save(out/'rain-so-far.jpg',quality=88,subsampling=0);draw('gust',lambda a,o:np.full(np.shape(a),m),gust,clock(top)).save(out/'peak-gusts-so-far.jpg',quality=88,subsampling=0)
     (out/'status.json').write_text(json.dumps(dict(storm=CFG['name'],asof=iso(top),made=iso(NOW),end=iso(END),towns=src,left_off=[dict(town=n,why=y) for n,y,_ in hidden]),indent=1))
     print('AS OF',clock(top));print('rain',{n:v[2] for n,v in rain.items()});print('gust',{n:v[2] for n,v in gust.items()})
 main()

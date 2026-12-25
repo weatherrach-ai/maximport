@@ -6,9 +6,9 @@
  "airports": {"BDL": "Windsor Locks", "HFD": "Hartford", "IJD": "Willimantic", "MMK": "Meriden", "DXR": "Danbury", "OXC": "Oxford", "HVN": "New Haven", "BDR": "Bridgeport", "GON": "Groton", "SNC": null},
  "rain_observers": {"Norfolk": {"lat": 41.972, "lon": -73.221, "coop": "NFKC3", "unless": "Falls Village"}, "Newtown": {"lat": 41.394, "lon": -73.33}, "Litchfield": {"lat": 41.77, "lon": -73.17, "unless": "Thomaston"}},
  "rain_gauges": {"Falls Village": {"lat": 41.957, "lon": -73.369, "hads": "FLVC3"}, "Thomaston": {"lat": 41.69, "lon": -73.06, "hads": "TMSC3"}, "Thompson": {"lat": 41.94, "lon": -71.90, "hads": "WTHC3"}, "Norwich": {"lat": 41.55, "lon": -72.12, "hads": "YTCC3"}, "Greenwich": {"lat": 41.014, "lon": -73.625, "usgs": "410051073373001"}},
- "gust_observers": {"Litchfield": {"lat": 41.73, "lon": -73.21}, "Stamford": {"lat": 41.045, "lon": -73.55}},
+ "gust_observers": {"Litchfield": {"lat": 41.73, "lon": -73.21}, "Stamford": {"lat": 41.045, "lon": -73.55}, "Ellington": {"lat": 41.927, "lon": -72.478}, "Hebron": {"lat": 41.634, "lon": -72.361}},
  "positions": {
   "rain": {"Falls Village": [645,275], "Thomaston": [752,418], "Thompson": [1372,268], "Norwich": [1290,578], "Greenwich": [398,880], "Norfolk": [655,262], "Litchfield": [672,415], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [518,580], "Oxford": [722,560], "Newtown": [615,700], "New Haven": [885,694], "Bridgeport": [700,826], "Groton": [1385,706]},
-  "gust": {"Litchfield": [672,400], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [520,608], "Oxford": [722,560], "New Haven": [885,694], "Bridgeport": [680,800], "Stamford": [455,905], "Groton": [1385,706]}
+  "gust": {"Ellington": [1232,293], "Hebron": [1130,548], "Litchfield": [672,400], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [520,608], "Oxford": [722,560], "New Haven": [885,694], "Bridgeport": [680,800], "Stamford": [455,905], "Groton": [1385,706]}
  }
 }

@@ -31,6 +31,7 @@ To update right now: **Actions > Update outage graphics > Run workflow**. To sto
 ## Storm totals: rain so far and peak gusts so far
 Measured numbers only, no forecasts. Also shown at https://weatherrach-ai.github.io/Model-blender-public-/storm-totals.html with the source and time of every number.
 - The job rebuilds both maps about every 15 minutes. GitHub can start it late, so always check the AS OF time.
+- The rain map shows tenths of an inch; `status.json` keeps hundredths. Ellington and Hebron gusts come from NWS Boston reports.
 - Nine airports update by themselves. So do five river-network and USGS rain gauges on the rain map: Falls Village, Thomaston, Thompson, Norwich and Greenwich. These run 30 to 90 minutes behind the airports, and one is left off if it stops, jumps or does not fit radar. Norfolk and Litchfield show only when Falls Village and Thomaston are missing. Norfolk, Newtown and Litchfield come from weather observers and change only when a new report is sent. When radar and nearby gauges show a report has fallen well behind, that town is left off until a newer one arrives.
 - If most airports stop reporting or the radar data is old, the last pictures stay up.
 - **For a new storm:** edit the name, start and end in `storm/storm.json`. After the end time the pictures stop changing. Titles, background and letters are pictures in `storm/assets/`, drawn from the style guide.
