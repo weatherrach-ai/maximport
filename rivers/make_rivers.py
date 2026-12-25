@@ -117,6 +117,16 @@ def graphic(r, info, flow, now):
     now_c, fc_c = cat(v_obs), cat(peak) if fc else None
     level = max(now_c, fc_c, key=rank)
 
+    # once a river has peaked, its crest is the highest reading so far, not a lower forecast point
+    hi_t, hi = max(obs, key=lambda p: p[1])
+    mark, crested = bool(fc), False       # mark: show the crest box and dot
+    box_t, box_v = peak_t, peak
+    if not coast and fc and peak < hi and rank(fc_c) <= rank(now_c):
+        crested = hi_t > obs[0][0] and hi > v_obs and (cat(hi) is not None or hi - obs[0][1] >= 1)
+        mark = crested
+        if crested:
+            box_t, box_v = hi_t, hi
+
     # vertical scale: each flood stage gets a band of the same height
     order = sorted(stages, key=stages.get)
     base = Y0 + BAND * len(order)
@@ -177,9 +187,10 @@ def graphic(r, info, flow, now):
         stroke([P(*p) for p in path_o], w, co)
     nx, ny = X(t_obs), Y(v_obs)
     dots = [(nx, ny)]
-    fill, ink = STAGE[fc_c] if fc_c else (SKY, NAVY)       # forecast box and dot: flood stage color
-    if fc:
-        px, py = X(peak_t), Y(peak)
+    box_c = cat(box_v) if mark else None
+    fill, ink = STAGE[box_c] if box_c else (SKY, NAVY)       # forecast box and dot: flood stage color
+    if mark:
+        px, py = X(box_t), Y(box_v)
         dots.append((px, py))
         dot(px, py, (27, NAVY), (23, WHITE), (16, fill))
     dot(nx, ny, (20, NAVY), (15, WHITE))
@@ -217,37 +228,75 @@ def graphic(r, info, flow, now):
     line = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for a, b in zip(line, line[1:])
             for n in [max(1, round(math.dist(a, b) / 6))] for i in range(n)]
     boxes = []
-    if fc:
-        same = [t for t, v in fc if v == peak and dt.timedelta(0) <= t - peak_t <= dt.timedelta(hours=2)][-1]
-        when = clock(peak_t)
-        if same != peak_t and f'{same:%p%a}' == f'{peak_t:%p%a}':
-            when = f'{peak_t.hour % 12 or 12}-{clock(same)}'
-        boxes.append((px, py, f'{peak:.1f} FT', ('STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + when, fill, ink))
+    if mark:
+        same = [t for t, v in (obs if crested else fc) if v == box_v and dt.timedelta(0) <= t - box_t <= dt.timedelta(hours=2)][-1]
+        when = clock(box_t)
+        if not crested and same != box_t and f'{same:%p%a}' == f'{box_t:%p%a}':
+            when = f'{box_t.hour % 12 or 12}-{clock(same)}'
+        boxes.append((px, py, f'{box_v:.1f} FT', ('CRESTED ' if crested else 'STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + when, fill, ink))
     if not coast:
         boxes.append((nx, ny, f'NOW {v_obs:.1f} FT', f'AT {clock(t_obs)[:-4]}', NAVY, WHITE))
     placed = []
-    for cx, cy, s1, s2, bg, fg in boxes:
+    def edge(c, b):   # nearest point of box b to dot c
+        return min(max(c[0], b[0]), b[2]), min(max(c[1], b[1]), b[3])
+
+    def spots(cx, cy, s1, s2):
         w, h = max(width('num', s1), width('when', s2)) + 40, 118
-        best = None
-        for x in range(X0 + 10, int(X1 - w) - 7, 10):
-            for y in range(Y0 + 8, Y1 - h - 6, 10):
+        out = []
+        for x in range(X0 + 10, int(X1 - w) - 7, 14):
+            for y in range(Y0 + 8, Y1 - h - 5, 14):
                 b = (x, y, x + w, y + h)
-                gap = math.hypot(max(b[0] - cx, 0, cx - b[2]), max(b[1] - cy, 0, cy - b[3]))
+                gap = math.dist((cx, cy), edge((cx, cy), b))
                 if gap < 30:
                     continue
                 cost = gap + .12 * abs(x + w / 2 - cx) + (14 if y > cy else 0)
                 cost += 5000 * sum(hits(b, (o[0] - 8, o[1] - 8, o[2] + 8, o[3] + 8)) for o in taken)
                 cost += 5000 * any(hits(b, (q[0] - 30, q[1] - 30, q[0] + 30, q[1] + 30)) for q in dots)
                 cost += 40 * sum(b[0] - 13 < qx < b[2] + 13 and b[1] - 13 < qy < b[3] + 13 for qx, qy in line)
-                if best is None or cost < best[0]:
-                    best = (cost, b, gap)
-        b = best[1]
-        if best[2] > 90:   # far from its dot: join them with a line
-            ex, ey = min(max(cx, b[0]), b[2]), min(max(cy, b[1]), b[3])
-            k = 27 / best[2]
+                out.append((cost, b, gap))
+        return sorted(out)[:500]
+
+    def crosses(c, b, gap, others):   # would the joining line run through something else?
+        if gap <= 60:
+            return False
+        ex, ey = edge(c, b)
+        return any(o[0] - 10 < c[0] + (ex - c[0]) * i / 20 < o[2] + 10 and o[1] - 10 < c[1] + (ey - c[1]) * i / 20 < o[3] + 10
+                   for i in range(21) for o in others)
+
+    def rides(c, b, gap):   # would the joining line run along the river line?
+        if gap <= 60:
+            return False
+        ex, ey = edge(c, b)
+        way = [(c[0] + (ex - c[0]) * i / 12, c[1] + (ey - c[1]) * i / 12) for i in range(5, 13)]
+        return any(math.dist(q, p) < 12 for q in way for p in line)
+    opts = [spots(*x[:4]) for x in boxes]
+    if len(boxes) == 2:   # place both together, so neither one crowds the other
+        pick, low = None, math.inf
+        for ca, ba, ga in opts[0]:
+            if ca + opts[1][0][0] >= low:
+                break
+            for cb, bb, gb in opts[1]:
+                if ca + cb >= low:
+                    break
+                if hits(ba, (bb[0] - 24, bb[1] - 24, bb[2] + 24, bb[3] + 24)):
+                    continue
+                if ca + cb < low:
+                    a, c = boxes[0], boxes[1]
+                    near = lambda q: (q[0] - 18, q[1] - 18, q[0] + 18, q[1] + 18)
+                    cost = ca + cb + 400 * (crosses(a[:2], ba, ga, [bb, near(c)]) + crosses(c[:2], bb, gb, [ba, near(a)]))
+                    cost += 150 * ((a[0] < c[0]) != (ba[0] + ba[2] < bb[0] + bb[2]))      # same left-to-right order as the dots
+                    cost += 250 * (rides(a[:2], ba, ga) + rides(c[:2], bb, gb))
+                if cost < low:
+                    pick, low = ((ba, ga), (bb, gb)), cost
+        pick = pick or [o[0][1:] for o in opts]
+    else:
+        pick = [o[0][1:] for o in opts]
+    for (cx, cy, s1, s2, bg, fg), (b, gap) in zip(boxes, pick):
+        if gap > 60:   # away from its dot: join them with a line
+            ex, ey = edge((cx, cy), b)
+            k = 27 / gap
             d.line((cx + (ex - cx) * k, cy + (ey - cy) * k, ex, ey), fill=WHITE, width=5)
         placed.append((b, s1, s2, bg, fg))
-        taken.append(b)
     for b, s1, s2, bg, fg in placed:   # boxes go on last, so a joining line never crosses a number
         d.rectangle(b, fill=bg, outline=WHITE, width=6)
         write(im, 'num', s1, (b[0] + b[2]) / 2, b[1] + 42, fg)
