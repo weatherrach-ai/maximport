@@ -80,7 +80,8 @@ To update right now: **Actions > Update snow totals > Run workflow**.
 - When minor or worse flooding is forecast or happening, that graph shows the **Weather Impact Alert** logo. The background is always blue.
 - The bands, the forecast number box and the headline box use NOAA's flood map colors: orange for minor, red for moderate, purple for major. With no flooding, the number box is light blue and the headline is navy.
 - Every flood stage band is the same height, so the climb is not drawn to scale. The numbers are exact.
-- The right side is left open for the presenter.
+- **Full screen test (Dec 26, 2026):** all 16 graphs fill the screen. To bring back the open space on the right for the presenter, change `FULL_SCREEN = True` to `False` near the top of `rivers/make_rivers.py`.
+- A single reading that jumps more than 2 feet and comes right back is treated as a gauge error and left off.
 - The first design (white chart, red alert background) is saved on the `river-graphs-original-look` branch.
 - If a gauge goes down, its last picture stays up and the others keep updating.
 - The coastal graphs show NOAA tide levels in feet above MLLW (average low tide). New London uses the New London Harbor gauge.
