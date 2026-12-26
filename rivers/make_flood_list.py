@@ -181,4 +181,8 @@ if __name__ == '__main__':
     spots = json.loads((HERE / 'flood_spots.json').read_text())
     rows, t = flooding(spots, levels(spots, now), now, forecasts(spots, now))
     picture(rows, t).save(out / 'rivers-flooding-now.jpg', quality=95, subsampling=0)
+    # the same list as text, for the article page (hub/site/rivers-now.html)
+    (out / 'rivers-flooding-now.json').write_text(json.dumps({'made': now.isoformat(timespec='seconds'), 'oldest_reading': t.isoformat(), 'rows': [
+        {'name': r['name'], 'town': r['town'], 'level': r['level'], 'soon': r['soon'], 'trend': r['trend'],
+         'up': r['up'] and list(r['up'])} for r in rows]}))
     print(f"{sum(not r['soon'] for r in rows)} flooding: " + '; '.join(f"{r['name']} {r['town']} {r['v']} {'SOON ' * r['soon']}{r['level']} {r['trend']} {r['up'] or ''}" for r in rows))
