@@ -1,11 +1,9 @@
 name: Update snow totals
 on:
-  schedule:
-    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['storm/make_snow.py', 'storm/snow.json', 'storm/assets/frame_snow.png', '.github/workflows/snow.yml']
+  # Timer is off until a storm is coming. To turn it on, remove the # from the next two lines.
+  # schedule:
+  #   - cron: '8,23,38,53 * * * *'
 permissions:
   contents: write
 concurrency:

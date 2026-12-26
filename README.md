@@ -39,10 +39,11 @@ Measured numbers only, no forecasts. Also shown at https://weatherrach-ai.github
 
 To update right now: **Actions > Update storm totals > Run workflow**.
 
-## Snow so far (set to update about every 15 minutes during a storm)
+## Snow so far (automatic updates are OFF for now)
 https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/snow-so-far.jpg
 
 Measured reports only, no forecasts. Between storms the picture does not change.
+- **The timer is off.** To have it update about every 15 minutes during a storm, remove the # from the two schedule lines in `.github/workflows/snow.yml`.
 - **For a new storm:** edit the name, start and end in [`storm/snow.json`](https://github.com/weatherrach-ai/maximport/edit/main/storm/snow.json). Times are Eastern. Set the start just before the first flakes, so snow from an earlier storm is not counted.
 - Reports come from NWS Boston, New York and Albany (spotters, CoCoRaHS, co-op, airports) and NWS storm reports. Snow has no automatic gauges, so the map changes only when people send new measurements. Expect few numbers early on and most of them in the morning.
 - A town gets a number only from a report within 4 miles of its center. Reports named for the town itself and official NWS readings come first, then a neighbor's (West Hartford for Hartford). When labels would touch, the first town in the `TOWNS` list in `storm/make_snow.py` wins.
