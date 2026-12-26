@@ -12,7 +12,7 @@ from datetime import datetime,timedelta
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw
-from make_totals import A,BLUE,E,HERE,LET,NAVY,NOW,U,WHITE,clock,iso,js,km,near,shade,text,width
+from make_totals import A,BLUE,E,HERE,LET,NAVY,NOW,U,WHITE,clock,geo,iso,js,km,near,shade,text,width
 CFG=json.loads((HERE/'snow.json').read_text());START,END=(datetime.fromisoformat(CFG[k]).replace(tzinfo=E) for k in('start','end'))
 # her snow colors from the style guide up to 12 inches, with three more for big storms. The legend is part of assets/frame_snow.png
 SCALE=dict(t=[.1,1,2,4,7,9,10,12,18,24],c=['#BAB7BB','#00EBEB','#0190DE','#0026CF','#7600C3','#B7009A','#E0007F','#FF6A4D','#F99729','#FFD9A0'])
@@ -82,9 +82,17 @@ def pick(R):
         boxes.append(b);T[n]=max(C,key=lambda r:(r['v'],r['t']))
     return T
 def inches(v):return f'{v:.1f}'.removesuffix('.0')+'"'
+def steer(T):
+    """color points: a patch under each number and name, so the color there matches the number"""
+    out=[]
+    for n,r in T.items():
+        x,y=TOWNS[n][2:]
+        for i in(-60,0,60):
+            for j in(-30,10,45):lo,la=geo(np.array(float(x+i)),np.array(float(y+j)));out.append((float(la),float(lo),r['v']))
+    return out
 def draw(T,R,sub):
     im=Image.open(A/'frame_snow.png').convert('RGB');g=LET['geom']
-    if T:L=shade(field(R),[(r['lat'],r['lon'],r['v']) for r in T.values()],SCALE);im.paste(L,(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r)
+    if T:L=shade(field(R),steer(T),SCALE);im.paste(L,(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r)
     text(im,'sub',sub,1230,140,BLUE);d=ImageDraw.Draw(im)
     for n,r in T.items():
         x,y=TOWNS[n][2:];x,y=82+(x-g['sx'])*.94,194+(y-g['sy'])*.94;v=inches(r['v']);st='n62' if len(v)>4 else 'n74'
