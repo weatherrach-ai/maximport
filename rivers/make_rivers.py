@@ -14,7 +14,8 @@ OBS_MAX_AGE = dt.timedelta(hours=6)      # older readings: keep the last picture
 NAVY, SKY, WHITE = '#022E67', '#59C8FF', '#FFFFFF'
 # flood stage colors match NOAA's flood maps: (band, lettering)
 STAGE = {'minor': ('#F8962A', NAVY), 'moderate': ('#DE3535', WHITE), 'major': ('#A33AD1', WHITE)}
-X0, X1, Y0, Y1, BAND = 356, 1300, 196, 716, 108   # chart; everything right of x=1300 stays open for the presenter
+FULL_SCREEN = True     # True: the chart fills the screen. False: everything right of x=1300 stays open for the presenter
+X0, X1, Y0, Y1, BAND = 356, 1826 if FULL_SCREEN else 1300, 196, 716, 108   # chart
 TIDES = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=today&product=water_level&datum=MLLW&time_zone=gmt&units=english&format=json&application=fox61&station='
 LET = json.loads((A / 'letters.json').read_text())
 SHEET = {k: Image.open(A / f'{k}.png').convert('L') for k in LET['styles']}
@@ -103,6 +104,9 @@ def graphic(r, info, flow, now):
         obs += newest_tides(r['station'], obs[-1][0])
     if not obs or now - obs[-1][0] > OBS_MAX_AGE:
         raise ValueError(f'no recent reading (last: {obs[-1][0] if obs else None})')
+    # one bad reading between two good ones (Hartford, Dec 26, 2026: 16.8, 7.4, 16.8 ft) is left off
+    odd = lambda a, b, c: abs(b[1] - a[1]) > 2 and abs(b[1] - c[1]) > 2 and abs(a[1] - c[1]) < .5 and c[0] - a[0] <= dt.timedelta(hours=1)
+    obs = [p for i, p in enumerate(obs) if not (0 < i < len(obs) - 1 and odd(obs[i - 1], p, obs[i + 1]))]
     t_obs, v_obs = obs[-1]
     coast = r.get('kind') == 'coast'
     t0 = t_obs - PAST
@@ -145,18 +149,20 @@ def graphic(r, info, flow, now):
     X = lambda t: XS(t.timestamp())
 
     im = Image.open(A / ('base_alert.png' if level else 'base.png')).convert('RGB')
+    if FULL_SCREEN:   # the navy panel in the base picture stops at x=1300
+        ImageDraw.Draw(im).rectangle((1300, Y0, X1 - 1, 804), fill=NAVY)
     tx = max(1030, 640 + width('title', r['river']) / 2)   # long names stay clear of the logo
     write(im, 'title', r['river'], tx, 77, NAVY)
     write(im, 'sub', r['place'], tx, 141, NAVY)
 
     # chart art, drawn at 3x and scaled down so lines are smooth
     K = 3
-    ox, oy, W, H = 82, 196, 1218, 530
+    ox, oy, W, H = 82, 196, X1 - 82, 530
     big = im.crop((ox, oy, ox + W, oy + H)).resize((W * K, H * K))
     g = ImageDraw.Draw(big)
     P = lambda x, y: ((x - ox) * K, (y - oy) * K)
     for i, k in enumerate(order):
-        g.rectangle((*P(82, base - (i + 1) * BAND), *P(1300, base - i * BAND)), fill=STAGE[k][0])
+        g.rectangle((*P(82, base - (i + 1) * BAND), *P(X1, base - i * BAND)), fill=STAGE[k][0])
     midnight = t0.replace(hour=0, minute=0, second=0, microsecond=0)
     veil = Image.new('L', big.size)
     vd = ImageDraw.Draw(veil)
@@ -165,14 +171,14 @@ def graphic(r, info, flow, now):
         vd.line((*P(X(day), Y0), *P(X(day), Y1)), fill=72, width=3 * K); day += dt.timedelta(days=1)
     big.paste(Image.new('RGB', big.size, WHITE), (0, 0), veil)
     for i in range(1, len(order)):
-        g.line((*P(82, base - i * BAND), *P(1300, base - i * BAND)), fill=NAVY, width=5 * K)
+        g.line((*P(82, base - i * BAND), *P(X1, base - i * BAND)), fill=NAVY, width=5 * K)
     g.line((*P(X0, Y0), *P(X0, base)), fill=NAVY, width=5 * K)
-    g.line((*P(82, base), *P(1300, base)), fill=WHITE, width=5 * K)
+    g.line((*P(82, base), *P(X1, base)), fill=WHITE, width=5 * K)
     g.line((*P(X0, Y1), *P(X1, Y1)), fill=WHITE, width=4 * K)
 
     def stroke(q, w, col):
         g.line(q, fill=col, width=w * K, joint='curve')
-        for x, y in (q[0], q[-1]):
+        for x, y in q:   # a round joint at every point, so the outline has no cracks
             g.ellipse((x - w * K / 2, y - w * K / 2, x + w * K / 2, y + w * K / 2), fill=col)
 
     def dot(x, y, *rings):
@@ -310,8 +316,8 @@ def graphic(r, info, flow, now):
     else:
         head = f'NO FLOODING THROUGH {clock(fc[-1][0])}' if fc else 'NO FLOODING NOW'
     bg, fg = STAGE[level] if level else (NAVY, WHITE)
-    d.rectangle((82, 804, 1299, 919), fill=bg, outline=WHITE, width=5)
-    write(im, 'head', head, 690, 862, fg)
+    d.rectangle((82, 804, X1 - 1, 919), fill=bg, outline=WHITE, width=5)
+    write(im, 'head', head, (82 + X1) / 2, 862, fg)
     return im, f"{r['file']}: {v_obs:.1f} ft at {clock(t_obs)}, high {peak}, {head}"
 
 
