@@ -12,6 +12,7 @@ Finished FOX61 Weather Impact graphics for TruVu Max. Each address below always 
 | Christmas outlook, feed (1080 x 1350) | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/christmas/feed.jpg |
 | Rain so far | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/rain-so-far.jpg |
 | Peak gusts so far | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/peak-gusts-so-far.jpg |
+| Snow so far | https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/snow-so-far.jpg |
 
 The Christmas outlook was updated Dec 21, 2026 and does not update by itself. Data: ECMWF, NOAA, Environment Canada, modified.
 
@@ -37,6 +38,20 @@ Measured numbers only, no forecasts. Also shown at https://weatherrach-ai.github
 - **For a new storm:** edit the name, start and end in `storm/storm.json`. After the end time the pictures stop changing. Titles, background and letters are pictures in `storm/assets/`, drawn from the style guide.
 
 To update right now: **Actions > Update storm totals > Run workflow**.
+
+## Snow so far (set to update about every 15 minutes during a storm)
+https://raw.githubusercontent.com/weatherrach-ai/maximport/main/storm/snow-so-far.jpg
+
+Measured reports only, no forecasts. Between storms the picture does not change.
+- **For a new storm:** edit the name, start and end in [`storm/snow.json`](https://github.com/weatherrach-ai/maximport/edit/main/storm/snow.json). Times are Eastern. Set the start just before the first flakes, so snow from an earlier storm is not counted.
+- Reports come from NWS Boston, New York and Albany (spotters, CoCoRaHS, co-op, airports) and NWS storm reports. Snow has no automatic gauges, so the map changes only when people send new measurements. Expect few numbers early on and most of them in the morning.
+- A town gets a number only from a report within 4 miles of its center. Reports named for the town itself and official NWS readings come first, then a neighbor's (West Hartford for Hartford). When labels would touch, the first town in the `TOWNS` list in `storm/make_snow.py` wins.
+- It says WAITING FOR REPORTS until 3 towns have one.
+- Reports far above their neighbors, or well behind newer ones nearby, are left off. `storm/snow-status.json` lists every number with its source and time, and what was left off.
+- AS OF is the time of the newest report. Others can be older.
+- Colors are the style guide's snow colors up to 12 inches, plus three more for 12, 18 and 24.
+
+To update right now: **Actions > Update snow totals > Run workflow**.
 
 ## River level graphs (update every hour)
 | River | Address |

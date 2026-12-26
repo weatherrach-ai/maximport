@@ -1,0 +1,56 @@
+name: Update snow totals
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['storm/make_snow.py', 'storm/snow.json', 'storm/assets/frame_snow.png', '.github/workflows/snow.yml']
+permissions:
+  contents: write
+concurrency:
+  group: snow
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is there a storm right now?
+        id: storm
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          c = json.load(open('storm/snow.json')); now = datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)
+          print('on=' + str(datetime.fromisoformat(c['start']) <= now <= datetime.fromisoformat(c['end'])).lower())
+          PY
+      - if: steps.storm.outputs.on == 'true'
+        uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - if: steps.storm.outputs.on == 'true'
+        run: pip install -q pillow numpy
+      - name: Rebuild the map three times, 14 minutes apart (GitHub starts timers late, so one run covers 40 minutes)
+        if: steps.storm.outputs.on == 'true'
+        run: |
+          git config user.name "storm-updater"
+          git config user.email "actions@github.com"
+          ok=0
+          for pass in 1 2 3; do
+            rm -rf /tmp/snow
+            if python -W ignore storm/make_snow.py /tmp/snow; then
+              ok=1
+              if [ ! -f /tmp/snow/snow-status.json ]; then echo "Storm is over"; break; fi
+              for try in 1 2 3 4; do
+                git fetch -q --depth 1 origin main && git reset -q --hard origin/main
+                cp /tmp/snow/* storm/
+                git add storm/snow-so-far.jpg storm/snow-status.json
+                git commit -qm "Snow totals" && git push -q origin HEAD:main && break
+                sleep 5
+              done
+            fi
+            if [ $pass -lt 3 ]; then sleep 840; fi
+          done
+          [ $ok = 1 ]

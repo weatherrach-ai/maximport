@@ -220,4 +220,4 @@ def main():
     draw('rain',fix,{n:(a,o,tenth(v)) for n,(a,o,v) in rain.items()},clock(top)).save(out/'rain-so-far.jpg',quality=88,subsampling=0);draw('gust',lambda a,o:np.full(np.shape(a),m),gust,clock(top)).save(out/'peak-gusts-so-far.jpg',quality=88,subsampling=0)
     (out/'status.json').write_text(json.dumps(dict(storm=CFG['name'],asof=iso(top),made=iso(NOW),end=iso(END),towns=src,left_off=[dict(town=n,why=y) for n,y,_ in hidden]),indent=1))
     print('AS OF',clock(top));print('rain',{n:v[2] for n,v in rain.items()});print('gust',{n:v[2] for n,v in gust.items()})
-main()
+if __name__=="__main__":main()
