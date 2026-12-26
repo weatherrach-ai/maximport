@@ -39,6 +39,6 @@ jobs:
           git init -q -b streams
           git config user.name "river-updater"
           git config user.email "actions@github.com"
-          git add *.jpg
+          git add *.jpg *.json
           git commit -qm "Smaller rivers board and flooding list"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" streams

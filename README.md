@@ -114,7 +114,7 @@ To update right now: **Actions > Update flood hub > Run workflow**. To stop it a
 ## Rivers flooding now, full screen list (set to update every 15 minutes)
 https://raw.githubusercontent.com/weatherrach-ai/maximport/streams/rivers-flooding-now.jpg
 
-For a website article (Iframe embed): https://weatherrach-ai.github.io/maximport/rivers-now.html. It shows only the picture and checks for a new one every 5 minutes.
+For a website article (Iframe embed): https://weatherrach-ai.github.io/maximport/rivers-now.html. It is the same list as large text that fits phones and computers, read from `rivers-flooding-now.json` on the `streams` branch. It checks for new data every 5 minutes. The TEGNA editor takes pixels, not percent: use width 360 and height 740.
 
 - Lists every river spot above flood stage right now, worst first, out of 25 gauges with an official flood stage. Rivers join and drop off by themselves.
 - Arrows compare the level with three hours earlier and take the flood level color. STEADY means it moved less than 0.1 ft.
