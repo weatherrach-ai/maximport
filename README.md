@@ -49,7 +49,7 @@ Measured reports only, no forecasts. Between storms the picture does not change.
 - It says WAITING FOR REPORTS until 3 towns have one.
 - Reports far above their neighbors, or well behind newer ones nearby, are left off. `storm/snow-status.json` lists every number with its source and time, and what was left off.
 - AS OF is the time of the newest report. Others can be older.
-- Colors are the style guide's snow colors up to 12 inches, plus three more for 12, 18 and 24.
+- Colors are the same as the snowfall map in Rachel's Connecticut Model Center (picked Dec 25, 2026), so a color means the same amount on both.
 
 To update right now: **Actions > Update snow totals > Run workflow**.
 

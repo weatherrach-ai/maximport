@@ -14,8 +14,8 @@ import numpy as np
 from PIL import Image,ImageDraw
 from make_totals import A,BLUE,E,HERE,LET,NAVY,NOW,U,WHITE,clock,geo,iso,js,km,near,shade,text,width
 CFG=json.loads((HERE/'snow.json').read_text());START,END=(datetime.fromisoformat(CFG[k]).replace(tzinfo=E) for k in('start','end'))
-# her snow colors from the style guide up to 12 inches, with three more for big storms. The legend is part of assets/frame_snow.png
-SCALE=dict(t=[.1,1,2,4,7,9,10,12,18,24],c=['#BAB7BB','#00EBEB','#0190DE','#0026CF','#7600C3','#B7009A','#E0007F','#FF6A4D','#F99729','#FFD9A0'])
+# her Connecticut Model Center snow colors, so forecast and totals match. The legend is part of assets/frame_snow.png
+SCALE=dict(t=[0.1,1,2,3,4,5,6,8,10,12,18,24],c=['#dbdbdb','#bcd2ff','#97d3fb','#50a5f5','#2883f1','#1464d3','#3e0291','#850289','#f51485','#fd5eaf','#dbabd4','#99f7f7'])
 # town: lat, lon, label center on the 1920 x 1080 basemap. Most important first: when two labels would touch, the later one is left off
 TOWNS={'Hartford':(41.766,-72.673,965,364),'Danbury':(41.395,-73.454,518,580),'New Haven':(41.308,-72.928,885,694),'Bridgeport':(41.18,-73.19,700,826),'Norwich':(41.524,-72.076,1290,578),
  'Norfolk':(41.99,-73.20,655,262),'Windsor Locks':(41.93,-72.63,985,247),'Willimantic':(41.713,-72.217,1180,428),'Groton':(41.33,-72.05,1385,706),'Stamford':(41.053,-73.539,455,905),
