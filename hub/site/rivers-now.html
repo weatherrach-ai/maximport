@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecticut Rivers Flooding Now</title>
+<!-- Picture only, made to sit in an iframe in a FOX61 article. Checks for a new picture every 5 minutes. -->
+<style>
+html,body{margin:0;height:100%;background:transparent}
+img{display:block;width:100%;height:auto;max-height:100vh;object-fit:contain}
+</style>
+</head>
+<body>
+<img id="p" alt="List of Connecticut rivers flooding now, with the flood level and whether each is rising or falling" src="https://raw.githubusercontent.com/weatherrach-ai/maximport/streams/rivers-flooding-now.jpg">
+<script>
+var p = document.getElementById('p'), url = p.src;
+function check() {
+  var n = new Image(), u = url + '?t=' + Math.floor(Date.now() / 300000);
+  n.onload = function () { p.src = u; };  // keeps the last good picture if a check fails
+  n.src = u;
+}
+check();
+setInterval(check, 300000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+</script>
+</body>
+</html>
