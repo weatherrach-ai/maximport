@@ -14,7 +14,7 @@ OBS_MAX_AGE = dt.timedelta(hours=6)      # older readings: keep the last picture
 NAVY, SKY, WHITE = '#022E67', '#59C8FF', '#FFFFFF'
 # flood stage colors match NOAA's flood maps: (band, lettering)
 STAGE = {'minor': ('#F8962A', NAVY), 'moderate': ('#DE3535', WHITE), 'major': ('#A33AD1', WHITE)}
-FULL_SCREEN = True     # True: the chart fills the screen. False: everything right of x=1300 stays open for the presenter
+FULL_SCREEN = False    # True: the chart fills the screen. False: everything right of x=1300 stays open for the presenter
 X0, X1, Y0, Y1, BAND = 356, 1826 if FULL_SCREEN else 1300, 196, 716, 108   # chart
 TIDES = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=today&product=water_level&datum=MLLW&time_zone=gmt&units=english&format=json&application=fox61&station='
 LET = json.loads((A / 'letters.json').read_text())
