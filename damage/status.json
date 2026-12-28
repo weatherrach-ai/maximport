@@ -1,12 +1,13 @@
 {
- "checked": "2026-12-28T15:51-05:00",
+ "checked": "2026-12-28T15:56-05:00",
  "end": "2026-12-28T23:30:00-05:00",
  "boxes": [
   "PLAINFIELD",
+  "HOPKINTON",
+  "WATERFORD",
+  "NORWICH",
   "NIANTIC",
-  "NORTH STONINGTON",
   "HIGGANUM",
-  "STAMFORD",
   "STAMFORD"
  ],
  "reports": [
@@ -63,6 +64,32 @@
    "time": "2026-12-28T13:31-05:00"
   },
   {
+   "town": "WESTPORT",
+   "county": "FAIRFIELD",
+   "place": "3 N Westport",
+   "lat": 41.16,
+   "lon": -73.36,
+   "headline": "TREE DOWN",
+   "detail": "RT 15 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "Tree down on RT 15 Southbound between Exits 21 and 20. The right lane is closed.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T13:36-05:00"
+  },
+  {
+   "town": "RIDGEFIELD",
+   "county": "FAIRFIELD",
+   "place": "1 SW Ridgefield",
+   "lat": 41.27,
+   "lon": -73.52,
+   "headline": "TREE DOWN",
+   "detail": "RT 35 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "RT 35 CLOSED @ MEAD RIDGE RD because of TREE DOWN (In Roadway).",
+   "source": "Department of Hig",
+   "time": "2026-12-28T13:41-05:00"
+  },
+  {
    "town": "NIANTIC",
    "county": "NEW LONDON",
    "place": "2 W Niantic",
@@ -76,6 +103,32 @@
    "time": "2026-12-28T13:44-05:00"
   },
   {
+   "town": "NORWICH",
+   "county": "NEW LONDON",
+   "place": "4 SW Norwich",
+   "lat": 41.51,
+   "lon": -72.13,
+   "headline": "TREE ON WIRES",
+   "detail": "RT 82 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "Route 82 (Salem Turnpike) CLOSED in both directions at Teddy Lane because of tree down on wires.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T14:07-05:00"
+  },
+  {
+   "town": "WATERFORD",
+   "county": "NEW LONDON",
+   "place": "2 NW Waterford",
+   "lat": 41.36,
+   "lon": -72.17,
+   "headline": "TREES & WIRES DOWN",
+   "detail": "RT 1 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "US1 is closed in both directions at Niantic River Road because of trees and wires down in roadway.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T14:37-05:00"
+  },
+  {
    "town": "PLAINFIELD",
    "county": "WINDHAM",
    "place": "Plainfield",
@@ -87,6 +140,19 @@
    "remark": "Plainfield Police news release: residents in the area of Pond Hill Road and Snake Meadow Road advised to evacuate due to severe flooding. Both roads closed to through traffic in that area. Time is when WTNH first posted it, not when flooding began.",
    "source": "Plainfield Police",
    "time": "2026-12-28T14:37-05:00"
+  },
+  {
+   "town": "HOPKINTON",
+   "county": "NEW LONDON",
+   "place": "3 W Hopkinton",
+   "lat": 41.45,
+   "lon": -71.83,
+   "headline": "TREE ON WIRES",
+   "detail": "RT 216 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "Route 216 (Clarks Falls Road) CLOSED in both directions between Pendleton Hill Road and Boom Bridge Road because of tree down on wires.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T14:38-05:00"
   }
  ]
 }
