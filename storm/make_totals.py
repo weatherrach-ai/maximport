@@ -178,6 +178,17 @@ def room(n,v,x,y,used):
     for dx,dy in sorted(((i*14,j*14) for i in range(-3,4) for j in range(-3,4)),key=lambda q:math.hypot(*q)):
         b=box(n,v,x+dx,y+dy)
         if b[0]>90 and b[1]>200 and b[2]<1550 and b[3]<970 and all(b[2]+10<u[0] or u[2]+10<b[0] or b[3]+8<u[1] or u[3]+8<b[1] for u in used):return [x+dx,y+dy]
+def swap(n,v,x,y,have,pos,lab,shown,safe=()):
+    """no open spot: the higher number wins. (spot, [lower towns to take off]), or None. Never takes off a town in always_show or safe (local stations cannot replace airports)."""
+    best=None
+    for dx,dy in((i*14,j*14) for i in range(-3,4) for j in range(-3,4)):
+        b=box(n,lab(v),x+dx,y+dy)
+        if not(b[0]>90 and b[1]>200 and b[2]<1550 and b[3]<970):continue
+        hit=[k for k in have if not(b[2]+10<(u:=box(k,lab(have[k][2]),*pos[k]))[0] or u[2]+10<b[0] or b[3]+8<u[1] or u[3]+8<b[1])]
+        if len(hit)>2 or any(k in CFG.get('always_show',[]) or k in safe or shown(have[k][2])>=shown(v) for k in hit):continue
+        c=(len(hit),sum(have[k][2] for k in hit),math.hypot(dx,dy))
+        if best is None or c<best[0]:best=(c,[x+dx,y+dy],hit)
+    return best and best[1:]
 # ---------- radar ----------
 def radar():
     import eccodes as ec
@@ -307,6 +318,8 @@ def main():
         else:add('rain',n,c['lat'],c['lon'],round(v,2),w,s)
     # higher rain totals from the NWS public reports: a town's number goes up if a report there is higher; a new town goes on if it beats the closest town on the map and has room
     fits=lambda a,o,v:(e:=float(fix(np.array(a),np.array(o))))*.7-.1<=v<=e*1.5+.5
+    def drop(kind,have,k,n,v):
+        print(kind,f'{k} {have[k][2]} makes room for {n} {v}');hidden.append((k,f'{kind} {have[k][2]}: made room for the higher number in {n}, {v}',0));del have[k];src[:]=[x for x in src if not(x['map']==kind and x['town']==k)]
     rpos=CFG['positions']['rain'];lab=lambda v:f'{v:.1f}"'
     try:P=sorted(pns('rain',fits),key=lambda x:-x[3])
     except Exception as e:P=[];print('PNS rain',repr(e)[:150])
@@ -317,10 +330,11 @@ def main():
             continue
         c=min(rain.values(),key=lambda x:km(a,o,x[0],x[1]))
         if v<=c[2]:continue
-        xy=room(n,lab(v),*(rpos.get(n) or px(o,a)),[box(k,lab(rain[k][2]),*rpos[k]) for k in rain])
+        at=rpos.get(n) or px(o,a);xy=room(n,lab(v),*at,[box(k,lab(rain[k][2]),*rpos[k]) for k in rain])
+        if not xy and (z:=swap(n,v,*at,rain,rpos,lab,lambda q:math.floor(q*10+.5+1e-6))):xy=z[0];[drop('rain',rain,k,n,v) for k in z[1]]
         if not xy or any(q.upper() not in LET['chars'] for q in n):hidden.append((n,f'rain {v}: no room on the map ({s})',0));continue
         rpos[n]=xy;add('rain',n,a,o,v,w,s)
-    hidden=[h for h in hidden if h[0] not in rain or 'gust' in h[1]]
+    hidden[:]=[h for h in hidden if h[0] not in rain or 'gust' in h[1]]
     cap=max(v[2] for v in gust.values())+12
     for n,c in CFG['gust_observers'].items():
         C=[(round(v),w,f'{p}, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='gust' and near(pl,c.get('report',n)) and v<=cap]
@@ -340,7 +354,8 @@ def main():
                 continue
             if kind=='local' and v<mid*.75 and n not in CFG.get('gust_keep',[]):hidden.append((n,f'gust {v} looks sheltered next to the airports ({s})',0));continue
             if any(c.upper() not in LET['chars'] for c in n):hidden.append((n,'name cannot be drawn',0));continue
-            xy=room(n,v,*(pos.get(n) or px(o,a)),[box(k,gust[k][2],*pos[k]) for k in gust])
+            at=pos.get(n) or px(o,a);xy=room(n,v,*at,[box(k,gust[k][2],*pos[k]) for k in gust])
+            if not xy and (z:=swap(n,v,*at,gust,pos,str,int,[] if kind!='local' else [*CFG['airports'].values()])):xy=z[0];[drop('gust',gust,k,n,v) for k in z[1]]
             if not xy:hidden.append((n,f'gust {v}: no room on the map ({s})',0));continue
             pos[n]=xy;add('gust',n,a,o,v,w,s)
     hidden=[h for h in hidden if not(h[1]=='no gust report' and h[0] in gust)]
