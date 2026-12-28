@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-28T22:56+00:00",
- "made": "2026-12-28T23:08+00:00",
+ "asof": "2026-12-28T23:15+00:00",
+ "made": "2026-12-28T23:23+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -31,13 +31,6 @@
    "value": 45,
    "time": "2026-12-28T20:01+00:00",
    "source": "HFD airport"
-  },
-  {
-   "map": "rain",
-   "town": "Willimantic",
-   "value": 1.02,
-   "time": "2026-12-28T22:52+00:00",
-   "source": "IJD airport gauge"
   },
   {
    "map": "gust",
@@ -153,6 +146,13 @@
   },
   {
    "map": "rain",
+   "town": "Mansfield",
+   "value": 1.54,
+   "time": "2026-12-28T22:40+00:00",
+   "source": "516, 1 E Mansfield, in an NWS Boston report"
+  },
+  {
+   "map": "rain",
    "town": "New London",
    "value": 1.46,
    "time": "2026-12-28T18:13+00:00",
@@ -237,12 +237,36 @@
    "why": "no report"
   },
   {
+   "town": "Willimantic",
+   "why": "rain 1.04: made room for the higher number in Mansfield, 1.54"
+  },
+  {
    "town": "Groton",
    "why": "rain 1.29: made room for the higher number in New London, 1.46"
   },
   {
+   "town": "Burlington",
+   "why": "rain 1.28: no room on the map (704, 2 NE Burlington, in an NWS Boston report)"
+  },
+  {
+   "town": "Plainville",
+   "why": "rain 1.23: no room on the map (299, 2 N Plainville, in an NWS Boston report)"
+  },
+  {
    "town": "Orange",
    "why": "rain 1.21: no room on the map (CWOP, 1 W Orange, in an NWS New York report)"
+  },
+  {
+   "town": "Farmington",
+   "why": "rain 1.18: no room on the map (202, 2 SW Farmington, in an NWS Boston report)"
+  },
+  {
+   "town": "Canton",
+   "why": "rain 1.06: no room on the map (284, 2 NE Canton, in an NWS Boston report)"
+  },
+  {
+   "town": "Newington",
+   "why": "rain 1.02: no room on the map (86, 1 SW Newington, in an NWS Boston report)"
   },
   {
    "town": "East Hampton",
@@ -333,16 +357,16 @@
    "why": "gust 31 looks sheltered next to the airports (local station E6122, NWS feed)"
   },
   {
+   "town": "Sprague",
+   "why": "gust 31 looks sheltered next to the airports (local station G3723, NWS feed)"
+  },
+  {
    "town": "Norfolk",
    "why": "gust 30 looks sheltered next to the airports (local station G5867, NWS feed)"
   },
   {
    "town": "Litchfield",
    "why": "gust 30 looks sheltered next to the airports (local station F4499, NWS feed)"
-  },
-  {
-   "town": "Sprague",
-   "why": "gust 28 looks sheltered next to the airports (local station G3723, NWS feed)"
   },
   {
    "town": "Ashford",
