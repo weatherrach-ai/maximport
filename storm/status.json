@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-28T19:15+00:00",
- "made": "2026-12-28T19:28+00:00",
+ "asof": "2026-12-28T19:35+00:00",
+ "made": "2026-12-28T19:42+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -49,8 +49,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 0.92,
-   "time": "2026-12-28T18:53+00:00",
+   "value": 1.04,
+   "time": "2026-12-28T19:33+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -63,9 +63,9 @@
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 1.2,
-   "time": "2026-12-28T18:14+00:00",
-   "source": "EARTH-NETWORKS, 2 NE Danbury, in an NWS New York report"
+   "value": 0.89,
+   "time": "2026-12-28T18:53+00:00",
+   "source": "DXR airport gauge"
   },
   {
    "map": "gust",
@@ -105,8 +105,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 0.96,
-   "time": "2026-12-28T18:52+00:00",
+   "value": 1.15,
+   "time": "2026-12-28T19:34+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -126,8 +126,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 0.36,
-   "time": "2026-12-28T18:15+00:00",
+   "value": 0.51,
+   "time": "2026-12-28T19:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -166,13 +166,6 @@
    "source": "EARTH-NETWORKS observer, 1 S Ridgefield, in an NWS report"
   },
   {
-   "map": "rain",
-   "town": "Chester",
-   "value": 1.09,
-   "time": "2026-12-28T18:04+00:00",
-   "source": "MESOTECH, 3 SW Chester, in an NWS New York report"
-  },
-  {
    "map": "gust",
    "town": "Stamford",
    "value": 55,
@@ -181,17 +174,10 @@
   },
   {
    "map": "gust",
-   "town": "New London",
-   "value": 48,
-   "time": "2026-12-28T18:07+00:00",
-   "source": "WEATHERFLOW, 2 N New London, in an NWS New York report"
-  },
-  {
-   "map": "gust",
-   "town": "Madison",
-   "value": 40,
-   "time": "2026-12-28T12:57+00:00",
-   "source": "WEATHERFLOW, Madison, in an NWS New York report"
+   "town": "Hebron",
+   "value": 42,
+   "time": "2026-12-28T19:10+00:00",
+   "source": "local station G5884, NWS feed"
   },
   {
    "map": "gust",
@@ -209,10 +195,24 @@
   },
   {
    "map": "gust",
+   "town": "Stonington",
+   "value": 37,
+   "time": "2026-12-28T18:55+00:00",
+   "source": "local station E9819, NWS feed"
+  },
+  {
+   "map": "gust",
    "town": "Tolland",
-   "value": 34,
-   "time": "2026-12-28T18:40+00:00",
+   "value": 35,
+   "time": "2026-12-28T19:00+00:00",
    "source": "local station 0836W, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Chester",
+   "value": 34,
+   "time": "2026-12-28T18:35+00:00",
+   "source": "local station KSNC, NWS feed"
   },
   {
    "map": "gust",
@@ -240,62 +240,6 @@
    "why": "no report"
   },
   {
-   "town": "Monroe",
-   "why": "rain 1.56: no room on the map (EARTH-NETWORKS, 4 W Monroe, in an NWS New York report)"
-  },
-  {
-   "town": "New London",
-   "why": "rain 1.46: no room on the map (CWOP, 1 S New London, in an NWS New York report)"
-  },
-  {
-   "town": "Pawcatuck",
-   "why": "rain 1.46: no room on the map (CWOP, 1 SW Pawcatuck, in an NWS New York report)"
-  },
-  {
-   "town": "Waterford",
-   "why": "rain 1.24: no room on the map (CWOP, 1 NE Waterford, in an NWS New York report)"
-  },
-  {
-   "town": "Orange",
-   "why": "rain 1.21: no room on the map (CWOP, 1 W Orange, in an NWS New York report)"
-  },
-  {
-   "town": "Wallingford",
-   "why": "rain 1.14: no room on the map (CWOP, 2 NW Wallingford, in an NWS New York report)"
-  },
-  {
-   "town": "Newtown",
-   "why": "rain 1.06: no room on the map (CWOP, 3 S Newtown, in an NWS New York report)"
-  },
-  {
-   "town": "Milford",
-   "why": "rain 1.04: no room on the map (CWOP, 1 NW Milford, in an NWS New York report)"
-  },
-  {
-   "town": "Wolcott",
-   "why": "rain 0.99: no room on the map (CWOP, 1 NE Wolcott, in an NWS New York report)"
-  },
-  {
-   "town": "Durham",
-   "why": "rain 0.95: no room on the map (CWOP, 1 SE Durham, in an NWS New York report)"
-  },
-  {
-   "town": "North Branford",
-   "why": "rain 0.94: no room on the map (DAVIS, 4 NE North Branford, in an NWS New York report)"
-  },
-  {
-   "town": "Cheshire",
-   "why": "rain 0.93: no room on the map (CWOP, 2 SE Cheshire, in an NWS New York report)"
-  },
-  {
-   "town": "Stamford",
-   "why": "rain 0.92: no room on the map (HADS, 2 NE Stamford, in an NWS New York report)"
-  },
-  {
-   "town": "Darien",
-   "why": "rain 0.82: no room on the map (CWOP, 3 NW Darien, in an NWS New York report)"
-  },
-  {
    "town": "Litchfield",
    "why": "no gust report"
   },
@@ -304,32 +248,8 @@
    "why": "no gust report"
   },
   {
-   "town": "Hebron",
-   "why": "no gust report"
-  },
-  {
-   "town": "Darien",
-   "why": "gust 47: no room on the map (EARTH-NETWORKS, 3 NW Darien, in an NWS New York report)"
-  },
-  {
-   "town": "Fairfield",
-   "why": "gust 45: no room on the map (CWOP, 2 E Fairfield, in an NWS New York report)"
-  },
-  {
-   "town": "Branford",
-   "why": "gust 45: no room on the map (CWOP, 4 SE Branford, in an NWS New York report)"
-  },
-  {
-   "town": "Norwalk",
-   "why": "gust 40: no room on the map (DAVIS, 1 SE Norwalk, in an NWS New York report)"
-  },
-  {
-   "town": "Cromwell",
-   "why": "gust 40: no room on the map (DAVIS, 2 N Cromwell, in an NWS New York report)"
-  },
-  {
-   "town": "Seymour",
-   "why": "gust 40: no room on the map (CWOP, 3 E Seymour, in an NWS New York report)"
+   "town": "Bridgeport Airport",
+   "why": "gust 61: no room on the map (ASOS/AWOS, Bridgeport Airport, in an NWS storm report)"
   },
   {
    "town": "Greenwich",
@@ -344,24 +264,16 @@
    "why": "gust 43: no room on the map (local station CT71, NWS feed)"
   },
   {
-   "town": "Hebron",
-   "why": "gust 41: no room on the map (local station G5884, NWS feed)"
-  },
-  {
    "town": "Salem",
    "why": "gust 37: no room on the map (local station AX089, NWS feed)"
   },
   {
+   "town": "Sprague",
+   "why": "gust 35: no room on the map (local station G3723, NWS feed)"
+  },
+  {
    "town": "Watertown",
    "why": "gust 34: no room on the map (local station F7924, NWS feed)"
-  },
-  {
-   "town": "Chester",
-   "why": "gust 34: no room on the map (local station KSNC, NWS feed)"
-  },
-  {
-   "town": "Stonington",
-   "why": "gust 34: no room on the map (local station E9819, NWS feed)"
   },
   {
    "town": "New Hartford",
@@ -372,12 +284,12 @@
    "why": "gust 32 looks sheltered next to the airports (local station G8285, NWS feed)"
   },
   {
-   "town": "Middletown",
-   "why": "gust 32 looks sheltered next to the airports (local station CT002, NWS feed)"
+   "town": "Bristol",
+   "why": "gust 32 looks sheltered next to the airports (local station E6122, NWS feed)"
   },
   {
-   "town": "Bristol",
-   "why": "gust 31 looks sheltered next to the airports (local station E6122, NWS feed)"
+   "town": "Middletown",
+   "why": "gust 32 looks sheltered next to the airports (local station CT002, NWS feed)"
   },
   {
    "town": "Litchfield",
@@ -390,10 +302,6 @@
   {
    "town": "Ashford",
    "why": "gust 26 looks sheltered next to the airports (local station D7731, NWS feed)"
-  },
-  {
-   "town": "Sprague",
-   "why": "gust 26 looks sheltered next to the airports (local station G3723, NWS feed)"
   }
  ]
 }
