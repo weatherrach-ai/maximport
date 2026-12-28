@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
  "asof": "2026-12-28T21:56+00:00",
- "made": "2026-12-28T22:02+00:00",
+ "made": "2026-12-28T22:06+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -112,8 +112,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 0.71,
-   "time": "2026-12-28T21:15+00:00",
+   "value": 0.72,
+   "time": "2026-12-28T21:45+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -133,8 +133,8 @@
   {
    "map": "rain",
    "town": "Norwich",
-   "value": 1.73,
-   "time": "2026-12-28T20:45+00:00",
+   "value": 1.74,
+   "time": "2026-12-28T21:45+00:00",
    "source": "YTCC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -271,6 +271,10 @@
    "why": "gust 61: no room on the map (ASOS/AWOS, Bridgeport Airport, in an NWS storm report)"
   },
   {
+   "town": "Bridgeport Airport",
+   "why": "gust 61: no room on the map (ASOS/AWOS, Bridgeport Airport, in an NWS storm report)"
+  },
+  {
    "town": "Darien",
    "why": "gust 47: no room on the map (EARTH-NETWORKS, 3 NW Darien, in an NWS New York report)"
   },
@@ -295,12 +299,12 @@
    "why": "gust 40: no room on the map (CWOP, 3 E Seymour, in an NWS New York report)"
   },
   {
-   "town": "Farmington",
-   "why": "gust 53: no room on the map (local station CT71, NWS feed)"
-  },
-  {
    "town": "Greenwich",
    "why": "gust 51: no room on the map (local station E3387, NWS feed)"
+  },
+  {
+   "town": "Farmington",
+   "why": "gust 45: no room on the map (local station CT71, NWS feed)"
   },
   {
    "town": "Branford",
