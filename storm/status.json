@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
  "asof": "2026-12-28T22:35+00:00",
- "made": "2026-12-28T22:51+00:00",
+ "made": "2026-12-28T22:55+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -126,8 +126,8 @@
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 1.81,
-   "time": "2026-12-28T21:30+00:00",
+   "value": 1.95,
+   "time": "2026-12-28T22:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -213,13 +213,6 @@
    "value": 38,
    "time": "2026-12-28T21:10+00:00",
    "source": "local station 0836W, NWS feed"
-  },
-  {
-   "map": "gust",
-   "town": "Winsted",
-   "value": 33,
-   "time": "2026-12-28T17:50+00:00",
-   "source": "local station 1300W, NWS feed"
   }
  ],
  "left_off": [
