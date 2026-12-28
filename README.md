@@ -126,3 +126,13 @@ For a website article (Iframe embed): https://weatherrach-ai.github.io/maximport
 - With nothing flooding, it says NO RIVERS ABOVE FLOOD STAGE. With more than 14, it shows the worst 14.
 - It updates with the smaller rivers board: **Actions > Update smaller rivers board > Run workflow**.
 - Spots and flood stages are in `rivers/flood_spots.json`.
+
+## Storm graphics for website articles (any mix, one iframe)
+https://weatherrach-ai.github.io/maximport/live.html?show=auto
+
+- One box holds any number of graphics, with arrows to move between them. Suggested iframe size: width 360, height 400 (560 with outages). The TEGNA editor takes pixels, not percent.
+- `?show=auto` picks by itself: the rivers flooding list, a graph for each river or coast spot that is flooding or forecast to flood (worst first), and the rain, gust and snow maps while a storm is being tracked. With nothing going on it says no rivers are above flood stage.
+- To choose them yourself, list the names in order: `?show=outages,rain,connecticut-hartford`. `auto` can be mixed in: `?show=auto,outages`.
+- Names: `rivers`, `outages`, `outages-town`, `rain`, `gusts`, `snow`, `smaller-rivers`, and any river graph's file name without `.jpg`.
+- Outages are never added by `auto`, because United Illuminating numbers are typed in by hand.
+- It shows the same pictures that feed Max, cropped to read on a phone, and looks for new ones every 5 minutes. To add a graphic, add a line to `G` in `hub/site/live.html`.
