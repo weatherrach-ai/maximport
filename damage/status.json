@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-28T15:56-05:00",
+ "checked": "2026-12-28T16:02-05:00",
  "end": "2026-12-28T23:30:00-05:00",
  "boxes": [
   "PLAINFIELD",
+  "SEYMOUR",
   "HOPKINTON",
   "WATERFORD",
   "NORWICH",
   "NIANTIC",
-  "HIGGANUM",
-  "STAMFORD"
+  "HIGGANUM"
  ],
  "reports": [
   {
@@ -153,6 +153,32 @@
    "remark": "Route 216 (Clarks Falls Road) CLOSED in both directions between Pendleton Hill Road and Boom Bridge Road because of tree down on wires.",
    "source": "Department of Hig",
    "time": "2026-12-28T14:38-05:00"
+  },
+  {
+   "town": "WOODBRIDGE",
+   "county": "NEW HAVEN",
+   "place": "3 E Seymour",
+   "lat": 41.38,
+   "lon": -73.0,
+   "headline": "TREE DOWN",
+   "detail": "RT 63 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "RT 63 CLOSED @ APPLE LN because of TREE DOWN.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T14:58-05:00"
+  },
+  {
+   "town": "SEYMOUR",
+   "county": "NEW HAVEN",
+   "place": "3 E Seymour",
+   "lat": 41.39,
+   "lon": -73.0,
+   "headline": "TREE & WIRES DOWN",
+   "detail": "RT 63 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "Route 63 (Amity Road) at Round Hill Road is CLOSED because of tree down with wires.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T15:06-05:00"
   }
  ]
 }
