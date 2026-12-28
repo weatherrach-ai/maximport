@@ -114,6 +114,11 @@ def graphic(r, info, flow, now):
     fc = [p for p in points(flow.get('forecast')) if p[0] > t_obs]
     t1 = max(fc[-1][0] if fc else t_obs, t_obs + dt.timedelta(hours=24))
     peak_t, peak = max(fc, key=lambda p: p[1]) if fc else (None, None)
+    if coast and fc:   # a tide that is already falling is not a high tide: use the highest real one still to come
+        seq = [(t_obs, v_obs)] + fc
+        tops = [b for a, b, c in zip(seq, seq[1:], seq[2:]) if b[1] > a[1] and b[1] >= c[1]]
+        if tops:
+            peak_t, peak = max(tops, key=lambda p: p[1])
     rising = bool(fc) and peak_t == fc[-1][0] and peak > (fc[-2][1] if len(fc) > 1 else v_obs)
 
     cat = lambda v: next((k for k in ('major', 'moderate', 'minor') if v >= stages.get(k, 1e9)), None)
@@ -130,6 +135,8 @@ def graphic(r, info, flow, now):
         mark = crested
         if crested:
             box_t, box_v = hi_t, hi
+
+    past = r.get('crest') and coast and cat(hi) and hi > v_obs and hi_t > obs[0][0]   # label a flood tide that already crested
 
     # vertical scale: each flood stage gets a band of the same height
     order = sorted(stages, key=stages.get)
@@ -199,6 +206,10 @@ def graphic(r, info, flow, now):
         px, py = X(box_t), Y(box_v)
         dots.append((px, py))
         dot(px, py, (27, NAVY), (23, WHITE), (16, fill))
+    if past:
+        cx, cy = X(hi_t), Y(hi)
+        dots.append((cx, cy))
+        dot(cx, cy, (27, NAVY), (23, WHITE), (16, STAGE[cat(hi)][0]))
     dot(nx, ny, (20, NAVY), (15, WHITE))
     im.paste(big.resize((W, H), Image.LANCZOS), (ox, oy))
     d = ImageDraw.Draw(im)
@@ -242,6 +253,8 @@ def graphic(r, info, flow, now):
         boxes.append((px, py, f'{box_v:.1f} FT', ('CRESTED ' if crested else 'STILL RISING ' if rising else 'HIGH TIDE ' if coast else 'CREST ') + when, fill, ink))
     if not coast:
         boxes.append((nx, ny, f'NOW {v_obs:.1f} FT', f'AT {clock(t_obs)[:-4]}', NAVY, WHITE))
+    if past:
+        boxes.append((cx, cy, f'{hi:.1f} FT', 'CRESTED ' + clock(hi_t), *STAGE[cat(hi)]))
     placed = []
     def edge(c, b):   # nearest point of box b to dot c
         return min(max(c[0], b[0]), b[2]), min(max(c[1], b[1]), b[3])
