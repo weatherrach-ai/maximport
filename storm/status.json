@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
  "asof": "2026-12-28T20:15+00:00",
- "made": "2026-12-28T20:21+00:00",
+ "made": "2026-12-28T20:27+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -196,8 +196,8 @@
   {
    "map": "gust",
    "town": "Hebron",
-   "value": 41,
-   "time": "2026-12-28T18:10+00:00",
+   "value": 45,
+   "time": "2026-12-28T20:00+00:00",
    "source": "local station G5884, NWS feed"
   },
   {
@@ -300,12 +300,12 @@
    "why": "gust 51: no room on the map (local station E3387, NWS feed)"
   },
   {
-   "town": "Branford",
-   "why": "gust 45: no room on the map (local station E5788, NWS feed)"
+   "town": "Farmington",
+   "why": "gust 45: no room on the map (local station CT71, NWS feed)"
   },
   {
-   "town": "Farmington",
-   "why": "gust 43: no room on the map (local station CT71, NWS feed)"
+   "town": "Branford",
+   "why": "gust 45: no room on the map (local station E5788, NWS feed)"
   },
   {
    "town": "Chester",
@@ -348,12 +348,12 @@
    "why": "gust 30 looks sheltered next to the airports (local station F4499, NWS feed)"
   },
   {
-   "town": "Sprague",
-   "why": "gust 28 looks sheltered next to the airports (local station G3723, NWS feed)"
+   "town": "Norfolk",
+   "why": "gust 29 looks sheltered next to the airports (local station G5867, NWS feed)"
   },
   {
-   "town": "Norfolk",
-   "why": "gust 27 looks sheltered next to the airports (local station G5867, NWS feed)"
+   "town": "Sprague",
+   "why": "gust 28 looks sheltered next to the airports (local station G3723, NWS feed)"
   },
   {
    "town": "Ashford",
