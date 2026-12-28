@@ -1,10 +1,11 @@
 {
- "checked": "2026-12-28T15:46-05:00",
+ "checked": "2026-12-28T15:51-05:00",
  "end": "2026-12-28T23:30:00-05:00",
  "boxes": [
   "PLAINFIELD",
   "NIANTIC",
   "NORTH STONINGTON",
+  "HIGGANUM",
   "STAMFORD",
   "STAMFORD"
  ],
@@ -34,6 +35,19 @@
    "remark": "Tree down on wires across Route 137. All lanes closed.",
    "source": "Department of Hig",
    "time": "2026-12-28T09:43-05:00"
+  },
+  {
+   "town": "HIGGANUM",
+   "county": "MIDDLESEX",
+   "place": "2 E Higganum",
+   "lat": 41.48,
+   "lon": -72.52,
+   "headline": "TREE & WIRES DOWN",
+   "detail": "RT 154 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "(CT-154, Both Directions) CLOSED at Walkley Hill Road because of Tree (In Roadway with wires).",
+   "source": "Department of Hig",
+   "time": "2026-12-28T13:24-05:00"
   },
   {
    "town": "NORTH STONINGTON",
