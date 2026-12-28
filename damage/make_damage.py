@@ -2,10 +2,10 @@
 
 python damage/make_damage.py OUTFOLDER     (pip install pillow)
 Shows wind, tornado, lightning and hail damage reports. Gusts, rain, snow and flooding are left out.
-One box per town, up to 10 (the most serious and newest). Every report gets a dot. status.json lists them all with the original wording.
+Same look as the NWS alert map in the style guide. The panel lists up to 8 towns (the most serious, newest first). Every report gets a dot. status.json lists them all with the original wording.
 Exit code 3 means the time window in damage.json is over. If the feed fails it stops with an error and the last picture stays up.
 """
-import itertools,json,math,re,sys,time,urllib.request
+import json,math,re,sys,time,urllib.request
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -59,9 +59,11 @@ def reports():
         k=(p['valid'],p['city'],T) # a corrected report replaces the first one
         if k not in got or r['product']>=got[k]['product']:got[k]=r
     return sorted(got.values(),key=lambda r:r['time'])
-# ---------- drawing ----------
-M=LET['map'];mer=lambda la:180/math.pi*math.log(math.tan(math.pi/4+la*math.pi/360))
-xy=lambda la,lo:((lo-M['lon'])*M['scale']+M['x'],M['y']-(mer(la)-mer(M['lat']))*M['scale'])
+# ---------- drawing (same map math as storm/make_totals.py) ----------
+M=LET['map'];MU=(-72.74598257383484,45.58912906387735);PR=((591.1950007034916,1.9084694011581835,.0032515351138717266),(100.17970812435033,-497.04798286389195,.10364603745529377),(929.2988222155964,612.8613750272591,1))
+def xy(la,lo):
+    v=(lo-MU[0],180/math.pi*math.log(math.tan(math.pi/4+la*math.pi/360))-MU[1],1);r=[sum(v[i]*PR[i][j] for i in range(3)) for j in range(3)]
+    return M['x']+(r[0]/r[2]-M['sx'])*M['z'],M['y']+(r[1]/r[2]-M['sy'])*M['z']
 SHEET={k:Image.open(A/f'{k}.png') for k in LET['styles']}
 clean=lambda s:''.join(c for c in s if c in LET['chars'])
 def width(st,s):m=LET['styles'][st];return sum(m['adv'][c]+m['kern'].get(s[i:i+2],0) for i,c in enumerate(s))
@@ -70,64 +72,65 @@ def text(im,st,s,x,y,color,align='l'):
     for i,c in enumerate(s):
         k=LET['chars'].index(c);g=sh.crop((k*m['cell'],0,(k+1)*m['cell'],sh.height));im.paste(color,(round(x)-m['pad'],round(y-sh.height/2)),g);x+=m['adv'][c]+m['kern'].get(s[i:i+2],0)
 fit=lambda s,w,*st:next((k for k in st if width(k,clean(s))<=w),st[-1])
-W,HB,TOP,BOT,GAP=372,130,240,976,20 # box size, and the part of the screen above the bug and crawl
-def cross(a,b):
-    o=lambda p,q,r:(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])
-    return o(*a,b[0])*o(*a,b[1])<0 and o(*b,a[0])*o(*b,a[1])<0
-def stack(ys):
-    """box tops as near as possible to their towns without touching"""
-    n=len(ys);t=[min(max(y-HB/2,TOP),BOT-HB) for y in ys]
-    for _ in range(300):
-        for i in range(n-1):
-            o=t[i]+HB+GAP-t[i+1]
-            if o>0:t[i]-=o/2;t[i+1]+=o/2
-        t=[min(max(v,TOP+i*(HB+GAP)),BOT-HB-(n-1-i)*(HB+GAP)) for i,v in enumerate(t)]
-    return t
-def layout(B):
-    """left or right for each box, then the order with the fewest crossed lines"""
-    B=sorted(B,key=lambda b:b['x']);n=len(B);k=sum(b['x']<960 for b in B);k=min(max(k,n-5),5);out=[]
-    for side,L in((0,B[:k]),(1,B[k:])):
-        best=None;ex=82+W if side==0 else 1826-W
-        for q in itertools.permutations(L):
-            t=stack([b['y'] for b in q]);ln=[((ex,y+HB/2),(b['x'],b['y'])) for b,y in zip(q,t)]
-            hit=sum(math.hypot(b['x']-c['x'],b['y']-c['y'])>1 and seg(b['x'],b['y'],*l)<16 for l,c in zip(ln,q) for b in B)
-            c=5000*sum(cross(a,b) for a,b in itertools.combinations(ln,2))+3000*hit+sum(math.dist(*l) for l in ln)
-            if best is None or c<best[0]:best=(c,q,t,ln)
-        for b,y,l in zip(best[1],best[2],best[3]):out.append((b,82 if side==0 else 1826-W,y,l))
-    return out
-def seg(x,y,a,b):
-    dx,dy=b[0]-a[0],b[1]-a[1];t=max(0,min(1,((x-a[0])*dx+(y-a[1])*dy)/((dx*dx+dy*dy) or 1)));return math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)
 CITY={'HARTFORD':(41.764,-72.683),'NEW HAVEN':(41.31,-72.925),'DANBURY':(41.395,-73.454),'WATERBURY':(41.556,-73.041),'TORRINGTON':(41.80,-73.121),'BRIDGEPORT':(41.19,-73.19),'NORWICH':(41.524,-72.076),'STORRS':(41.808,-72.25),'MIDDLETOWN':(41.56,-72.65),'PUTNAM':(41.915,-71.91)}
-def smooth(im,shapes):
-    """lines and dots drawn at 3x so the edges are clean"""
-    z=3;o=Image.new('RGBA',(1920*z,1080*z),(0,0,0,0));d=ImageDraw.Draw(o);shapes(d,z);o=o.resize((1920,1080),Image.LANCZOS);im.paste(o,(0,0),o)
+SHIELD=[(118,710,186,768),(600,475,654,525),(868,507,936,558),(747,666,800,718),(816,288,870,336)] # interstate signs drawn on the map
+def free(x,y,p,w,h,used):
+    """the line from the dot to its label crosses nothing"""
+    a,b=min(max(x,p[0]),p[0]+w),min(max(y,p[1]),p[1]+h);n=12;D=math.hypot(a-x,b-y) or 1
+    return all(not(u[0]<x+(a-x)*k/n<u[2] and u[1]<y+(b-y)*k/n<u[3]) for k in range(n+1) if D*k/n>17 for u in used if not(u[0]<=x<=u[2] and u[1]<=y<=u[3]))
+def spot(x,y,w,h,used,near):
+    """a place beside a dot for its label: right, left, below, above, then the corners"""
+    for g in near:
+        for a,b in((x+g,y-h/2),(x-g-w,y-h/2),(x-w/2,y+g),(x-w/2,y-g-h),(x+g,y+g/2),(x+g,y-g/2-h),(x-g-w,y+g/2),(x-g-w,y-g/2-h)):
+            if a>=90 and b>=204 and a+w<=1074 and b+h<=972 and all(a+w+5<u[0] or u[2]+5<a or b+h+5<u[1] or u[3]+5<b for u in used) and free(x,y,(a,b),w,h,used):return a,b
+def dots(im,P):
+    z=3;o=Image.new('RGBA',(1920*z,1080*z),(0,0,0,0));d=ImageDraw.Draw(o)
+    for a,b,k in P:
+        if k:d.line([v*z for v in(a,b,*k)],fill=WHITE,width=3*z)
+    for a,b,_ in P:
+        for q,c in((14,NAVY),(11,WHITE),(8,RED)):d.ellipse(((a-q)*z,(b-q)*z,(a+q)*z,(b+q)*z),fill=c)
+    o=o.resize((1920,1080),Image.LANCZOS);im.paste(o,(0,0),o)
 def draw(R):
-    im=Image.open(A/'base.png').convert('RGB');n=len(R)
-    text(im,'strip',f"{n} REPORT{'' if n==1 else 'S'} • AS OF {clock(NOW)}",1796,196,LIGHT,'r')
-    by={}
+    im=Image.open(A/'base.png').convert('RGB');n=len(R);by={}
     for r in R:r['x'],r['y']=xy(r['lat'],r['lon']);by.setdefault(r['town'],[]).append(r)
     B=[]
     for t,L in by.items():
-        top=max(L,key=lambda r:(r['score'],r['time']));B.append(dict(town=t,top=top,n=len(L),last=L[-1]['time'],x=top['x'],y=top['y']))
-    shown=sorted(B,key=lambda b:(b['top']['score'],b['last']),reverse=True)[:10];P=layout(shown) if shown else []
+        top=max(L,key=lambda r:(r['score'],r['time']));B.append(dict(town=t,top=top,n=len(L),last=max(r['time'] for r in L),x=top['x'],y=top['y']))
+    shown=sorted(B,key=lambda b:(b['top']['score'],b['last']),reverse=True)[:8] # the most serious, listed newest first
+    if len(B)>8:shown=shown[:7]
+    shown.sort(key=lambda b:b['last'],reverse=True)
+    # map: a red dot for every report, a tag for every town in the list
+    used=[(r['x']-15,r['y']-15,r['x']+15,r['y']+15) for r in R]+SHIELD;tags=[];lead={}
+    for b in sorted(shown,key=lambda b:-b['y']):
+        w=width('tag',clean(b['town']))+20;p=spot(b['x'],b['y'],w,36,used,(21,34,50,75,110))
+        if p:
+            used.append((p[0],p[1],p[0]+w,p[1]+36));tags.append((b['town'],*p,w));cx,cy=min(max(b['x'],p[0]),p[0]+w),min(max(b['y'],p[1]),p[1]+36)
+            if math.hypot(cx-b['x'],cy-b['y'])>26:lead[b['town']]=(cx,cy);used.append((min(cx,b['x'])-2,min(cy,b['y'])-2,max(cx,b['x'])+2,max(cy,b['y'])+2))
     for c,(la,lo) in CITY.items():
-        x,y=xy(la,lo);w=width('city',c)/2+8
-        if c in [b['town'] for b in shown] or any(abs(r['x']-x)<w+16 and abs(r['y']-y)<34 for r in R):continue
-        if any(seg(x+k*w/4,y,*l)<20 for *_,l in P for k in range(-4,5)) or any(bx-10<x+w and x-w<bx+W+10 and by_-10<y<by_+HB+10 for _,bx,by_,_ in P):continue
-        for dx,dy in((-2,0),(2,0),(0,-2),(0,2),(-2,-2),(2,2),(-2,2),(2,-2)):text(im,'city',c,x+dx,y+dy,(243,245,249),'m')
-        text(im,'city',c,x,y,(74,94,128),'m')
-    def shapes(d,z):
-        for *_,(a,b) in P:d.line((a[0]*z,a[1]*z,b[0]*z,b[1]*z),fill=NAVY,width=4*z)
-        for r in R:
-            for q,c in((13,NAVY),(10,WHITE),(7,RED)):d.ellipse(((r['x']-q)*z,(r['y']-q)*z,(r['x']+q)*z,(r['y']+q)*z),fill=c)
-    smooth(im,shapes);d=ImageDraw.Draw(im)
-    for b,x,y,_ in P:
-        y=round(y);d.rectangle((x,y,x+W-1,y+HB-1),fill=NAVY);r=b['top'];i=x+20;w=W-36
-        text(im,fit(b['town'],w,'town','sub'),b['town'],i,y+27,LIGHT);text(im,fit(r['headline'],w,'big','mid','small'),r['headline'],i,y+66,WHITE)
-        s=f"{b['n']} REPORTS • LAST {clock(b['last'])}" if b['n']>1 else clock(r['time'])+(' • '+r['detail'] if r['detail'] else '')
-        text(im,'sub',s if width('sub',s)<=w else clock(r['time']),i,y+104,WHITE)
-    if not R:
-        d.rectangle((610,560,1310,680),fill=NAVY);text(im,'big','NO DAMAGE REPORTS YET',960,620,WHITE,'m')
+        x,y=xy(la,lo);w=width('city',c)
+        if c in by or any(u[0]-6<x+w/2 and x-w/2<u[2]+6 and u[1]-4<y+13 and y-13<u[3]+4 for u in used):continue
+        for dx in(-2,0,2):
+            for dy in(-2,0,2):text(im,'city',c,x+dx,y+dy,NAVY,'m')
+        text(im,'city',c,x,y,WHITE,'m')
+    dots(im,[(r['x'],r['y'],lead.get(r['town']) if any(b['top'] is r for b in shown) else None) for r in R]);d=ImageDraw.Draw(im)
+    for t,x,y,w in tags:d.rectangle((round(x),round(y),round(x+w)-1,round(y)+35),fill=NAVY);text(im,'tag',t,x+10,y+18,WHITE)
+    # panel
+    X,X2,Y,Y2=1104,1826,192,984;d.rectangle((X,Y,X2-1,Y+69),fill=NAVY);text(im,'bar',f"{n} REPORT{'' if n==1 else 'S'} • AS OF {clock(NOW)}" if n else f'AS OF {clock(NOW)}',(X+X2)/2,Y+35,WHITE,'m')
+    if not R:d.rectangle((X,Y+80,X2-1,Y+260),fill=WHITE);text(im,'h2','NO DAMAGE REPORTS',(X+X2)/2,Y+170,NAVY,'m');return im,[]
+    more=n-sum(b['n'] for b in shown);k=len(shown)+(more>0);G=10;H=min(170,(Y2-Y-70-G*k)/k);y=Y+70+G
+    for b in shown:
+        r=b['top'];T,B_=round(y),round(y+H);d.rectangle((X,T,X2-1,B_-1),fill=WHITE);d.rectangle((X,T,X+13,B_-1),fill=LIGHT)
+        when=f"{b['n']} REPORTS • LAST {clock(b['last'])}" if b['n']>1 else clock(r['time'])
+        extra=when+(' • '+r['detail'] if r['detail'] else '');i=X+36;w=X2-i-20
+        if H>150:text(im,'t1',b['town'],i,y+H*.21,BLUE);text(im,fit(r['headline'],w,'h1','h2'),r['headline'],i,y+H*.52,NAVY);text(im,'t1',extra if width('t1',clean(extra))<=w else when,i,y+H*.83,NAVY)
+        elif H>115:text(im,'t2',b['town'],i,y+H*.18,BLUE);text(im,fit(r['headline'],w,'h2','h3'),r['headline'],i,y+H*.51,NAVY);text(im,'t2',extra if width('t2',clean(extra))<=w else when,i,y+H*.84,NAVY)
+        else:
+            text(im,'t2',b['town'],i,y+H*.29,BLUE);wt=width('t2',clean(b['town']));text(im,'t2',when if width('t2',clean(when))+wt+30<=w else clock(b['last']),X2-20,y+H*.29,NAVY,'r')
+            wd=width('t2',r['detail'])+20 if r['detail'] else 0;keep=wd and width('h4',r['headline'])+wd<=w
+            text(im,fit(r['headline'],w-(wd if keep else 0),'h3','h4'),r['headline'],i,y+H*.7,NAVY)
+            if keep:text(im,'t2',r['detail'],X2-20,y+H*.72,NAVY,'r')
+        y+=H+G
+    if more>0:d.rectangle((X,round(y),X2-1,round(y+H)-1),fill=NAVY);text(im,'h3',f"+{more} MORE REPORT{'' if more==1 else 'S'} ON THE MAP",(X+X2)/2,y+H/2,LIGHT,'m')
     return im,[b['town'] for b in shown]
 def main():
     if not START<=NOW<=END+timedelta(minutes=4):print('Outside the times in damage.json. Nothing changed.');sys.exit(3)
