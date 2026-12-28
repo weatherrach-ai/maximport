@@ -125,7 +125,7 @@ function rest(){
 let gk='v',gw=0;const pic=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
 async function graphic(){const me=++gw;try{
  const FM="'Proxima Nova',Figtree,sans-serif",N='#022E67',tv=gk=='t',[W,H]=tv?[1920,1080]:[1080,1920];
- await Promise.all([`800 40px ${FM}`,`600 40px ${FM}`].map(f=>document.fonts.load(f)));const[bg,lg]=await Promise.all([pic('bg_blue.webp'),pic('logo.png')]);
+ await Promise.all([`800 40px ${FM}`,`600 40px ${FM}`].map(f=>document.fonts.load(f)));const[bg,lg]=await Promise.all([pic('bg_blue.webp'),pic(D.rivers.some(worst)?'alert_logo.png':'logo.png')]),al=lg.width/lg.height;
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),R=(X,Y,w,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)};
  const T=(t,X,Y,z,w,f,m)=>{do{x.font=`${w} ${z}px ${FM}`}while(x.measureText(t).width>m&&(z-=2)>12);x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=f;x.fillText(t,X,Y+z*.36);return z};
  const q=Math.max(W/bg.width,H/bg.height);x.drawImage(bg,(W-bg.width*q)/2,(H-bg.height*q)/2,bg.width*q,bg.height*q);
@@ -140,10 +140,10 @@ async function graphic(){const me=++gw;try{
    T(r[0].toUpperCase(),X+w/2+9,y+rh*.36,Math.min(92,rh*.54),800,N,w-90);T([mix?CN[r[2]]+' flooding':'',r[1],r[3]].filter(Boolean).join(', '),X+w/2+9,y+rh*.77,Math.min(46,rh*.29),600,'#285DA3',w-90)});
   if(more){const y=Y+(cap-1)*rh;R(X,y,w,rh-4,'#fff');T(`+ ${more} more`,X+w/2,y+rh/2,Math.min(56,rh*.5),800,N,w-60)}};
  const end=mx?(mix?'WORST: '+CN[mx].toUpperCase()+' FLOODING':'ALL '+CN[mx].toUpperCase()+' FLOODING'):'NO RIVER FLOODING',ec=mx?CC[mx]:'#285DA3',ei=mx==1?N:'#fff';
- if(tv){R(82,33,1744,139,'#fff');x.drawImage(lg,112,48,415,105);T('RIVER FLOODING',1190,82,74,800,N,1150);T(sub,1190,142,38,600,'#285DA3',1150);
+ if(tv){R(82,33,1744,139,'#fff');const lh=Math.min(121,546/al);x.drawImage(lg,112,102.5-lh/2,lh*al,lh);T('RIVER FLOODING',1240,82,74,800,N,1100);T(sub,1240,142,38,600,'#285DA3',1100);
   const n=Math.max(1,Math.min(7,Math.max(A.length,B.length))),rh=Math.min(150,456/n);block(82,192,862,112,'FLOODING NOW',CC[1],A,rh,7,'None right now');block(964,192,862,112,'FORECAST TO FLOOD',N,B,rh,7,'None in the forecast');
   R(82,776,1744,144,'#fff');R(87,781,1734,134,ec);T(end,954,848,88,800,ei,1600)}
- else{R(60,200,960,250,'#fff');x.drawImage(lg,540-168,214,336,85);T('RIVER FLOODING',540,350,88,800,N,900);T(sub,540,419,40,600,'#285DA3',900);
+ else{R(60,200,960,250,'#fff');x.drawImage(lg,540-46*al,210,92*al,92);T('RIVER FLOODING',540,350,88,800,N,900);T(sub,540,419,40,600,'#285DA3',900);
   const a=Math.max(1,Math.min(7,A.length)),b=Math.max(1,Math.min(7,B.length)),rh=Math.min(150,858/(a+b));let y=465;block(60,y,960,84,'FLOODING NOW',CC[1],A,rh,7,'None right now');y+=84+a*rh+12;
   block(60,y,960,84,'FORECAST TO FLOOD',N,B,rh,7,'None in the forecast');y+=84+b*rh+12;R(60,y,960,124,'#fff');R(65,y+5,950,114,ec);T(end,540,y+62,74,800,ei,880)}
  if(me!=gw)return;const i=$('gi');i.src=c.toDataURL('image/jpeg',.93);i.style.maxWidth=tv?'900px':'440px';
