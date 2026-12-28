@@ -139,13 +139,18 @@ def px(lo,la):
     r=np.array([lo-MU[0],180/math.pi*math.log(math.tan(math.pi/4+la*math.pi/360))-MU[1],1])@P;return r[0]/r[2],r[1]/r[2]
 def geo(x,y):
     r=np.stack([x,y,np.ones_like(x)],-1)@INV;return r[...,0]/r[...,2]+MU[0],(np.arctan(np.exp((r[...,1]/r[...,2]+MU[1])*np.pi/180))-np.pi/4)*360/np.pi
-def shade(field,towns,scale):
+def shade(field,towns,scale,hold=0,at=None):
     """town numbers steer the colors: exact at each town, fading between"""
     X,Y=np.meshgrid((np.arange(240)+.5)*8,(np.arange(135)+.5)*8);lo,la=geo(X,Y);f=field(la,lo);s=w=0
-    for a,o,v in towns:x,y=px(o,a);q=1/(((X-x)**2+(Y-y)**2)**1.5+1);s=s+q*(v-float(field(np.array(a),np.array(o))));w=w+q
+    at=at or [px(o,a) for a,o,_ in towns] # where each town sits; gusts use the spot of the number on the map
+    for (x,y),(a,o,v) in zip(at,towns):q=1/(((X-x)**2+(Y-y)**2)**1.5+1);s=s+q*(v-float(field(np.array(a),np.array(o))));w=w+q
     f=np.maximum(0,f+s/w)
     for _ in range(3):
         p=np.pad(f,2);o=np.pad(np.ones_like(f),2);R=[(i,j) for i in range(-2,3) for j in range(-2,3)];S=lambda z:sum(np.roll(np.roll(z,i,0),j,1) for i,j in R)[2:-2,2:-2];f=S(p)/S(o)
+    if hold: # gusts: undo the smoothing near each town so its number sits on its own color
+        Q=[(x,y,v+.7) for (x,y),(_,_,v) in zip(at,towns)];g=lambda x,y,u,w:np.exp(-((x-u)**2+(y-w)**2)/(2*hold**2))
+        r=np.array([v-f[min(134,max(0,int(y/8))),min(239,max(0,int(x/8)))] for x,y,v in Q]);K=np.array([[g(x,y,u,w) for u,w,_ in Q] for x,y,_ in Q])
+        for (x,y,_),k in zip(Q,np.linalg.solve(K+.02*np.eye(len(Q)),r)):f=f+k*g(X,Y,x,y)
     f=np.asarray(Image.fromarray(f.astype('f')).resize((960,540),Image.BILINEAR));rgb=np.zeros((540,960,4),'u1')
     for t,c in zip(scale['t'],scale['c']):rgb[f>=t]=[int(c[i:i+2],16) for i in(1,3,5)]+[255]
     g=LET['geom'];im=Image.fromarray(rgb,'RGBA').resize((1476,784),Image.BILINEAR,box=(g['sx']/2,g['sy']/2,(g['sx']+g['sw'])/2,(g['sy']+g['sh'])/2));land=Image.open(A/'land.png')
@@ -158,7 +163,7 @@ def text(im,st,s,x,y,color,face=None):
         k=LET['chars'].index(c);sh=SHEET[face or st];g=sh.crop((k*m['cell'],0,(k+1)*m['cell'],sh.height));im.paste(color,(round(x)-m['pad'],round(y-sh.height/2)),g);x+=adv(i)
 def width(st,s):m=LET['styles'][st];return sum(m['adv'][c]+m['kern'].get(s[i:i+2],0) for i,c in enumerate(s))
 def draw(kind,field,T,asof):
-    im=Image.open(A/f'frame_{kind}.png').convert('RGB');im.paste(L:=shade(field,[t[:3] for t in T.values()],LET['scales'][kind]),(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r);d=ImageDraw.Draw(im);g=LET['geom']
+    im=Image.open(A/f'frame_{kind}.png').convert('RGB');im.paste(L:=shade(field,[t[:3] for t in T.values()],LET['scales'][kind],*((75,[CFG['positions'][kind][n] for n in T]) if kind=='gust' else ())),(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r);d=ImageDraw.Draw(im);g=LET['geom']
     text(im,'sub',f"{CFG['name']} • REPORTS AS OF {asof}",1230,140,BLUE)
     for n,(x,y) in CFG['positions'][kind].items():
         if n not in T:continue
