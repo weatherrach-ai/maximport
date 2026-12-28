@@ -10,9 +10,11 @@
  "gust_skip": ["GON"],
  "gust_keep": ["Stonington", "Winsted"],
  "_gust_skip": "Airports left off the gust map only (broken wind sensor). GON wind missing Dec 28, 2026. Take it out when the sensor is back. gust_keep: local stations shown even when lower than the airports.",
+ "gust_maritime": ["New London"],
+ "_gust_maritime": "Water stations in the NWS reports stay off the map, except for these towns (New London is up the Thames River).",
  "gust_local": {"Torrington": ["C2522", "D8353"], "Winsted": ["1300W", "E2996"], "Norfolk": ["G5867"], "New Hartford": ["C3094"], "Litchfield": ["F4499"], "Watertown": ["C9809", "F7924"], "New Fairfield": ["G8285"], "Farmington": ["CT71"], "Bristol": ["E6122"], "Greenwich": ["E3387"], "Stamford": ["E9544"], "New Canaan": ["NGB55"], "Tolland": ["0836W"], "Hebron": ["G5884"], "Middletown": ["CT002"], "Chester": ["KSNC"], "Branford": ["E5788", "G4215"], "Salem": ["AX089"], "Ashford": ["D7731"], "Sprague": ["G3723"], "Stonington": ["E9819"]},
  "positions": {
   "rain": {"Falls Village": [645,275], "Thomaston": [752,418], "Thompson": [1372,268], "Norwich": [1290,578], "Greenwich": [398,880], "Norfolk": [655,262], "Litchfield": [672,415], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [518,580], "Oxford": [722,560], "Newtown": [615,700], "New Haven": [885,694], "Bridgeport": [700,826], "Groton": [1385,706], "Ridgefield": [486,734], "Colchester": [1091,586]},
-  "gust": {"Torrington": [694, 370], "Winsted": [743, 245], "Tolland": [1216, 298], "Ellington": [1232,293], "Hebron": [1130,548], "Litchfield": [672,400], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [520,608], "Oxford": [722,560], "New Haven": [885,694], "Bridgeport": [680,800], "Stamford": [455,905], "Groton": [1385,706]}
+  "gust": {"Madison": [1073, 685], "Torrington": [694, 370], "Winsted": [743, 245], "Tolland": [1216, 298], "Ellington": [1232,293], "Hebron": [1130,548], "Litchfield": [672,400], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [520,608], "Oxford": [722,560], "New Haven": [885,694], "Bridgeport": [680,800], "Stamford": [455,905], "Groton": [1385,706]}
  }
 }

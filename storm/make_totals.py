@@ -2,6 +2,7 @@
 
 python storm/make_totals.py OUTFOLDER     (pip install pillow numpy eccodes)
 Airports: raw METARs through Iowa State. Observers: NWS reports from Albany and New York, NWS storm reports, NWS co-op station.
+Every run also reads the NWS public reports (PNS) from New York, Albany and Boston for peak gusts and for rain totals higher than the map's.
 Gusts also use measured gusts in NWS storm reports and the local stations in storm.json (api.weather.gov), checked against their neighbors.
 Color between towns: NOAA MRMS radar rainfall corrected to the airport gauges; gusts are blended between the reports.
 Writes rain-so-far.jpg, peak-gusts-so-far.jpg and status.json (every number with its source and time).
@@ -85,6 +86,48 @@ def reports():
                 if START<=w<=NOW+timedelta(minutes=10) and q[i+2].lower()=='mph':out.append(('gust',q[4],float(q[i+1]),w,q[i+3]))
             except Exception:continue
     return out
+TOWNS=json.loads((A/'ct_towns.json').read_text())
+def pns(kind,ok=None):
+    """[(town, lat, lon, value, time, source)], the highest gust ('gust') or rain total ('rain') for each Connecticut town in today's NWS public reports from New York (OKX), Albany (ALY) and Boston (BOX).
+    Stations out on the water are left off, except the towns in gust_maritime in storm.json.
+    Rain totals must pass ok(lat, lon, value), the radar check. Snow, ice and sleet tables are never read as rain."""
+    up={n.upper():n for n in TOWNS};best={}
+    for o,office in(('OKX','New York'),('ALY','Albany'),('BOX','Boston')):
+        try:L=js(f'https://api.weather.gov/products/types/PNS/locations/{o}')['@graph']
+        except Exception as e:print('PNS',kind,o,repr(e)[:100]);continue
+        for x in L:
+            if datetime.fromisoformat(x['issuanceTime'])<START:continue
+            try:t=js(x['@id'])['productText']
+            except Exception:continue
+            rows=[];part='';wet=False
+            for l in t.split('\n'):
+                l=l.strip();h=re.fullmatch(r'\.\.\.(.+?)\.\.\.',l)
+                if h:
+                    if re.search(r'report|total|amount|snow|rain|precip|wind|gust|sleet|ice\b',h[1],re.I):wet=bool(re.search('rain|precip',h[1],re.I)) and not re.search(r'snow|sleet|\bice\b',h[1],re.I)
+                    elif not re.search(r'county',h[1],re.I):part=h[1].strip().upper()
+                    continue
+                m=re.match(r'(.+?)\s+(\d+(?:\.\d+)?) '+('MPH' if kind=='gust' else r'(?:Inch|in)\b')+r'\s+(\d{4} [AP]M) (\d+/\d+)\s*(.*)',l,re.I) if kind=='gust' or wet else None
+                if m and part in(('CONNECTICUT','MARITIME STATIONS') if kind=='gust' else ('CONNECTICUT',)):rows.append((m[1],float(m[2]),m[4]+' '+m[3],'automated station' if re.match(r'\d+\.\d+N/',m[5]) else m[5].strip(),part!='CONNECTICUT'));continue
+                q=[z.strip() for z in l.split(',')]
+                code=next((z for z in q[5:] if z in(('PKGUST',) if kind=='gust' else ('RAIN','HEAVY RAIN'))),None)
+                if len(q)>9 and q[2]=='CT' and code and q[4]:
+                    i=q.index(code)
+                    if q[i+2].lower()==('mph' if kind=='gust' else 'inch'):rows.append((q[4],float(q[i+1]),q[0][:5]+' '+q[1],q[i+3],False))
+            for place,v,w,who,sea in rows:
+                m=re.fullmatch(r'(?:(\d+) ([NSEW]+) )?(.+?)(?: (?:AIRPORT|AP))?',place,re.I);n=up.get(m[3].upper())
+                if not n or int(m[1] or 0)>4 or sea and n not in CFG.get('gust_maritime',[]) or not (20<=v<=130 if kind=='gust' else 0<v<20):continue
+                try:w=datetime.strptime(f'{NOW.astimezone(E).year} {w}','%Y %m/%d %I%M %p').replace(tzinfo=E)
+                except ValueError:continue
+                if not START<=w<=NOW+timedelta(minutes=10):continue
+                a,b=TOWNS[n];k,d=int(m[1] or 0)*1.609/111,(m[2] or '').upper();ns,ew=d.count('N')-d.count('S'),d.count('E')-d.count('W');z=math.hypot(ns,ew) or 1;a,b=a+k*ns/z,b+k*ew/z/.75
+                if re.search('ASOS|AWOS',who,re.I) and any(n!=c and km(a,b,p,q)<6 for c,p,q,_ in PORTS):continue # the same airport under a neighbor's name
+                if kind=='rain':
+                    if ok(a,b,v) and (n not in best or v>best[n][3]):best[n]=(n,*TOWNS[n],round(v,2),w,f'{who}, {place}, in an NWS {office} report')
+                    continue
+                around=[g for c,p,q,g in AIR if km(a,b,p,q)<40]
+                if around and v>max(around)+12:print('PNS gust far above its neighbors, left off',place,v);continue
+                if n not in best or v>best[n][3]:best[n]=(n,*TOWNS[n],round(v),w,f'{who}, {place}, in an NWS {office} report')
+    return list(best.values())
 def near(place,town):
     """'2 SW Newtown', 'Newtown 3.1 NE' or 'Newtown', within 4 miles. Not 'New Canaan' for 'Canaan'."""
     m=re.fullmatch(rf'(?:(\d+) [NSEW]+ )?{town}(?: (\d+(?:\.\d)?) [NSEW]+)?',place,re.I);return bool(m) and float(m[1] or m[2] or 0)<=4
@@ -126,7 +169,7 @@ def local_gusts():
                 break
         if best:out.append(best)
     return out
-AIR=[]
+AIR=[];PORTS=[] # places with gusts, and the airports
 def box(n,v,x,y):
     x,y=82+(x-LET['geom']['sx'])*.94,194+(y-LET['geom']['sy'])*.94;w=max(width('tag',n.upper())+22,width('n74',str(v))+14)/2
     return x-w,y-54,x+w,y+55
@@ -230,7 +273,7 @@ def main():
         if not n:continue
         if s in good:r=good[s];add('rain',n,r['lat'],r['lon'],r['rain'],r['last'],f'{s} airport gauge')
         if s in ap and ap[s]['gt'] and s not in CFG.get('gust_skip',[]):r=ap[s];add('gust',n,r['lat'],r['lon'],r['gust'],r['gt'],f'{s} airport')
-    rep=reports()
+    rep=reports();PORTS[:]=[(n,ap[s]['lat'],ap[s]['lon'],0) for s,n in CFG['airports'].items() if n and s in ap]
     try:storm=[f for f in js(f"https://mesonet.agron.iastate.edu/geojson/lsr.php?sts={START.astimezone(U):%Y-%m-%dT%H:%MZ}&ets={NOW+timedelta(hours=1):%Y-%m-%dT%H:%MZ}&wfos=BOX,OKX,ALY")['features']]
     except Exception as e:storm=[];print('storm reports',repr(e)[:100])
     hidden=[]
@@ -262,6 +305,22 @@ def main():
         print(f'{n}: {v} at {clock(w)} ({s}); radar and gauges say about {est:.2f} now'+(' -> OUT OF DATE, left off' if old else ''))
         if old:hidden.append((n,f'{v} at {clock(w)} is out of date',est))
         else:add('rain',n,c['lat'],c['lon'],round(v,2),w,s)
+    # higher rain totals from the NWS public reports: a town's number goes up if a report there is higher; a new town goes on if it beats the closest town on the map and has room
+    fits=lambda a,o,v:(e:=float(fix(np.array(a),np.array(o))))*.7-.1<=v<=e*1.5+.5
+    rpos=CFG['positions']['rain'];lab=lambda v:f'{v:.1f}"'
+    try:P=sorted(pns('rain',fits),key=lambda x:-x[3])
+    except Exception as e:P=[];print('PNS rain',repr(e)[:150])
+    for n,a,o,v,w,s in P:
+        if n in rain:
+            if v>rain[n][2]:
+                print(f'{n}: {rain[n][2]} -> {v} ({s})');rain[n]=(*rain[n][:2],v);[x.update(value=v,time=iso(w),source=s) for x in src if x['map']=='rain' and x['town']==n]
+            continue
+        c=min(rain.values(),key=lambda x:km(a,o,x[0],x[1]))
+        if v<=c[2]:continue
+        xy=room(n,lab(v),*(rpos.get(n) or px(o,a)),[box(k,lab(rain[k][2]),*rpos[k]) for k in rain])
+        if not xy or any(q.upper() not in LET['chars'] for q in n):hidden.append((n,f'rain {v}: no room on the map ({s})',0));continue
+        rpos[n]=xy;add('rain',n,a,o,v,w,s)
+    hidden=[h for h in hidden if h[0] not in rain or 'gust' in h[1]]
     cap=max(v[2] for v in gust.values())+12
     for n,c in CFG['gust_observers'].items():
         C=[(round(v),w,f'{p}, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='gust' and near(pl,c.get('report',n)) and v<=cap]
@@ -270,13 +329,13 @@ def main():
     # more gusts, as long as the labels have room: storm reports first, then local stations from the highest down
     pos=CFG['positions']['gust'];mid=float(np.median([v[2] for v in gust.values()])) if gust else 0
     AIR[:]=[(n,a,o,v) for n,(a,o,v) in gust.items()]
-    for kind,f in(('storm',lambda:storm_gusts(storm)),('local',local_gusts)):
+    for kind,f in(('storm',lambda:storm_gusts(storm)),('PNS',lambda:pns('gust')),('local',local_gusts)):
         try:L=sorted(f(),key=lambda x:-x[3])
         except Exception as e:print('extra gusts',kind,repr(e)[:150]);continue
         for n,a,o,v,w,s in L:
             m=next((k for k in gust if k.upper()==n.upper()),None)
             if m:
-                if v>gust[m][2] and kind=='storm':
+                if v>gust[m][2] and kind!='local':
                     gust[m]=(*gust[m][:2],v);[x.update(value=v,time=iso(w),source=s) for x in src if x['map']=='gust' and x['town']==m]
                 continue
             if kind=='local' and v<mid*.75 and n not in CFG.get('gust_keep',[]):hidden.append((n,f'gust {v} looks sheltered next to the airports ({s})',0));continue
