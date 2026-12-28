@@ -73,7 +73,10 @@ def reports():
         r=dict(town=town(p['city'],la,lo),place=p['city'].strip(),lat=la,lon=lo,time=w,score=s,headline=h,detail=d,type=T,remark=p['remark'],source=p['source'],county=(p.get('county') or '').strip().upper(),product=p.get('product_id') or '')
         k=(p['valid'],p['city'],T) # a corrected report replaces the first one
         if k not in got or r['product']>=got[k]['product']:got[k]=r
+    for c in CFG.get('add',[]):
+        got[c['town'],c['headline'],c['label']]=dict(c,place=c['town'].title(),time=datetime.fromisoformat(c['time']).replace(tzinfo=E),score=10,type='ADDED BY HAND',source=c['label'].title(),product='',by_hand=True)
     return sorted(got.values(),key=lambda r:r['time'])
+said=lambda r:r.get('label') or clock(r['time'])
 # ---------- drawing (same map math as storm/make_totals.py) ----------
 M=LET['map'];MU=(-72.74598257383484,45.58912906387735);PR=((591.1950007034916,1.9084694011581835,.0032515351138717266),(100.17970812435033,-497.04798286389195,.10364603745529377),(929.2988222155964,612.8613750272591,1))
 def xy(la,lo):
@@ -113,7 +116,7 @@ def draw(R):
         top=max(L,key=lambda r:(r['score'],r['time']));B.append(dict(town=t,top=top,n=len(L),last=max(r['time'] for r in L),x=top['x'],y=top['y']))
     shown=sorted(B,key=lambda b:(b['top']['score'],b['last']),reverse=True)[:8] # the most serious, listed newest first
     if len(B)>8:shown=shown[:7]
-    shown.sort(key=lambda b:b['last'],reverse=True)
+    shown.sort(key=lambda b:(bool(b['top'].get('by_hand')),b['last']),reverse=True)
     # map: a red dot for every report, a tag for every town in the list
     used=[(r['x']-23,r['y']-23,r['x']+23,r['y']+23) for r in R]+SHIELD;tags=[];lead={}
     for b in sorted(shown,key=lambda b:-b['y']):
@@ -136,7 +139,7 @@ def draw(R):
     more=n-sum(b['n'] for b in shown);k=len(shown)+(more>0);G=10;H=min(170,(Y2-Y-70-G*k)/k);y=Y+70+G
     for b in shown:
         r=b['top'];T,B_=round(y),round(y+H);d.rectangle((X,T,X2-1,B_-1),fill=WHITE);d.rectangle((X,T,X+13,B_-1),fill=LIGHT)
-        when=f"{b['n']} REPORTS • LAST {clock(b['last'])}" if b['n']>1 else clock(r['time'])
+        when=f"{b['n']} REPORTS • LAST {clock(b['last'])}" if b['n']>1 else said(r)
         extra=when+(' • '+r['detail'] if r['detail'] else '');i=X+36;w=X2-i-20
         if H>150:text(im,'t1',b['town'],i,y+H*.21,BLUE);text(im,fit(r['headline'],w,'h1','h2'),r['headline'],i,y+H*.52,NAVY);text(im,'t1',extra if width('t1',clean(extra))<=w else when,i,y+H*.83,NAVY)
         elif H>115:text(im,'t2',b['town'],i,y+H*.18,BLUE);text(im,fit(r['headline'],w,'h2','h3'),r['headline'],i,y+H*.51,NAVY);text(im,'t2',extra if width('t2',clean(extra))<=w else when,i,y+H*.84,NAVY)
@@ -177,7 +180,7 @@ def layout(B,W,HB,side_max):
     return out
 def closeup(county,R):
     G=json.loads((A/'light_map.json').read_text());mer=lambda la:180/math.pi*math.log(math.tan(math.pi/4+la*math.pi/360))
-    n=len(R);big=n<=6;W,HB,cap=(464,170,3) if big else (372,130,5);mx=lambda r:r['lon'];my=lambda r:mer(r['lat'])
+    n=len(R);big=n<=6;W,HB,cap=(690,180,3) if n==1 else (464,170,3) if big else (372,130,5);mx=lambda r:r['lon'];my=lambda r:mer(r['lat'])
     x0,x1,y0,y1=min(map(mx,R)),max(map(mx,R)),min(map(my,R)),max(map(my,R));s=min(G['scale'],(1640-2*W)/max(x1-x0,.01),540/max(y1-y0,.01));cx,cy=(x0+x1)/2,(y0+y1)/2
     q=G['scale'];X0,Y0=(cx-G['west'])*q-960*q/s,(mer(G['north'])-cy)*q-610*q/s;src=Image.open(A/'light_map.webp').convert('RGB')
     w_,h_=1920*q/s,1080*q/s;X0,Y0=min(max(X0,0),src.width-w_),min(max(Y0,0),src.height-h_);im=src.resize((1920,1080),Image.LANCZOS,box=(X0,Y0,X0+w_,Y0+h_))
@@ -196,13 +199,13 @@ def closeup(county,R):
     for r in R:
         for k,c in((26,NAVY),(22,WHITE),(17,RED)):d.ellipse(((r['zx']-k)*z,(r['zy']-k)*z,(r['zx']+k)*z,(r['zy']+k)*z),fill=c)
     o=o.resize((1920,1080),Image.LANCZOS);im.paste(o,(0,0),o);d=ImageDraw.Draw(im)
-    im.paste(Image.open(A/'head.png'),(82,33));d.rectangle((82,172,1825,219),fill=NAVY);t=county+' COUNTY DAMAGE';text(im,fit(t,1080,'h1','h2'),t,1235,86,NAVY,'m');text(im,'t1',f"{START:%A, %B} {START.day}".upper(),1235,141,BLUE,'m')
-    text(im,'t2','REPORTED TO THE NATIONAL WEATHER SERVICE',112,196,WHITE);text(im,'t2',f"{n} REPORT{'' if n==1 else 'S'} • AS OF {clock(NOW)}",1796,196,LIGHT,'r')
+    im.paste(Image.open(A/'head.png'),(82,33));d.rectangle((82,172,1825,219),fill=NAVY);t=county+(' COUNTY FLOODING' if all(r.get('flood') for r in R) else ' COUNTY DAMAGE');text(im,fit(t,1080,'h1','h2'),t,1235,86,NAVY,'m');text(im,'t1',f"{START:%A, %B} {START.day}".upper(),1235,141,BLUE,'m')
+    src=(['NATIONAL WEATHER SERVICE'] if any(not r.get('by_hand') for r in R) else [])+sorted({r['label'] for r in R if r.get('by_hand')});text(im,'t2','SOURCE: '+' & '.join(src),112,196,WHITE);text(im,'t2',f"{n} REPORT{'' if n==1 else 'S'} • AS OF {clock(NOW)}",1796,196,LIGHT,'r')
     H=('h2','h3','h4') if big else ('h3','h4','t2');hs=max((fit(r['headline'],W-52,*H) for r,*_ in P),key=H.index) # same size in every box
     for r,x,y,_ in P:
         y=round(y);d.rectangle((x,y,x+W-1,y+HB-1),fill=NAVY);d.rectangle((x,y,x+11,y+HB-1),fill=RED);i=x+32;w=W-46
         f=('t1','t2') if big else ('t2',);text(im,fit(r['town'],w,*f),r['town'],i,y+HB*.21,LIGHT);text(im,hs,r['headline'],i,y+HB*.52,WHITE)
-        e=clock(r['time'])+(' • '+r['detail'] if r['detail'] else '');text(im,'t2',e if width('t2',clean(e))<=w else clock(r['time']),i,y+HB*.82,WHITE)
+        e=said(r)+(' • '+r['detail'] if r['detail'] else '');text(im,'t2',e if width('t2',clean(e))<=w else r['detail'] if r.get('label') else said(r),i,y+HB*.82,WHITE)
     return im
 def _open(x,y,w,R,P,W,HB,done):
     return 90<x-w and x+w<1826 and 240<y<985 and not any(abs(r['zx']-x)<w+30 and abs(r['zy']-y)<42 for r in R) and not any(seg(x+k*w/4,y,*l)<20 for *_,l in P for k in range(-4,5)) and not any(bx-10<x+w and x-w<bx+W+10 and b-14<y<b+HB+14 for _,bx,b,_ in P) and not any(abs(a-x)<v+w+6 and abs(b-y)<30 for a,b,v in done)
@@ -213,7 +216,7 @@ def main():
     C={}
     for r in R:C.setdefault(r['county'],[]).append(r)
     for c,L in C.items():
-        if c and len(L)>1:closeup(c,L).save(out/f"zoom-{c.lower().replace(' ','-')}.jpg",quality=90,subsampling=0);print('close-up',c,len(L))
+        if c and (len(L)>1 or any(r.get('by_hand') for r in L)):closeup(c,L).save(out/f"zoom-{c.lower().replace(' ','-')}.jpg",quality=90,subsampling=0);print('close-up',c,len(L))
     keep=[{**{k:r[k] for k in('town','county','place','lat','lon','headline','detail','type','remark','source')},'time':r['time'].astimezone(E).isoformat(timespec='minutes')} for r in R]
     (out/'status.json').write_text(json.dumps(dict(checked=NOW.astimezone(E).isoformat(timespec='minutes'),end=END.isoformat(),boxes=shown,reports=keep),indent=1))
     print('AS OF',clock(NOW),len(R),'reports');[print(' ',clock(r['time']),r['place'],'|',r['headline'],'|',r['detail'],'|',r['remark']) for r in R]

@@ -1,7 +1,8 @@
 {
- "checked": "2026-12-28T15:21-05:00",
+ "checked": "2026-12-28T15:29-05:00",
  "end": "2026-12-28T23:30:00-05:00",
  "boxes": [
+  "PLAINFIELD",
   "NIANTIC",
   "NORTH STONINGTON",
   "STAMFORD",
@@ -59,6 +60,19 @@
    "remark": "tree on car neat W Maint St.",
    "source": "Law Enforcement",
    "time": "2026-12-28T13:44-05:00"
+  },
+  {
+   "town": "PLAINFIELD",
+   "county": "WINDHAM",
+   "place": "Plainfield",
+   "lat": 41.737,
+   "lon": -71.863,
+   "headline": "SEVERE FLOODING",
+   "detail": "EVACUATIONS ADVISED",
+   "type": "ADDED BY HAND",
+   "remark": "Plainfield Police news release: residents in the area of Pond Hill Road and Snake Meadow Road advised to evacuate due to severe flooding. Both roads closed to through traffic in that area. Time is when WTNH first posted it, not when flooding began.",
+   "source": "Plainfield Police",
+   "time": "2026-12-28T14:37-05:00"
   }
  ]
 }
