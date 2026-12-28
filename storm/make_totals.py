@@ -2,6 +2,7 @@
 
 python storm/make_totals.py OUTFOLDER     (pip install pillow numpy eccodes)
 Airports: raw METARs through Iowa State. Observers: NWS reports from Albany and New York, NWS storm reports, NWS co-op station.
+Gusts also use measured gusts in NWS storm reports and the local stations in storm.json (api.weather.gov), checked against their neighbors.
 Color between towns: NOAA MRMS radar rainfall corrected to the airport gauges; gusts are blended between the reports.
 Writes rain-so-far.jpg, peak-gusts-so-far.jpg and status.json (every number with its source and time).
 If too much data is missing it stops with an error and the last pictures stay up.
@@ -87,6 +88,53 @@ def reports():
 def near(place,town):
     """'2 SW Newtown', 'Newtown 3.1 NE' or 'Newtown', within 4 miles. Not 'New Canaan' for 'Canaan'."""
     m=re.fullmatch(rf'(?:(\d+) [NSEW]+ )?{town}(?: (\d+(?:\.\d)?) [NSEW]+)?',place,re.I);return bool(m) and float(m[1] or m[2] or 0)<=4
+# ---------- extra gusts: NWS storm reports and local stations ----------
+def storm_gusts(storm):
+    """measured gusts in Connecticut from NWS storm reports: [(town, lat, lon, mph, time, source)]"""
+    out=[]
+    for f in storm:
+        p=f['properties'];g=p.get('magf') or p.get('magnitude')
+        if (p.get('state') or p.get('st'))!='CT' or not re.search('WND GST|WIND GUST',p['typetext'].upper()) or not g:continue
+        if str(p.get('qualifier') or '').upper()=='E':continue # estimated, not measured
+        w=datetime.fromisoformat(p['valid'].replace('Z','+00:00'));w=w if w.tzinfo else w.replace(tzinfo=U)
+        if not START<=w<=NOW+timedelta(minutes=10) or not 20<=float(g)<=130:continue
+        o,a=f['geometry']['coordinates'][:2];out.append((re.sub(r'^\d+(?:\.\d+)? [NSEW]+ ','',p['city']).strip(),a,o,round(float(g)),w,f"{p['source']}, {p['city']}, in an NWS storm report"))
+    return out
+def local_gusts():
+    """[(town, lat, lon, mph, time, source)], the best station for each town in storm.json that has recent data"""
+    from concurrent.futures import ThreadPoolExecutor
+    def one(k):
+        try:F=json.loads(get(f'https://api.weather.gov/stations/{k}/observations?start={START.astimezone(U):%Y-%m-%dT%H:%M:%SZ}&limit=500',2))['features']
+        except Exception as e:print('local station',k,repr(e)[:80]);return k,[]
+        R=[]
+        for f in F:
+            p=f['properties'];g=p.get('windGust') or {}
+            if g.get('value') is not None and g.get('qualityControl') not in('X','Q','B'):R.append((round(g['value']*.621371),datetime.fromisoformat(p['timestamp']),f['geometry']['coordinates']))
+        return k,R
+    C=CFG.get('gust_local',{})
+    with ThreadPoolExecutor(6) as p:D=dict(p.map(one,[k for v in C.values() for k in v]))
+    P=[(k,c[1],c[0],v) for k,R in D.items() if R for v,_,c in [max(R,key=lambda x:x[0])]];out=[]
+    for n,ks in C.items():
+        best=None
+        for k in ks:
+            R=D[k]
+            if not R or NOW-max(x[1] for x in R)>timedelta(hours=3):continue
+            for v,w,c in sorted(R,key=lambda x:(-x[0],x[1])):
+                near_by=[q for j,a,o,q in P+AIR if j!=k and km(a,o,c[1],c[0])<40]
+                if near_by and v>max(near_by)+12:continue # far above everything around it: skip that reading
+                if not best or v>best[3]:best=(n,c[1],c[0],v,w,f'local station {k}, NWS feed')
+                break
+        if best:out.append(best)
+    return out
+AIR=[]
+def box(n,v,x,y):
+    x,y=82+(x-LET['geom']['sx'])*.94,194+(y-LET['geom']['sy'])*.94;w=max(width('tag',n.upper())+22,width('n74',str(v))+14)/2
+    return x-w,y-54,x+w,y+55
+def room(n,v,x,y,used):
+    """a spot at or near the town where its label touches nothing, or None"""
+    for dx,dy in sorted(((i*14,j*14) for i in range(-3,4) for j in range(-3,4)),key=lambda q:math.hypot(*q)):
+        b=box(n,v,x+dx,y+dy)
+        if b[0]>90 and b[1]>200 and b[2]<1550 and b[3]<970 and all(b[2]+10<u[0] or u[2]+10<b[0] or b[3]+8<u[1] or u[3]+8<b[1] for u in used):return [x+dx,y+dy]
 # ---------- radar ----------
 def radar():
     import eccodes as ec
@@ -219,6 +267,24 @@ def main():
         C=[(round(v),w,f'{p}, {pl}, in an NWS report') for k,pl,v,w,p in rep if k=='gust' and near(pl,c.get('report',n)) and v<=cap]
         if C:v,w,s=max(C,key=lambda x:x[0]);add('gust',n,c['lat'],c['lon'],v,w,s)
         else:hidden.append((n,'no gust report',0))
+    # more gusts, as long as the labels have room: storm reports first, then local stations from the highest down
+    pos=CFG['positions']['gust'];mid=float(np.median([v[2] for v in gust.values()])) if gust else 0
+    AIR[:]=[(n,a,o,v) for n,(a,o,v) in gust.items()]
+    for kind,f in(('storm',lambda:storm_gusts(storm)),('local',local_gusts)):
+        try:L=sorted(f(),key=lambda x:-x[3])
+        except Exception as e:print('extra gusts',kind,repr(e)[:150]);continue
+        for n,a,o,v,w,s in L:
+            m=next((k for k in gust if k.upper()==n.upper()),None)
+            if m:
+                if v>gust[m][2] and kind=='storm':
+                    gust[m]=(*gust[m][:2],v);[x.update(value=v,time=iso(w),source=s) for x in src if x['map']=='gust' and x['town']==m]
+                continue
+            if kind=='local' and v<mid*.75:hidden.append((n,f'gust {v} looks sheltered next to the airports ({s})',0));continue
+            if any(c.upper() not in LET['chars'] for c in n):hidden.append((n,'name cannot be drawn',0));continue
+            xy=room(n,v,*(pos.get(n) or px(o,a)),[box(k,gust[k][2],*pos[k]) for k in gust])
+            if not xy:hidden.append((n,f'gust {v}: no room on the map ({s})',0));continue
+            pos[n]=xy;add('gust',n,a,o,v,w,s)
+    hidden=[h for h in hidden if not(h[1]=='no gust report' and h[0] in gust)]
     if len(rain)<7 or len(gust)<7:sys.exit('Too few towns. Keeping the last pictures.')
     top=max(r['last'] for r in fresh.values());m=sum(v[2] for v in gust.values())/len(gust)
     tenth=lambda v:math.floor(v*10+.5+1e-6)/10 # the map shows tenths, and colors match the number shown; status.json keeps hundredths
