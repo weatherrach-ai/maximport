@@ -1,15 +1,16 @@
 {
- "checked": "2026-12-28T14:54-05:00",
+ "checked": "2026-12-28T15:00-05:00",
  "end": "2026-12-28T23:30:00-05:00",
  "boxes": [
   "NIANTIC",
   "NORTH STONINGTON",
   "STAMFORD",
-  "GREENWICH"
+  "STAMFORD"
  ],
  "reports": [
   {
-   "town": "GREENWICH",
+   "town": "STAMFORD",
+   "county": "FAIRFIELD",
    "place": "4 NE Greenwich",
    "lat": 41.14,
    "lon": -73.6,
@@ -22,6 +23,7 @@
   },
   {
    "town": "STAMFORD",
+   "county": "FAIRFIELD",
    "place": "4 N Stamford",
    "lat": 41.08,
    "lon": -73.55,
@@ -34,6 +36,7 @@
   },
   {
    "town": "NORTH STONINGTON",
+   "county": "NEW LONDON",
    "place": "1 E North Stonington",
    "lat": 41.44,
    "lon": -71.88,
@@ -46,6 +49,7 @@
   },
   {
    "town": "NIANTIC",
+   "county": "NEW LONDON",
    "place": "2 W Niantic",
    "lat": 41.32,
    "lon": -72.23,

@@ -141,4 +141,6 @@ https://weatherrach-ai.github.io/maximport/live.html?show=auto
 ## Storm damage map (`damage/`)
 Connecticut wind, tornado, lightning and hail damage from NWS Local Storm Reports, checked every 5 minutes. Picture: `damage/damage-reports.jpg`. Every report with its original wording: `damage/status.json`.
 - The dates are in `damage/damage.json`. After `end` the picture stops changing. The date in the title is part of `damage/assets/base.png`.
+- Any county with two or more reports also gets a light close-up map, such as `damage/zoom-fairfield.jpg` and `damage/zoom-new-london.jpg`.
+- NWS places a report by distance from a town ("4 NE Greenwich"). If the spot is clearly inside another town, the maps name that town. `status.json` keeps the NWS wording in `place`.
 - To take a report off the map, put its town or a few of its words in `hide`.

@@ -35,8 +35,9 @@ jobs:
               if [ "$new" != "$old" ] || [ $(( $(date +%s) - last )) -ge 840 ] || [ "$(TZ=America/New_York date +%H%M)" -ge 2325 ]; then
                 for try in 1 2 3 4 5; do
                   git fetch -q --depth 1 origin main && git reset -q --hard origin/main
+                  rm -f damage/zoom-*.jpg
                   cp /tmp/damage/* damage/
-                  git add damage/damage-reports.jpg damage/status.json
+                  git add -A damage
                   if git commit -qm "Storm damage map" && git push -q origin HEAD:main; then old="$new"; last=$(date +%s); break; fi
                   sleep 5
                 done
