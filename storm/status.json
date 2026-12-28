@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
  "asof": "2026-12-28T18:36+00:00",
- "made": "2026-12-28T18:41+00:00",
+ "made": "2026-12-28T18:42+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -164,6 +164,55 @@
    "value": 0.77,
    "time": "2026-12-28T17:45+00:00",
    "source": "USGS rain gauge 410051073373001"
+  },
+  {
+   "map": "gust",
+   "town": "Greenwich",
+   "value": 51,
+   "time": "2026-12-28T18:00+00:00",
+   "source": "local station E3387, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Torrington",
+   "value": 39,
+   "time": "2026-12-28T17:40+00:00",
+   "source": "local station C2522, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "New Canaan",
+   "value": 39,
+   "time": "2026-12-28T17:32+00:00",
+   "source": "local station NGB55, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Hebron",
+   "value": 37,
+   "time": "2026-12-28T18:05+00:00",
+   "source": "local station G5884, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Winsted",
+   "value": 33,
+   "time": "2026-12-28T17:50+00:00",
+   "source": "local station 1300W, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Tolland",
+   "value": 33,
+   "time": "2026-12-28T17:50+00:00",
+   "source": "local station 0836W, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Chester",
+   "value": 32,
+   "time": "2026-12-28T17:55+00:00",
+   "source": "local station KSNC, NWS feed"
   }
  ],
  "left_off": [
@@ -200,8 +249,60 @@
    "why": "no gust report"
   },
   {
-   "town": "Hebron",
-   "why": "no gust report"
+   "town": "Farmington",
+   "why": "gust 43: no room on the map (local station CT71, NWS feed)"
+  },
+  {
+   "town": "Stamford",
+   "why": "gust 41: no room on the map (local station E9544, NWS feed)"
+  },
+  {
+   "town": "Branford",
+   "why": "gust 39: no room on the map (local station E5788, NWS feed)"
+  },
+  {
+   "town": "Watertown",
+   "why": "gust 34: no room on the map (local station F7924, NWS feed)"
+  },
+  {
+   "town": "Stonington",
+   "why": "gust 34: no room on the map (local station E9819, NWS feed)"
+  },
+  {
+   "town": "New Hartford",
+   "why": "gust 32: no room on the map (local station C3094, NWS feed)"
+  },
+  {
+   "town": "New Fairfield",
+   "why": "gust 32: no room on the map (local station G8285, NWS feed)"
+  },
+  {
+   "town": "Bristol",
+   "why": "gust 31: no room on the map (local station E6122, NWS feed)"
+  },
+  {
+   "town": "Middletown",
+   "why": "gust 31: no room on the map (local station CT002, NWS feed)"
+  },
+  {
+   "town": "Litchfield",
+   "why": "gust 30 looks sheltered next to the airports (local station F4499, NWS feed)"
+  },
+  {
+   "town": "Salem",
+   "why": "gust 30 looks sheltered next to the airports (local station AX089, NWS feed)"
+  },
+  {
+   "town": "Norfolk",
+   "why": "gust 27 looks sheltered next to the airports (local station G5867, NWS feed)"
+  },
+  {
+   "town": "Ashford",
+   "why": "gust 26 looks sheltered next to the airports (local station D7731, NWS feed)"
+  },
+  {
+   "town": "Sprague",
+   "why": "gust 26 looks sheltered next to the airports (local station G3723, NWS feed)"
   }
  ]
 }
