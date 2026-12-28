@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-28T21:23+00:00",
- "made": "2026-12-28T21:33+00:00",
+ "asof": "2026-12-28T21:36+00:00",
+ "made": "2026-12-28T21:48+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -35,15 +35,15 @@
   {
    "map": "rain",
    "town": "Willimantic",
-   "value": 0.89,
-   "time": "2026-12-28T20:52+00:00",
+   "value": 0.91,
+   "time": "2026-12-28T21:36+00:00",
    "source": "IJD airport gauge"
   },
   {
    "map": "gust",
    "town": "Willimantic",
-   "value": 46,
-   "time": "2026-12-28T18:21+00:00",
+   "value": 52,
+   "time": "2026-12-28T21:01+00:00",
    "source": "IJD airport"
   },
   {
@@ -196,8 +196,8 @@
   {
    "map": "gust",
    "town": "Hebron",
-   "value": 45,
-   "time": "2026-12-28T20:00+00:00",
+   "value": 46,
+   "time": "2026-12-28T21:20+00:00",
    "source": "local station G5884, NWS feed"
   },
   {
@@ -216,17 +216,17 @@
   },
   {
    "map": "gust",
-   "town": "Norfolk",
-   "value": 36,
-   "time": "2026-12-28T20:40+00:00",
-   "source": "local station G5867, NWS feed"
+   "town": "Tolland",
+   "value": 38,
+   "time": "2026-12-28T21:10+00:00",
+   "source": "local station 0836W, NWS feed"
   },
   {
    "map": "gust",
-   "town": "Tolland",
-   "value": 36,
-   "time": "2026-12-28T20:40+00:00",
-   "source": "local station 0836W, NWS feed"
+   "town": "Winsted",
+   "value": 33,
+   "time": "2026-12-28T17:50+00:00",
+   "source": "local station 1300W, NWS feed"
   }
  ],
  "left_off": [
@@ -327,10 +327,6 @@
    "why": "gust 34: no room on the map (local station E9819, NWS feed)"
   },
   {
-   "town": "Winsted",
-   "why": "gust 33: no room on the map (local station 1300W, NWS feed)"
-  },
-  {
    "town": "New Fairfield",
    "why": "gust 32 looks sheltered next to the airports (local station G8285, NWS feed)"
   },
@@ -341,6 +337,10 @@
   {
    "town": "Bristol",
    "why": "gust 31 looks sheltered next to the airports (local station E6122, NWS feed)"
+  },
+  {
+   "town": "Norfolk",
+   "why": "gust 30 looks sheltered next to the airports (local station G5867, NWS feed)"
   },
   {
    "town": "Litchfield",
