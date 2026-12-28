@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-28T18:36+00:00",
- "made": "2026-12-28T18:42+00:00",
+ "asof": "2026-12-28T18:47+00:00",
+ "made": "2026-12-28T18:57+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -119,8 +119,8 @@
   {
    "map": "rain",
    "town": "Groton",
-   "value": 1.11,
-   "time": "2026-12-28T18:22+00:00",
+   "value": 1.2,
+   "time": "2026-12-28T18:47+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -140,15 +140,15 @@
   {
    "map": "rain",
    "town": "Thomaston",
-   "value": 0.67,
-   "time": "2026-12-28T17:30+00:00",
+   "value": 0.81,
+   "time": "2026-12-28T18:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 0.64,
-   "time": "2026-12-28T17:30+00:00",
+   "value": 0.95,
+   "time": "2026-12-28T18:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -166,11 +166,25 @@
    "source": "USGS rain gauge 410051073373001"
   },
   {
+   "map": "rain",
+   "town": "Ridgefield",
+   "value": 1.06,
+   "time": "2026-12-28T18:10+00:00",
+   "source": "EARTH-NETWORKS observer, 1 S Ridgefield, in an NWS report"
+  },
+  {
    "map": "gust",
    "town": "Greenwich",
    "value": 51,
    "time": "2026-12-28T18:00+00:00",
    "source": "local station E3387, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Hebron",
+   "value": 41,
+   "time": "2026-12-28T18:10+00:00",
+   "source": "local station G5884, NWS feed"
   },
   {
    "map": "gust",
@@ -185,13 +199,6 @@
    "value": 39,
    "time": "2026-12-28T17:32+00:00",
    "source": "local station NGB55, NWS feed"
-  },
-  {
-   "map": "gust",
-   "town": "Hebron",
-   "value": 37,
-   "time": "2026-12-28T18:05+00:00",
-   "source": "local station G5884, NWS feed"
   },
   {
    "map": "gust",
@@ -229,10 +236,6 @@
    "why": "Thomaston has a live gauge in the same spot on the map"
   },
   {
-   "town": "Ridgefield",
-   "why": "no report"
-  },
-  {
    "town": "Colchester",
    "why": "no report"
   },
@@ -249,6 +252,10 @@
    "why": "no gust report"
   },
   {
+   "town": "Branford",
+   "why": "gust 45: no room on the map (local station E5788, NWS feed)"
+  },
+  {
    "town": "Farmington",
    "why": "gust 43: no room on the map (local station CT71, NWS feed)"
   },
@@ -257,8 +264,8 @@
    "why": "gust 41: no room on the map (local station E9544, NWS feed)"
   },
   {
-   "town": "Branford",
-   "why": "gust 39: no room on the map (local station E5788, NWS feed)"
+   "town": "Salem",
+   "why": "gust 37: no room on the map (local station AX089, NWS feed)"
   },
   {
    "town": "Watertown",
@@ -287,10 +294,6 @@
   {
    "town": "Litchfield",
    "why": "gust 30 looks sheltered next to the airports (local station F4499, NWS feed)"
-  },
-  {
-   "town": "Salem",
-   "why": "gust 30 looks sheltered next to the airports (local station AX089, NWS feed)"
   },
   {
    "town": "Norfolk",
