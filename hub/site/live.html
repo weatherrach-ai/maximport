@@ -37,6 +37,7 @@ var RAW = 'https://raw.githubusercontent.com/weatherrach-ai/maximport/', NWPS = 
 var CHART = [[82, 193, 1220, 730, 100]], WHOLE = [[78, 28, 1764, 956, 100]];
 var G = {
   rivers: {name: 'Rivers flooding now', page: 'rivers-now.html'},
+  'rivers-expected': {name: 'Rivers: now and expected', page: 'rivers-expected.html'},
   outages: {name: 'Outages by county', t: 'POWER OUTAGES', s: 'BY COUNTY', src: 'live/outages-county.jpg', crop: [[1114, 200, 712, 730, 100], [82, 200, 1008, 730, 100]], wide: [[82, 200, 1744, 730, 100]]},
   'outages-town': {name: 'Outages by town', t: 'POWER OUTAGES', s: 'BY TOWN', src: 'live/outages-town.jpg', crop: [[1114, 200, 712, 730, 100], [82, 200, 1008, 730, 100]], wide: [[82, 200, 1744, 730, 100]]},
   rain: {name: 'Rain so far', src: 'main/storm/rain-so-far.jpg', crop: WHOLE},
@@ -79,7 +80,7 @@ function draw(force) {
   $('nav').hidden = list.length < 2; $('nm').textContent = g.name; $('ct').textContent = (i + 1) + ' of ' + list.length + ' \u25BE'; $('pick').value = now;
   if (g.page) {
     drawn = key; $('hd').hidden = true;
-    if (m.firstChild && m.firstChild.tagName === 'IFRAME') return;  // it refreshes itself
+    if (m.firstChild && m.firstChild.tagName === 'IFRAME' && m.firstChild.title === g.name) return;  // it refreshes itself
     m.textContent = ''; var f = document.createElement('iframe'); f.src = g.page; f.title = g.name; f.style.height = '480px'; m.appendChild(f); return;
   }
   var pic = new Image(), url = RAW + g.src + tick();
