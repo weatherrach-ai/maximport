@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
  "asof": "2026-12-28T19:41+00:00",
- "made": "2026-12-28T19:52+00:00",
+ "made": "2026-12-28T19:57+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -61,6 +61,13 @@
    "source": "MMK airport"
   },
   {
+   "map": "rain",
+   "town": "Danbury",
+   "value": 1.2,
+   "time": "2026-12-28T18:14+00:00",
+   "source": "EARTH-NETWORKS, 2 NE Danbury, in an NWS New York report"
+  },
+  {
    "map": "gust",
    "town": "Danbury",
    "value": 38,
@@ -111,6 +118,13 @@
   },
   {
    "map": "rain",
+   "town": "Groton",
+   "value": 1.21,
+   "time": "2026-12-28T19:03+00:00",
+   "source": "GON airport gauge"
+  },
+  {
+   "map": "rain",
    "town": "Falls Village",
    "value": 0.51,
    "time": "2026-12-28T19:15+00:00",
@@ -119,15 +133,15 @@
   {
    "map": "rain",
    "town": "Thomaston",
-   "value": 0.81,
-   "time": "2026-12-28T18:30+00:00",
+   "value": 0.89,
+   "time": "2026-12-28T19:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 0.95,
-   "time": "2026-12-28T18:30+00:00",
+   "value": 1.33,
+   "time": "2026-12-28T19:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -139,6 +153,13 @@
   },
   {
    "map": "rain",
+   "town": "Greenwich",
+   "value": 0.91,
+   "time": "2026-12-28T18:45+00:00",
+   "source": "USGS rain gauge 410051073373001"
+  },
+  {
+   "map": "rain",
    "town": "Ridgefield",
    "value": 1.06,
    "time": "2026-12-28T18:10+00:00",
@@ -146,38 +167,10 @@
   },
   {
    "map": "rain",
-   "town": "Monroe",
-   "value": 1.56,
-   "time": "2026-12-28T18:10+00:00",
-   "source": "EARTH-NETWORKS, 4 W Monroe, in an NWS New York report"
-  },
-  {
-   "map": "rain",
-   "town": "New London",
-   "value": 1.46,
-   "time": "2026-12-28T18:13+00:00",
-   "source": "CWOP, 1 S New London, in an NWS New York report"
-  },
-  {
-   "map": "rain",
-   "town": "Danbury",
-   "value": 1.2,
-   "time": "2026-12-28T18:14+00:00",
-   "source": "EARTH-NETWORKS, 2 NE Danbury, in an NWS New York report"
-  },
-  {
-   "map": "rain",
    "town": "Chester",
    "value": 1.09,
    "time": "2026-12-28T18:04+00:00",
    "source": "MESOTECH, 3 SW Chester, in an NWS New York report"
-  },
-  {
-   "map": "rain",
-   "town": "Stamford",
-   "value": 0.92,
-   "time": "2026-12-28T18:00+00:00",
-   "source": "HADS, 2 NE Stamford, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -202,13 +195,6 @@
   },
   {
    "map": "gust",
-   "town": "Hebron",
-   "value": 46,
-   "time": "2026-12-28T19:20+00:00",
-   "source": "local station G5884, NWS feed"
-  },
-  {
-   "map": "gust",
    "town": "Torrington",
    "value": 39,
    "time": "2026-12-28T17:40+00:00",
@@ -224,8 +210,8 @@
   {
    "map": "gust",
    "town": "Tolland",
-   "value": 35,
-   "time": "2026-12-28T19:00+00:00",
+   "value": 34,
+   "time": "2026-12-28T18:40+00:00",
    "source": "local station 0836W, NWS feed"
   },
   {
@@ -254,8 +240,20 @@
    "why": "no report"
   },
   {
-   "town": "Groton",
-   "why": "rain 1.21: made room for the higher number in New London, 1.46"
+   "town": "Monroe",
+   "why": "rain 1.56: no room on the map (EARTH-NETWORKS, 4 W Monroe, in an NWS New York report)"
+  },
+  {
+   "town": "New London",
+   "why": "rain 1.46: no room on the map (CWOP, 1 S New London, in an NWS New York report)"
+  },
+  {
+   "town": "Pawcatuck",
+   "why": "rain 1.46: no room on the map (CWOP, 1 SW Pawcatuck, in an NWS New York report)"
+  },
+  {
+   "town": "Waterford",
+   "why": "rain 1.24: no room on the map (CWOP, 1 NE Waterford, in an NWS New York report)"
   },
   {
    "town": "Orange",
@@ -266,12 +264,16 @@
    "why": "rain 1.14: no room on the map (CWOP, 2 NW Wallingford, in an NWS New York report)"
   },
   {
+   "town": "Newtown",
+   "why": "rain 1.06: no room on the map (CWOP, 3 S Newtown, in an NWS New York report)"
+  },
+  {
    "town": "Wolcott",
    "why": "rain 0.99: no room on the map (CWOP, 1 NE Wolcott, in an NWS New York report)"
   },
   {
-   "town": "Greenwich",
-   "why": "rain 0.77: made room for the higher number in Stamford, 0.92"
+   "town": "Stamford",
+   "why": "rain 0.92: no room on the map (HADS, 2 NE Stamford, in an NWS New York report)"
   },
   {
    "town": "Litchfield",
@@ -279,6 +281,10 @@
   },
   {
    "town": "Ellington",
+   "why": "no gust report"
+  },
+  {
+   "town": "Hebron",
    "why": "no gust report"
   },
   {
@@ -322,16 +328,12 @@
    "why": "gust 43: no room on the map (local station CT71, NWS feed)"
   },
   {
+   "town": "Hebron",
+   "why": "gust 41: no room on the map (local station G5884, NWS feed)"
+  },
+  {
    "town": "Salem",
    "why": "gust 37: no room on the map (local station AX089, NWS feed)"
-  },
-  {
-   "town": "Stonington",
-   "why": "gust 37: no room on the map (local station E9819, NWS feed)"
-  },
-  {
-   "town": "Sprague",
-   "why": "gust 35: no room on the map (local station G3723, NWS feed)"
   },
   {
    "town": "Watertown",
@@ -342,6 +344,10 @@
    "why": "gust 34: no room on the map (local station KSNC, NWS feed)"
   },
   {
+   "town": "Stonington",
+   "why": "gust 34: no room on the map (local station E9819, NWS feed)"
+  },
+  {
    "town": "New Hartford",
    "why": "gust 32 looks sheltered next to the airports (local station C3094, NWS feed)"
   },
@@ -350,16 +356,20 @@
    "why": "gust 32 looks sheltered next to the airports (local station G8285, NWS feed)"
   },
   {
-   "town": "Bristol",
-   "why": "gust 32 looks sheltered next to the airports (local station E6122, NWS feed)"
-  },
-  {
    "town": "Middletown",
    "why": "gust 32 looks sheltered next to the airports (local station CT002, NWS feed)"
   },
   {
+   "town": "Bristol",
+   "why": "gust 31 looks sheltered next to the airports (local station E6122, NWS feed)"
+  },
+  {
    "town": "Litchfield",
    "why": "gust 30 looks sheltered next to the airports (local station F4499, NWS feed)"
+  },
+  {
+   "town": "Sprague",
+   "why": "gust 28 looks sheltered next to the airports (local station G3723, NWS feed)"
   },
   {
    "town": "Norfolk",
