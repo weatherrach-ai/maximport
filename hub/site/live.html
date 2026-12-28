@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecticut storm graphics</title>
+<!-- Live graphics for an iframe in an article. The box stays one size however many graphics are in it.
+     live.html?show=auto                       whatever is happening now
+     live.html?show=outages,connecticut-hartford   just these, in this order
+     Names are the keys of G below. New data is picked up every 5 minutes. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#022E67;color:#fff;font:800 17px/1.2 Figtree,system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;background:#59C8FF;color:#022E67}
+nav[hidden]{display:none}
+nav button{height:56px;border:0;background:#022E67;color:#fff;font:900 30px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+nav label{position:relative;text-align:center;padding:8px 4px;display:block}
+#nm{display:block;font-weight:900;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ct{display:block;font-size:15px}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+nav button:focus-visible,label:focus-within{outline:3px solid #D71B32;outline-offset:-3px}
+header{background:#fff;color:#022E67;text-align:center;padding:10px}
+header img{display:block;height:40px;margin:0 auto 6px}h1{font-size:25px;font-weight:900;line-height:1.05}header p{font-size:16px;color:#285DA3;margin-top:3px}
+#m{display:flex;flex-wrap:wrap}
+.c{position:relative;overflow:hidden}.c img{position:absolute;max-width:none}
+iframe{display:block;width:100%;border:0}
+#msg{padding:36px 18px;text-align:center;font-size:20px;width:100%}
+</style>
+</head>
+<body>
+<nav id="nav" hidden><button id="prev" aria-label="Previous graphic">&#8249;</button><label><span id="nm"></span><span id="ct"></span><select id="pick" aria-label="Choose a graphic"></select></label><button id="next" aria-label="Next graphic">&#8250;</button></nav>
+<header id="hd" hidden><img src="logo.png" alt="FOX61 Weather Impact"><h1 id="t"></h1><p id="s"></p></header>
+<main id="m"><p id="msg">Loading&hellip;</p></main>
+<script>
+var RAW = 'https://raw.githubusercontent.com/weatherrach-ai/maximport/', NWPS = 'https://api.water.noaa.gov/nwps/v1/gauges/';
+// Crops are x, y, width, height on the 1920 x 1080 TV picture, then the share of the box it takes.
+var CHART = [[82, 193, 1220, 730, 100]], WHOLE = [[78, 28, 1764, 956, 100]];
+var G = {
+  rivers: {name: 'Rivers flooding now', page: 'rivers-now.html'},
+  outages: {name: 'Outages by county', t: 'POWER OUTAGES', s: 'BY COUNTY', src: 'live/outages-county.jpg', crop: [[1114, 200, 712, 730, 100], [82, 200, 1008, 730, 100]], wide: [[82, 200, 1744, 730, 100]]},
+  'outages-town': {name: 'Outages by town', t: 'POWER OUTAGES', s: 'BY TOWN', src: 'live/outages-town.jpg', crop: [[1114, 200, 712, 730, 100], [82, 200, 1008, 730, 100]], wide: [[82, 200, 1744, 730, 100]]},
+  rain: {name: 'Rain so far', src: 'main/storm/rain-so-far.jpg', crop: WHOLE},
+  gusts: {name: 'Peak gusts so far', src: 'main/storm/peak-gusts-so-far.jpg', crop: WHOLE},
+  snow: {name: 'Snow so far', src: 'main/storm/snow-so-far.jpg', crop: WHOLE},
+  'smaller-rivers': {name: 'Smaller rivers', t: 'SMALLER RIVERS', s: 'HOW CLOSE TO FLOODING', src: 'streams/smaller-rivers.jpg', crop: [[82, 195, 666, 725, 60], [1382, 195, 444, 725, 40]], wide: [[82, 195, 1744, 725, 100]]}
+};
+var GRAPHS = [['HFDC3', 'connecticut-hartford', 'Connecticut River', 'at Hartford'], ['TMVC3', 'connecticut-thompsonville', 'Connecticut River', 'at Thompsonville'], ['MHDC3', 'connecticut-middle-haddam', 'Connecticut River', 'at Middle Haddam'],
+  ['SIMC3', 'farmington-simsbury', 'Farmington River', 'at Simsbury'], ['TARC3', 'farmington-tariffville', 'Farmington River', 'at Tariffville'], ['UNVC3', 'farmington-unionville', 'Farmington River', 'at Unionville'],
+  ['FLVC3', 'housatonic-falls-village', 'Housatonic River', 'at Falls Village'], ['GAYC3', 'housatonic-gaylordsville', 'Housatonic River', 'at Gaylordsville'], ['STVC3', 'housatonic-stevenson', 'Housatonic River', 'at Stevenson'],
+  ['BEAC3', 'naugatuck-beacon-falls', 'Naugatuck River', 'at Beacon Falls'], ['JCYC3', 'quinebaug-jewett-city', 'Quinebaug River', 'at Jewett City'], ['PUTC3', 'quinebaug-putnam', 'Quinebaug River', 'at Putnam'],
+  ['WLMC3', 'shetucket-willimantic', 'Shetucket River', 'at Willimantic'], ['YTCC3', 'yantic-yantic', 'Yantic River', 'in Norwich'],
+  ['BRHC3', 'coastal-bridgeport', 'Bridgeport', 'tide forecast'], ['NLHC3', 'coastal-groton-new-london', 'New London', 'tide forecast']];
+GRAPHS.forEach(function (g) { G[g[1]] = {name: (g[2] === 'Connecticut River' ? 'CT River' : g[2]) + ' ' + g[3], t: g[2].toUpperCase(), s: g[3].toUpperCase(), src: 'rivers/' + g[1] + '.jpg', crop: CHART}; });
+
+var $ = function (i) { return document.getElementById(i); }, list = [], now = null, drawn = '', token = 0;
+var want = (new URLSearchParams(location.search).get('show') || 'auto').toLowerCase().split(/[\s,]+/).filter(Boolean);
+var tick = function () { return '?t=' + Math.floor(Date.now() / 300000); };
+function json(u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).catch(function () { return null; }); }
+function level(d) { var n = {minor: 1, moderate: 2, major: 3}, s = d && d.status || {}; return Math.max(n[(s.observed || {}).floodCategory] || 0, n[(s.forecast || {}).floodCategory] || 0); }
+
+// What is happening now: rivers in flood, then graphs for places flooding or forecast to flood (worst first), then storm maps under 6 hours old.
+function auto() {
+  return Promise.all([json(RAW + 'streams/rivers-flooding-now.json' + tick()), json('data.json' + tick()), json(NWPS + 'BRHC3'), json(NWPS + 'NLHC3'),
+    json(RAW + 'main/storm/status.json' + tick()), json(RAW + 'main/storm/snow-status.json' + tick())]).then(function (a) {
+    if (!a[0] && !a[1] && !a[2] && !a[3]) return null;  // nothing loaded: keep what is up
+    var out = a[0] && a[0].rows.length ? ['rivers'] : [], lev = {BRHC3: level(a[2]), NLHC3: level(a[3])};
+    var fresh = function (d) { return d && Date.now() - new Date(d.made) < 6 * 3600e3; };
+    if (a[1] && Date.now() / 1000 - a[1].made < 6 * 3600) a[1].rivers.forEach(function (r) { lev[r.id] = Math.max(r.c || 0, r.pk ? r.pk.c : 0); });
+    GRAPHS.filter(function (g) { return lev[g[0]] > 0; }).sort(function (x, y) { return lev[y[0]] - lev[x[0]]; }).forEach(function (g) { out.push(g[1]); });
+    if (fresh(a[4])) out.push('rain', 'gusts');
+    if (fresh(a[5])) out.push('snow');
+    return out;
+  });
+}
+function draw(force) {
+  var g = G[now], wide = innerWidth >= 560, key = now + wide + tick(), mine = ++token, m = $('m');
+  if (!force && key === drawn) return;
+  var i = list.indexOf(now);
+  $('nav').hidden = list.length < 2; $('nm').textContent = g.name; $('ct').textContent = (i + 1) + ' of ' + list.length + ' \u25BE'; $('pick').value = now;
+  if (g.page) {
+    drawn = key; $('hd').hidden = true;
+    if (m.firstChild && m.firstChild.tagName === 'IFRAME') return;  // it refreshes itself
+    m.textContent = ''; var f = document.createElement('iframe'); f.src = g.page; f.title = g.name; f.style.height = '480px'; m.appendChild(f); return;
+  }
+  var pic = new Image(), url = RAW + g.src + tick();
+  pic.onload = function () {
+    if (mine !== token) return;
+    drawn = key; $('hd').hidden = !g.t; $('t').textContent = g.t || ''; $('s').textContent = g.s || ''; m.textContent = '';
+    (wide && g.wide || g.crop).forEach(function (c) {
+      var d = document.createElement('div'), p = new Image(); d.className = 'c'; d.style.width = c[4] + '%'; d.style.aspectRatio = c[2] + '/' + c[3];
+      p.src = url; p.alt = m.children.length ? '' : g.name; p.style.cssText = 'width:' + 192000 / c[2] + '%;left:' + -100 * c[0] / c[2] + '%;top:' + -100 * c[1] / c[3] + '%'; d.appendChild(p); m.appendChild(d);
+    });
+  };
+  pic.onerror = function () { if (mine === token && drawn.indexOf(now) !== 0) say('This graphic is not loading right now. It will try again in a few minutes.'); };
+  pic.src = url;
+}
+function say(x) { $('hd').hidden = true; $('m').innerHTML = '<p id="msg"></p>'; $('msg').textContent = x; drawn = ''; }
+function check() {
+  (want.indexOf('auto') < 0 ? Promise.resolve([]) : auto()).then(function (a) {
+    if (!a && list.length) a = list;
+    var out = [];
+    want.forEach(function (w) { (w === 'auto' ? a || [] : [w]).forEach(function (k) { if (Object.prototype.hasOwnProperty.call(G, k) && out.indexOf(k) < 0) out.push(k); }); });
+    if (!out.length) out = ['rivers'];
+    if (out.join() !== list.join()) {
+      list = out; $('pick').textContent = '';
+      list.forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = G[k].name; $('pick').appendChild(o); });
+      drawn = '';
+    }
+    if (list.indexOf(now) < 0) now = list[0];
+    draw();
+  });
+}
+function go(k) { now = k; scrollTo(0, 0); draw(true); }
+function step(n) { go(list[(list.indexOf(now) + n + list.length) % list.length]); }
+$('prev').onclick = function () { step(-1); }; $('next').onclick = function () { step(1); }; $('pick').onchange = function () { go(this.value); };
+setInterval(function () { var f = $('m').querySelector('iframe'); try { if (f) f.style.height = f.contentDocument.body.offsetHeight + 'px'; } catch (e) {} }, 500);
+check(); setInterval(check, 300000);
+addEventListener('resize', function () { if (now) draw(); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+</script>
+</body>
+</html>
