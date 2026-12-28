@@ -2,7 +2,7 @@
 
 python damage/make_damage.py OUTFOLDER     (pip install pillow)
 Shows wind, tornado, lightning and hail damage reports. Gusts, rain, snow and flooding are left out.
-Same look as the NWS alert map in the style guide. The panel lists up to 8 towns (the most serious, newest first). Every report gets a dot. status.json lists them all with the original wording.
+Same look as the NWS alert map in the style guide. The panel lists up to 8 towns (the most serious, newest first). Every report gets a dot. Only towns with a report are named on the statewide map (Rachel asked for no other town names, Dec 28, 2026). status.json lists them all with the original wording.
 Exit code 3 means the time window in damage.json is over. If the feed fails it stops with an error and the last picture stays up.
 """
 import itertools,json,math,re,sys,time,urllib.request
@@ -90,7 +90,6 @@ def text(im,st,s,x,y,color,align='l'):
     for i,c in enumerate(s):
         k=LET['chars'].index(c);g=sh.crop((k*m['cell'],0,(k+1)*m['cell'],sh.height));im.paste(color,(round(x)-m['pad'],round(y-sh.height/2)),g);x+=m['adv'][c]+m['kern'].get(s[i:i+2],0)
 fit=lambda s,w,*st:next((k for k in st if width(k,clean(s))<=w),st[-1])
-CITY={'HARTFORD':(41.764,-72.683),'NEW HAVEN':(41.31,-72.925),'DANBURY':(41.395,-73.454),'WATERBURY':(41.556,-73.041),'TORRINGTON':(41.80,-73.121),'BRIDGEPORT':(41.19,-73.19),'NORWICH':(41.524,-72.076),'STORRS':(41.808,-72.25),'MIDDLETOWN':(41.56,-72.65),'PUTNAM':(41.915,-71.91)}
 SHIELD=[(118,710,186,768),(600,475,654,525),(868,507,936,558),(747,666,800,718),(816,288,870,336)] # interstate signs drawn on the map
 def free(x,y,p,w,h,used):
     """the line from the dot to its label crosses nothing"""
@@ -125,12 +124,6 @@ def draw(R):
         if p:
             used.append((p[0],p[1],p[0]+w,p[1]+42));tags.append((b['town'],*p,w));cx,cy=min(max(b['x'],p[0]),p[0]+w),min(max(b['y'],p[1]),p[1]+42)
             if math.hypot(cx-b['x'],cy-b['y'])>31:lead[id(b['top'])]=(cx,cy);used.append((min(cx,b['x'])-2,min(cy,b['y'])-2,max(cx,b['x'])+2,max(cy,b['y'])+2))
-    for c,(la,lo) in CITY.items():
-        x,y=xy(la,lo);w=width('city',c)
-        if c in by or any(u[0]-6<x+w/2 and x-w/2<u[2]+6 and u[1]-4<y+13 and y-13<u[3]+4 for u in used):continue
-        for dx in(-2,0,2):
-            for dy in(-2,0,2):text(im,'city',c,x+dx,y+dy,NAVY,'m')
-        text(im,'city',c,x,y,WHITE,'m')
     dots(im,[(r['x'],r['y'],lead.get(id(r))) for r in R]);d=ImageDraw.Draw(im)
     for t,x,y,w in tags:d.rectangle((round(x),round(y),round(x+w)-1,round(y)+41),fill=WHITE);d.rectangle((round(x)+3,round(y)+3,round(x+w)-4,round(y)+38),fill=RED);text(im,'tag',t,x+13,y+21,WHITE)
     # panel
