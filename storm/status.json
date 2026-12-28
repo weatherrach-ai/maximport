@@ -1,14 +1,14 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-28T22:35+00:00",
- "made": "2026-12-28T22:55+00:00",
+ "asof": "2026-12-28T22:56+00:00",
+ "made": "2026-12-28T23:07+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
    "value": 0.77,
-   "time": "2026-12-28T21:51+00:00",
+   "time": "2026-12-28T22:51+00:00",
    "source": "BDL airport gauge"
   },
   {
@@ -22,7 +22,7 @@
    "map": "rain",
    "town": "Hartford",
    "value": 0.87,
-   "time": "2026-12-28T21:53+00:00",
+   "time": "2026-12-28T22:53+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -35,8 +35,8 @@
   {
    "map": "rain",
    "town": "Willimantic",
-   "value": 1.0,
-   "time": "2026-12-28T22:28+00:00",
+   "value": 1.02,
+   "time": "2026-12-28T22:52+00:00",
    "source": "IJD airport gauge"
   },
   {
@@ -50,7 +50,7 @@
    "map": "rain",
    "town": "Meriden",
    "value": 1.37,
-   "time": "2026-12-28T21:53+00:00",
+   "time": "2026-12-28T22:53+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -71,7 +71,7 @@
    "map": "rain",
    "town": "Oxford",
    "value": 1.39,
-   "time": "2026-12-28T22:23+00:00",
+   "time": "2026-12-28T22:56+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -84,8 +84,8 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 1.15,
-   "time": "2026-12-28T21:53+00:00",
+   "value": 1.16,
+   "time": "2026-12-28T22:53+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -98,8 +98,8 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 1.22,
-   "time": "2026-12-28T21:52+00:00",
+   "value": 1.25,
+   "time": "2026-12-28T22:52+00:00",
    "source": "BDR airport gauge"
   },
   {
@@ -133,8 +133,8 @@
   {
    "map": "rain",
    "town": "Norwich",
-   "value": 1.74,
-   "time": "2026-12-28T21:45+00:00",
+   "value": 1.79,
+   "time": "2026-12-28T22:45+00:00",
    "source": "YTCC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -213,6 +213,13 @@
    "value": 38,
    "time": "2026-12-28T21:10+00:00",
    "source": "local station 0836W, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Winsted",
+   "value": 33,
+   "time": "2026-12-28T17:50+00:00",
+   "source": "local station 1300W, NWS feed"
   }
  ],
  "left_off": [
