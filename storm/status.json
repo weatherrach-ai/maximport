@@ -1,42 +1,42 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-28T18:47+00:00",
- "made": "2026-12-28T18:57+00:00",
+ "asof": "2026-12-28T19:06+00:00",
+ "made": "2026-12-28T19:11+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
-   "value": 0.5,
-   "time": "2026-12-28T18:12+00:00",
+   "value": 0.65,
+   "time": "2026-12-28T19:06+00:00",
    "source": "BDL airport gauge"
   },
   {
    "map": "gust",
    "town": "Windsor Locks",
-   "value": 41,
-   "time": "2026-12-28T18:12+00:00",
+   "value": 45,
+   "time": "2026-12-28T18:20+00:00",
    "source": "BDL airport"
   },
   {
    "map": "rain",
    "town": "Hartford",
-   "value": 0.52,
-   "time": "2026-12-28T17:53+00:00",
+   "value": 0.72,
+   "time": "2026-12-28T18:53+00:00",
    "source": "HFD airport gauge"
   },
   {
    "map": "gust",
    "town": "Hartford",
-   "value": 38,
-   "time": "2026-12-28T17:53+00:00",
+   "value": 41,
+   "time": "2026-12-28T18:53+00:00",
    "source": "HFD airport"
   },
   {
    "map": "rain",
    "town": "Willimantic",
-   "value": 0.62,
-   "time": "2026-12-28T18:36+00:00",
+   "value": 0.74,
+   "time": "2026-12-28T19:05+00:00",
    "source": "IJD airport gauge"
   },
   {
@@ -49,22 +49,22 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 0.83,
-   "time": "2026-12-28T17:53+00:00",
+   "value": 0.92,
+   "time": "2026-12-28T18:53+00:00",
    "source": "MMK airport gauge"
   },
   {
    "map": "gust",
    "town": "Meriden",
-   "value": 36,
-   "time": "2026-12-28T17:53+00:00",
+   "value": 43,
+   "time": "2026-12-28T18:53+00:00",
    "source": "MMK airport"
   },
   {
    "map": "rain",
    "town": "Danbury",
-   "value": 0.83,
-   "time": "2026-12-28T17:53+00:00",
+   "value": 0.89,
+   "time": "2026-12-28T18:53+00:00",
    "source": "DXR airport gauge"
   },
   {
@@ -77,8 +77,8 @@
   {
    "map": "rain",
    "town": "Oxford",
-   "value": 0.97,
-   "time": "2026-12-28T17:56+00:00",
+   "value": 1.05,
+   "time": "2026-12-28T18:56+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -91,8 +91,8 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 0.79,
-   "time": "2026-12-28T17:53+00:00",
+   "value": 0.91,
+   "time": "2026-12-28T19:00+00:00",
    "source": "HVN airport gauge"
   },
   {
@@ -105,22 +105,22 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 0.9,
-   "time": "2026-12-28T18:25+00:00",
+   "value": 0.96,
+   "time": "2026-12-28T18:52+00:00",
    "source": "BDR airport gauge"
   },
   {
    "map": "gust",
    "town": "Bridgeport",
-   "value": 54,
-   "time": "2026-12-28T17:05+00:00",
+   "value": 61,
+   "time": "2026-12-28T18:42+00:00",
    "source": "BDR airport"
   },
   {
    "map": "rain",
    "town": "Groton",
-   "value": 1.2,
-   "time": "2026-12-28T18:47+00:00",
+   "value": 1.21,
+   "time": "2026-12-28T19:03+00:00",
    "source": "GON airport gauge"
   },
   {
@@ -154,8 +154,8 @@
   {
    "map": "rain",
    "town": "Norwich",
-   "value": 1.08,
-   "time": "2026-12-28T17:45+00:00",
+   "value": 1.42,
+   "time": "2026-12-28T18:45+00:00",
    "source": "YTCC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -174,10 +174,10 @@
   },
   {
    "map": "gust",
-   "town": "Greenwich",
-   "value": 51,
-   "time": "2026-12-28T18:00+00:00",
-   "source": "local station E3387, NWS feed"
+   "town": "Stamford",
+   "value": 55,
+   "time": "2026-12-28T17:00+00:00",
+   "source": "CWOP, 1 SW Stamford, in an NWS report"
   },
   {
    "map": "gust",
@@ -202,24 +202,24 @@
   },
   {
    "map": "gust",
-   "town": "Winsted",
-   "value": 33,
-   "time": "2026-12-28T17:50+00:00",
-   "source": "local station 1300W, NWS feed"
-  },
-  {
-   "map": "gust",
    "town": "Tolland",
-   "value": 33,
-   "time": "2026-12-28T17:50+00:00",
+   "value": 34,
+   "time": "2026-12-28T18:40+00:00",
    "source": "local station 0836W, NWS feed"
   },
   {
    "map": "gust",
    "town": "Chester",
-   "value": 32,
-   "time": "2026-12-28T17:55+00:00",
+   "value": 34,
+   "time": "2026-12-28T18:35+00:00",
    "source": "local station KSNC, NWS feed"
+  },
+  {
+   "map": "gust",
+   "town": "Winsted",
+   "value": 33,
+   "time": "2026-12-28T17:50+00:00",
+   "source": "local station 1300W, NWS feed"
   }
  ],
  "left_off": [
@@ -244,12 +244,12 @@
    "why": "no gust report"
   },
   {
-   "town": "Stamford",
+   "town": "Ellington",
    "why": "no gust report"
   },
   {
-   "town": "Ellington",
-   "why": "no gust report"
+   "town": "Greenwich",
+   "why": "gust 51: no room on the map (local station E3387, NWS feed)"
   },
   {
    "town": "Branford",
@@ -258,10 +258,6 @@
   {
    "town": "Farmington",
    "why": "gust 43: no room on the map (local station CT71, NWS feed)"
-  },
-  {
-   "town": "Stamford",
-   "why": "gust 41: no room on the map (local station E9544, NWS feed)"
   },
   {
    "town": "Salem",
@@ -277,19 +273,19 @@
   },
   {
    "town": "New Hartford",
-   "why": "gust 32: no room on the map (local station C3094, NWS feed)"
+   "why": "gust 32 looks sheltered next to the airports (local station C3094, NWS feed)"
   },
   {
    "town": "New Fairfield",
-   "why": "gust 32: no room on the map (local station G8285, NWS feed)"
-  },
-  {
-   "town": "Bristol",
-   "why": "gust 31: no room on the map (local station E6122, NWS feed)"
+   "why": "gust 32 looks sheltered next to the airports (local station G8285, NWS feed)"
   },
   {
    "town": "Middletown",
-   "why": "gust 31: no room on the map (local station CT002, NWS feed)"
+   "why": "gust 32 looks sheltered next to the airports (local station CT002, NWS feed)"
+  },
+  {
+   "town": "Bristol",
+   "why": "gust 31 looks sheltered next to the airports (local station E6122, NWS feed)"
   },
   {
    "town": "Litchfield",
