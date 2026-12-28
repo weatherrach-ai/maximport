@@ -37,7 +37,7 @@ function $(i) { return document.getElementById(i); }
 function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
 function fmt(t, o) { o.timeZone = ET; return new Date(t * 1000).toLocaleString('en-US', o); }
 function by(t) {  // forecasts come in steps, so this is the first forecast time at or above that level
-  if (t < Date.now() / 1000) return 'SOON';
+  if (!t || t < Date.now() / 1000) return 'SOON';
   var h = fmt(t, {hour: 'numeric'}), d = fmt(t, {weekday: 'short'});
   return ('BY ' + (h === '12 AM' ? 'MIDNIGHT' : h === '12 PM' ? 'NOON' : h) + ' ' + d).toUpperCase();
 }
