@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-28T18:21-05:00",
+ "checked": "2026-12-28T18:26-05:00",
  "end": "2026-12-28T23:30:00-05:00",
  "boxes": [
   "PLAINFIELD",
+  "OXFORD",
   "SEYMOUR",
   "HOPKINTON",
   "WATERFORD",
   "NORWICH",
-  "NIANTIC",
-  "HIGGANUM"
+  "NIANTIC"
  ],
  "reports": [
   {
@@ -179,6 +179,19 @@
    "remark": "Route 63 (Amity Road) at Round Hill Road is CLOSED because of tree down with wires.",
    "source": "Department of Hig",
    "time": "2026-12-28T15:06-05:00"
+  },
+  {
+   "town": "OXFORD",
+   "county": "NEW HAVEN",
+   "place": "1 NE Oxford",
+   "lat": 41.43,
+   "lon": -73.1,
+   "headline": "TREE & WIRES DOWN",
+   "detail": "RT 42 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "OXFORD CHESTNUT TREE HILL RD (CT-42, Both Directions) CLOSED between CT-67 & CT-42 WIRES DOWN.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T15:47-05:00"
   }
  ]
 }
