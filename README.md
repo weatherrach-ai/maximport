@@ -137,3 +137,8 @@ https://weatherrach-ai.github.io/maximport/live.html?show=auto
 - Names: `rivers`, `outages`, `outages-town`, `rain`, `gusts`, `snow`, `smaller-rivers`, and any river graph's file name without `.jpg`.
 - Outages are never added by `auto`, because United Illuminating numbers are typed in by hand.
 - It shows the same pictures that feed Max, cropped to read on a phone, and looks for new ones every 5 minutes. To add a graphic, add a line to `G` in `hub/site/live.html`.
+
+## Storm damage map (`damage/`)
+Connecticut wind, tornado, lightning and hail damage from NWS Local Storm Reports, checked every 5 minutes. Picture: `damage/damage-reports.jpg`. Every report with its original wording: `damage/status.json`.
+- The dates are in `damage/damage.json`. After `end` the picture stops changing. The date in the title is part of `damage/assets/base.png`.
+- To take a report off the map, put its town or a few of its words in `hide`.

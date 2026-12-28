@@ -1,0 +1,60 @@
+{
+ "checked": "2026-12-28T14:37-05:00",
+ "end": "2026-12-28T23:30:00-05:00",
+ "boxes": [
+  "NIANTIC",
+  "STAMFORD",
+  "GREENWICH",
+  "NORTH STONINGTON"
+ ],
+ "reports": [
+  {
+   "town": "GREENWICH",
+   "place": "4 NE Greenwich",
+   "lat": 41.14,
+   "lon": -73.6,
+   "headline": "TREE ON POLES",
+   "detail": "",
+   "type": "NON-TSTM WND DMG",
+   "remark": "Tree on utility poles on Jonathan Dr.",
+   "source": "Law Enforcement",
+   "time": "2026-12-28T09:27-05:00"
+  },
+  {
+   "town": "STAMFORD",
+   "place": "4 N Stamford",
+   "lat": 41.08,
+   "lon": -73.55,
+   "headline": "TREE ON WIRES",
+   "detail": "RT 137 CLOSED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "Tree down on wires across Route 137. All lanes closed.",
+   "source": "Department of Hig",
+   "time": "2026-12-28T09:43-05:00"
+  },
+  {
+   "town": "NORTH STONINGTON",
+   "place": "1 E North Stonington",
+   "lat": 41.44,
+   "lon": -71.88,
+   "headline": "TREES DOWN",
+   "detail": "ROADS BLOCKED",
+   "type": "NON-TSTM WND DMG",
+   "remark": "multiple roads in North Stonington blocked due to downed trees.",
+   "source": "Fire Dept/Rescue",
+   "time": "2026-12-28T13:31-05:00"
+  },
+  {
+   "town": "NIANTIC",
+   "place": "2 W Niantic",
+   "lat": 41.32,
+   "lon": -72.23,
+   "headline": "TREE ON CAR",
+   "detail": "",
+   "type": "NON-TSTM WND DMG",
+   "remark": "tree on car neat W Maint St.",
+   "source": "Law Enforcement",
+   "time": "2026-12-28T13:44-05:00"
+  }
+ ]
+}

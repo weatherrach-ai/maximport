@@ -1,0 +1,46 @@
+name: Update storm damage map
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['damage/*.py', 'damage/damage.json', 'damage/assets/**', '.github/workflows/damage.yml']
+permissions:
+  contents: write
+concurrency:
+  group: damage
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow
+      - name: Check for new reports every 5 minutes for up to 5 hours (the next run is already waiting when this one ends)
+        run: |
+          git config user.name "storm-updater"
+          git config user.email "actions@github.com"
+          last=0; old=""; stop=$(( $(date +%s) + 18000 ))
+          while [ $(date +%s) -lt $stop ]; do
+            rm -rf /tmp/damage; code=0
+            python damage/make_damage.py /tmp/damage || code=$?
+            if [ $code = 3 ]; then echo "The damage map is finished"; break; fi
+            if [ $code = 0 ]; then
+              new=$(python -c "import json;print(json.dumps(json.load(open('/tmp/damage/status.json'))['reports']))" | sha1sum)
+              # new reports go up right away; otherwise the AS OF time moves every 15 minutes
+              if [ "$new" != "$old" ] || [ $(( $(date +%s) - last )) -ge 840 ] || [ "$(TZ=America/New_York date +%H%M)" -ge 2325 ]; then
+                for try in 1 2 3 4 5; do
+                  git fetch -q --depth 1 origin main && git reset -q --hard origin/main
+                  cp /tmp/damage/* damage/
+                  git add damage/damage-reports.jpg damage/status.json
+                  if git commit -qm "Storm damage map" && git push -q origin HEAD:main; then old="$new"; last=$(date +%s); break; fi
+                  sleep 5
+                done
+              fi
+            fi
+            sleep 300
+          done
