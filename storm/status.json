@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-28T19:35+00:00",
- "made": "2026-12-28T19:43+00:00",
+ "asof": "2026-12-28T19:41+00:00",
+ "made": "2026-12-28T19:52+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -49,8 +49,8 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 1.04,
-   "time": "2026-12-28T19:33+00:00",
+   "value": 1.08,
+   "time": "2026-12-28T19:41+00:00",
    "source": "MMK airport gauge"
   },
   {
@@ -59,13 +59,6 @@
    "value": 43,
    "time": "2026-12-28T18:53+00:00",
    "source": "MMK airport"
-  },
-  {
-   "map": "rain",
-   "town": "Danbury",
-   "value": 1.2,
-   "time": "2026-12-28T18:14+00:00",
-   "source": "EARTH-NETWORKS, 2 NE Danbury, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -91,15 +84,15 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 0.91,
-   "time": "2026-12-28T19:00+00:00",
+   "value": 1.08,
+   "time": "2026-12-28T19:39+00:00",
    "source": "HVN airport gauge"
   },
   {
    "map": "gust",
    "town": "New Haven",
-   "value": 45,
-   "time": "2026-12-28T16:53+00:00",
+   "value": 47,
+   "time": "2026-12-28T19:03+00:00",
    "source": "HVN airport"
   },
   {
@@ -115,13 +108,6 @@
    "value": 61,
    "time": "2026-12-28T18:42+00:00",
    "source": "BDR airport"
-  },
-  {
-   "map": "rain",
-   "town": "Groton",
-   "value": 1.21,
-   "time": "2026-12-28T19:03+00:00",
-   "source": "GON airport gauge"
   },
   {
    "map": "rain",
@@ -153,13 +139,6 @@
   },
   {
    "map": "rain",
-   "town": "Greenwich",
-   "value": 0.77,
-   "time": "2026-12-28T17:45+00:00",
-   "source": "USGS rain gauge 410051073373001"
-  },
-  {
-   "map": "rain",
    "town": "Ridgefield",
    "value": 1.06,
    "time": "2026-12-28T18:10+00:00",
@@ -167,10 +146,38 @@
   },
   {
    "map": "rain",
+   "town": "Monroe",
+   "value": 1.56,
+   "time": "2026-12-28T18:10+00:00",
+   "source": "EARTH-NETWORKS, 4 W Monroe, in an NWS New York report"
+  },
+  {
+   "map": "rain",
+   "town": "New London",
+   "value": 1.46,
+   "time": "2026-12-28T18:13+00:00",
+   "source": "CWOP, 1 S New London, in an NWS New York report"
+  },
+  {
+   "map": "rain",
+   "town": "Danbury",
+   "value": 1.2,
+   "time": "2026-12-28T18:14+00:00",
+   "source": "EARTH-NETWORKS, 2 NE Danbury, in an NWS New York report"
+  },
+  {
+   "map": "rain",
    "town": "Chester",
    "value": 1.09,
    "time": "2026-12-28T18:04+00:00",
    "source": "MESOTECH, 3 SW Chester, in an NWS New York report"
+  },
+  {
+   "map": "rain",
+   "town": "Stamford",
+   "value": 0.92,
+   "time": "2026-12-28T18:00+00:00",
+   "source": "HADS, 2 NE Stamford, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -192,6 +199,13 @@
    "value": 40,
    "time": "2026-12-28T12:57+00:00",
    "source": "WEATHERFLOW, Madison, in an NWS New York report"
+  },
+  {
+   "map": "gust",
+   "town": "Hebron",
+   "value": 46,
+   "time": "2026-12-28T19:20+00:00",
+   "source": "local station G5884, NWS feed"
   },
   {
    "map": "gust",
@@ -240,20 +254,8 @@
    "why": "no report"
   },
   {
-   "town": "Monroe",
-   "why": "rain 1.56: no room on the map (EARTH-NETWORKS, 4 W Monroe, in an NWS New York report)"
-  },
-  {
-   "town": "New London",
-   "why": "rain 1.46: no room on the map (CWOP, 1 S New London, in an NWS New York report)"
-  },
-  {
-   "town": "Pawcatuck",
-   "why": "rain 1.46: no room on the map (CWOP, 1 SW Pawcatuck, in an NWS New York report)"
-  },
-  {
-   "town": "Waterford",
-   "why": "rain 1.24: no room on the map (CWOP, 1 NE Waterford, in an NWS New York report)"
+   "town": "Groton",
+   "why": "rain 1.21: made room for the higher number in New London, 1.46"
   },
   {
    "town": "Orange",
@@ -264,24 +266,12 @@
    "why": "rain 1.14: no room on the map (CWOP, 2 NW Wallingford, in an NWS New York report)"
   },
   {
-   "town": "Newtown",
-   "why": "rain 1.06: no room on the map (CWOP, 3 S Newtown, in an NWS New York report)"
-  },
-  {
    "town": "Wolcott",
    "why": "rain 0.99: no room on the map (CWOP, 1 NE Wolcott, in an NWS New York report)"
   },
   {
-   "town": "North Branford",
-   "why": "rain 0.94: no room on the map (DAVIS, 4 NE North Branford, in an NWS New York report)"
-  },
-  {
-   "town": "Stamford",
-   "why": "rain 0.92: no room on the map (HADS, 2 NE Stamford, in an NWS New York report)"
-  },
-  {
-   "town": "Darien",
-   "why": "rain 0.82: no room on the map (CWOP, 3 NW Darien, in an NWS New York report)"
+   "town": "Greenwich",
+   "why": "rain 0.77: made room for the higher number in Stamford, 0.92"
   },
   {
    "town": "Litchfield",
@@ -289,10 +279,6 @@
   },
   {
    "town": "Ellington",
-   "why": "no gust report"
-  },
-  {
-   "town": "Hebron",
    "why": "no gust report"
   },
   {
@@ -334,10 +320,6 @@
   {
    "town": "Farmington",
    "why": "gust 43: no room on the map (local station CT71, NWS feed)"
-  },
-  {
-   "town": "Hebron",
-   "why": "gust 42: no room on the map (local station G5884, NWS feed)"
   },
   {
    "town": "Salem",
