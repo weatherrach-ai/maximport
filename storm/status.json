@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
  "asof": "2026-12-28T19:06+00:00",
- "made": "2026-12-28T19:13+00:00",
+ "made": "2026-12-28T19:20+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -124,13 +124,6 @@
    "source": "GON airport gauge"
   },
   {
-   "map": "gust",
-   "town": "Groton",
-   "value": 32,
-   "time": "2026-12-28T10:12+00:00",
-   "source": "GON airport"
-  },
-  {
    "map": "rain",
    "town": "Falls Village",
    "value": 0.36,
@@ -216,6 +209,13 @@
   },
   {
    "map": "gust",
+   "town": "Stonington",
+   "value": 34,
+   "time": "2026-12-28T18:00+00:00",
+   "source": "local station E9819, NWS feed"
+  },
+  {
+   "map": "gust",
    "town": "Winsted",
    "value": 33,
    "time": "2026-12-28T17:50+00:00",
@@ -266,10 +266,6 @@
   {
    "town": "Watertown",
    "why": "gust 34: no room on the map (local station F7924, NWS feed)"
-  },
-  {
-   "town": "Stonington",
-   "why": "gust 34: no room on the map (local station E9819, NWS feed)"
   },
   {
    "town": "New Hartford",

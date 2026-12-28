@@ -229,7 +229,7 @@ def main():
     for s,n in CFG['airports'].items():
         if not n:continue
         if s in good:r=good[s];add('rain',n,r['lat'],r['lon'],r['rain'],r['last'],f'{s} airport gauge')
-        if s in ap and ap[s]['gt']:r=ap[s];add('gust',n,r['lat'],r['lon'],r['gust'],r['gt'],f'{s} airport')
+        if s in ap and ap[s]['gt'] and s not in CFG.get('gust_skip',[]):r=ap[s];add('gust',n,r['lat'],r['lon'],r['gust'],r['gt'],f'{s} airport')
     rep=reports()
     try:storm=[f for f in js(f"https://mesonet.agron.iastate.edu/geojson/lsr.php?sts={START.astimezone(U):%Y-%m-%dT%H:%MZ}&ets={NOW+timedelta(hours=1):%Y-%m-%dT%H:%MZ}&wfos=BOX,OKX,ALY")['features']]
     except Exception as e:storm=[];print('storm reports',repr(e)[:100])
@@ -279,7 +279,7 @@ def main():
                 if v>gust[m][2] and kind=='storm':
                     gust[m]=(*gust[m][:2],v);[x.update(value=v,time=iso(w),source=s) for x in src if x['map']=='gust' and x['town']==m]
                 continue
-            if kind=='local' and v<mid*.75:hidden.append((n,f'gust {v} looks sheltered next to the airports ({s})',0));continue
+            if kind=='local' and v<mid*.75 and n not in CFG.get('gust_keep',[]):hidden.append((n,f'gust {v} looks sheltered next to the airports ({s})',0));continue
             if any(c.upper() not in LET['chars'] for c in n):hidden.append((n,'name cannot be drawn',0));continue
             xy=room(n,v,*(pos.get(n) or px(o,a)),[box(k,gust[k][2],*pos[k]) for k in gust])
             if not xy:hidden.append((n,f'gust {v}: no room on the map ({s})',0));continue
