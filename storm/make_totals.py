@@ -324,6 +324,8 @@ def main():
     def drop(kind,have,k,n,v):
         print(kind,f'{k} {have[k][2]} makes room for {n} {v}');hidden.append((k,f'{kind} {have[k][2]}: made room for the higher number in {n}, {v}',0));del have[k];src[:]=[x for x in src if not(x['map']==kind and x['town']==k)]
     rpos=CFG['positions']['rain'];lab=lambda v:f'{v:.1f}"'
+    for x in CFG.get('rain_added',[]): # totals checked and added by hand, only for the storm that starts on that date
+        if x['storm']==f'{START:%Y-%m-%d}':add('rain',x['town'],x['lat'],x['lon'],x['inches'],datetime.fromisoformat(x['time']),x['source'])
     try:P=sorted(pns('rain',fits),key=lambda x:-x[3])
     except Exception as e:P=[];print('PNS rain',repr(e)[:150])
     for n,a,o,v,w,s in P:

@@ -1,10 +1,10 @@
 {
  "_note": "One storm at a time. start and end are Eastern. After end, the pictures stop changing. Positions are label centers on the 1920 x 1080 basemap.",
- "name": "DECEMBER 28",
+ "name": "DECEMBER 28-29",
  "start": "2026-12-28T00:00",
- "end": "2026-12-29T00:00",
+ "end": "2026-12-29T12:00",
  "final": true,
- "_final": "true = the finished titles TOP GUSTS MONDAY and RAIN TOTALS MONDAY (the day is drawn into assets/frame_*_final.png). Set to false for the next storm: RAIN SO FAR and PEAK GUSTS SO FAR.",
+ "_final": "true = the finished titles TOP GUSTS MONDAY and NOR’EASTER RAIN TOTALS (drawn into assets/frame_*_final.png). Set to false for the next storm: RAIN SO FAR and PEAK GUSTS SO FAR.",
  "alert": false,
  "_alert": "false = blue background and regular logo. true = red Weather Impact Alert look.",
  "airports": {"BDL": "Windsor Locks", "HFD": "Hartford", "IJD": "Willimantic", "MMK": "Meriden", "DXR": "Danbury", "OXC": "Oxford", "HVN": "New Haven", "BDR": "Bridgeport", "GON": "Groton", "SNC": null},
@@ -16,13 +16,15 @@
  "_gust_skip": "Airports left off the gust map only (broken wind sensor). GON wind missing Dec 28, 2026. Take it out when the sensor is back. Winsted (1300W, E2996) taken out of gust_local Dec 28, 2026: read 33, too low for the Northwest Hills. gust_keep: local stations shown even when lower than the airports.",
  "gust_added": [{"town": "Staffordville", "lat": 41.995, "lon": -72.259, "mph": 46, "storm": "2026-12-28", "source": "Rachel's trusted source, received Dec 28, 2026 (time of gust not given)"}],
  "_gust_added": "Gusts Rachel added by hand. storm is the start date of the storm each belongs to, so it drops off for the next storm.",
+ "rain_added": [{"town": "Sterling", "lat": 41.732, "lon": -71.847, "inches": 3.23, "storm": "2026-12-28", "time": "2026-12-29T06:00-05:00", "source": "COCORAHS, 2 NNW Sterling, in an NWS Boston report. Backed up by Foster RI 3.24, Danielson 3.08 and 2.60"}],
+ "_rain_added": "Rain totals checked and added by hand. storm is the start date of the storm each belongs to.",
  "always_show": ["Hartford", "Staffordville"],
  "_always_show": "Where towns compete for a spot, the higher number wins (NWS public reports can replace airports), except these towns always stay.",
  "gust_maritime": ["New London"],
  "_gust_maritime": "Water stations in the NWS reports stay off the map, except for these towns (New London is up the Thames River).",
  "gust_local": {"Torrington": ["C2522", "D8353"], "Norfolk": ["G5867"], "New Hartford": ["C3094"], "Litchfield": ["F4499"], "Watertown": ["C9809", "F7924"], "New Fairfield": ["G8285"], "Farmington": ["CT71"], "Bristol": ["E6122"], "Greenwich": ["E3387"], "Stamford": ["E9544"], "New Canaan": ["NGB55"], "Tolland": ["0836W"], "Hebron": ["G5884"], "Middletown": ["CT002"], "Chester": ["KSNC"], "Branford": ["E5788", "G4215"], "Salem": ["AX089"], "Ashford": ["D7731"], "Sprague": ["G3723"], "Stonington": ["E9819"]},
  "positions": {
-  "rain": {"Falls Village": [645,275], "Thomaston": [752,418], "Thompson": [1372,268], "Norwich": [1290,578], "Greenwich": [398,880], "Norfolk": [655,262], "Litchfield": [672,415], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [518,580], "Oxford": [722,560], "Newtown": [615,700], "New Haven": [885,694], "Bridgeport": [700,826], "Groton": [1385,706], "Ridgefield": [486,734], "Colchester": [1091,586]},
+  "rain": {"Sterling": [1411,423], "Falls Village": [645,275], "Thomaston": [752,418], "Thompson": [1372,268], "Norwich": [1290,578], "Greenwich": [398,880], "Norfolk": [655,262], "Litchfield": [672,415], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [518,580], "Oxford": [722,560], "Newtown": [615,700], "New Haven": [885,694], "Bridgeport": [700,826], "Groton": [1385,706], "Ridgefield": [486,734], "Colchester": [1091,586]},
   "gust": {"Staffordville": [1312,221], "Madison": [1073, 701], "Torrington": [694, 370], "Winsted": [743, 245], "Tolland": [1216, 298], "Ellington": [1232,293], "Hebron": [1130,548], "Litchfield": [672,400], "Windsor Locks": [985,247], "Hartford": [965,364], "Willimantic": [1180,428], "Meriden": [918,538], "Danbury": [520,608], "Oxford": [722,560], "New Haven": [885,694], "Bridgeport": [680,800], "Stamford": [455,905], "Groton": [1385,706]}
  }
 }
