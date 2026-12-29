@@ -1,14 +1,14 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-29T03:37+00:00",
- "made": "2026-12-29T03:49+00:00",
+ "asof": "2026-12-29T04:39+00:00",
+ "made": "2026-12-29T04:59+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
-   "value": 0.96,
-   "time": "2026-12-29T01:51+00:00",
+   "value": 1.02,
+   "time": "2026-12-29T03:57+00:00",
    "source": "BDL airport gauge"
   },
   {
@@ -22,7 +22,7 @@
    "map": "rain",
    "town": "Hartford",
    "value": 0.91,
-   "time": "2026-12-29T03:22+00:00",
+   "time": "2026-12-29T03:53+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -63,8 +63,8 @@
   {
    "map": "rain",
    "town": "Oxford",
-   "value": 1.4,
-   "time": "2026-12-29T02:56+00:00",
+   "value": 1.41,
+   "time": "2026-12-29T04:08+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -105,29 +105,29 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 1.12,
-   "time": "2026-12-29T03:15+00:00",
+   "value": 1.2,
+   "time": "2026-12-29T04:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thomaston",
-   "value": 1.2,
-   "time": "2026-12-29T03:30+00:00",
+   "value": 1.27,
+   "time": "2026-12-29T04:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 2.14,
-   "time": "2026-12-29T03:01+00:00",
+   "value": 2.17,
+   "time": "2026-12-29T04:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Norwich",
-   "value": 1.8,
-   "time": "2026-12-29T02:45+00:00",
+   "value": 1.88,
+   "time": "2026-12-29T03:45+00:00",
    "source": "YTCC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -171,6 +171,13 @@
    "value": 1.41,
    "time": "2026-12-28T21:55+00:00",
    "source": "ASOS/AWOS, 3 SW Chester, in an NWS New York report"
+  },
+  {
+   "map": "rain",
+   "town": "Stamford",
+   "value": 1.32,
+   "time": "2026-12-29T01:00+00:00",
+   "source": "HADS, 2 NE Stamford, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -224,10 +231,6 @@
  ],
  "left_off": [
   {
-   "town": "Greenwich",
-   "why": "gauge not reporting"
-  },
-  {
    "town": "Norfolk",
    "why": "Falls Village has a live gauge in the same spot on the map"
   },
@@ -245,11 +248,11 @@
   },
   {
    "town": "Willimantic",
-   "why": "rain 1.04: made room for the higher number in Mansfield, 1.54"
+   "why": "rain 1.05: made room for the higher number in Mansfield, 1.54"
   },
   {
    "town": "Groton",
-   "why": "rain 1.32: made room for the higher number in New London, 1.46"
+   "why": "rain 1.35: made room for the higher number in New London, 1.46"
   },
   {
    "town": "Wolcott",
@@ -260,12 +263,12 @@
    "why": "rain 1.4: no room on the map (DAVIS, 4 NE North Branford, in an NWS New York report)"
   },
   {
-   "town": "Burlington",
-   "why": "rain 1.28: no room on the map (704, 2 NE Burlington, in an NWS Boston report)"
+   "town": "Greenwich",
+   "why": "rain 1.12: made room for the higher number in Stamford, 1.32"
   },
   {
-   "town": "Plainville",
-   "why": "rain 1.23: no room on the map (299, 2 N Plainville, in an NWS Boston report)"
+   "town": "Burlington",
+   "why": "rain 1.28: no room on the map (704, 2 NE Burlington, in an NWS Boston report)"
   },
   {
    "town": "Farmington",
@@ -338,10 +341,6 @@
   {
    "town": "Tolland",
    "why": "gust 38: no room on the map (local station 0836W, NWS feed)"
-  },
-  {
-   "town": "Chester",
-   "why": "gust 37: no room on the map (local station KSNC, NWS feed)"
   },
   {
    "town": "Salem",
