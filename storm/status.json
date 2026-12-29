@@ -1,7 +1,7 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-29T02:00+00:00",
- "made": "2026-12-29T02:19+00:00",
+ "asof": "2026-12-29T02:35+00:00",
+ "made": "2026-12-29T02:49+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
@@ -105,8 +105,8 @@
   {
    "map": "rain",
    "town": "Falls Village",
-   "value": 0.78,
-   "time": "2026-12-29T01:15+00:00",
+   "value": 0.93,
+   "time": "2026-12-29T02:15+00:00",
    "source": "FLVC3 river-network gauge (NOAA HADS)"
   },
   {
@@ -173,13 +173,6 @@
    "source": "ASOS/AWOS, 3 SW Chester, in an NWS New York report"
   },
   {
-   "map": "rain",
-   "town": "Stamford",
-   "value": 1.32,
-   "time": "2026-12-29T01:00+00:00",
-   "source": "HADS, 2 NE Stamford, in an NWS New York report"
-  },
-  {
    "map": "gust",
    "town": "Stamford",
    "value": 55,
@@ -231,6 +224,10 @@
  ],
  "left_off": [
   {
+   "town": "Greenwich",
+   "why": "gauge not reporting"
+  },
+  {
    "town": "Norfolk",
    "why": "Falls Village has a live gauge in the same spot on the map"
   },
@@ -261,10 +258,6 @@
   {
    "town": "North Branford",
    "why": "rain 1.4: no room on the map (DAVIS, 4 NE North Branford, in an NWS New York report)"
-  },
-  {
-   "town": "Greenwich",
-   "why": "rain 1.08: made room for the higher number in Stamford, 1.32"
   },
   {
    "town": "Burlington",

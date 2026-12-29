@@ -3,6 +3,8 @@
  "name": "MONDAY STORM",
  "start": "2026-12-28T00:00",
  "end": "2026-12-29T04:00",
+ "alert": false,
+ "_alert": "false = blue background and regular logo. true = red Weather Impact Alert look.",
  "airports": {"BDL": "Windsor Locks", "HFD": "Hartford", "IJD": "Willimantic", "MMK": "Meriden", "DXR": "Danbury", "OXC": "Oxford", "HVN": "New Haven", "BDR": "Bridgeport", "GON": "Groton", "SNC": null},
  "rain_observers": {"Norfolk": {"lat": 41.972, "lon": -73.221, "coop": "NFKC3", "unless": "Falls Village"}, "Newtown": {"lat": 41.394, "lon": -73.33, "unless": "Danbury"}, "Litchfield": {"lat": 41.77, "lon": -73.17, "unless": "Thomaston"}, "Ridgefield": {"lat": 41.293, "lon": -73.496, "any_station": true}, "Colchester": {"lat": 41.58, "lon": -72.32}},
  "rain_gauges": {"Falls Village": {"lat": 41.957, "lon": -73.369, "hads": "FLVC3"}, "Thomaston": {"lat": 41.69, "lon": -73.06, "hads": "TMSC3"}, "Thompson": {"lat": 41.94, "lon": -71.90, "hads": "WTHC3"}, "Norwich": {"lat": 41.55, "lon": -72.12, "hads": "YTCC3"}, "Greenwich": {"lat": 41.014, "lon": -73.625, "usgs": "410051073373001"}},
