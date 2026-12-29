@@ -268,8 +268,8 @@ def text(im,st,s,x,y,color,face=None):
         k=LET['chars'].index(c);sh=SHEET[face or st];g=sh.crop((k*m['cell'],0,(k+1)*m['cell'],sh.height));im.paste(color,(round(x)-m['pad'],round(y-sh.height/2)),g);x+=adv(i)
 def width(st,s):m=LET['styles'][st];return sum(m['adv'][c]+m['kern'].get(s[i:i+2],0) for i,c in enumerate(s))
 def draw(kind,field,T,asof):
-    im=Image.open(A/f"frame_{kind}{'_alert' if CFG.get('alert') else ''}.png").convert('RGB');im.paste(L:=shade(field,[t[:3] for t in T.values()],LET['scales'][kind],*((75,[CFG['positions'][kind][n] for n in T]) if kind=='gust' else ())),(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r);d=ImageDraw.Draw(im);g=LET['geom']
-    text(im,'sub',f"{CFG['name']} • REPORTS AS OF {asof}",1230,140,BLUE)
+    im=Image.open(A/f"frame_{kind}{'_final' if CFG.get('final') else ''}{'_alert' if CFG.get('alert') else ''}.png").convert('RGB');im.paste(L:=shade(field,[t[:3] for t in T.values()],LET['scales'][kind],*((75,[CFG['positions'][kind][n] for n in T]) if kind=='gust' else ())),(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r);d=ImageDraw.Draw(im);g=LET['geom']
+    text(im,'sub',f"{CFG['name']} • REPORTS {'THROUGH' if CFG.get('final') else 'AS OF'} {asof}",1230,140,BLUE)
     for n,(x,y) in CFG['positions'][kind].items():
         if n not in T:continue
         x,y=82+(x-g['sx'])*.94,194+(y-g['sy'])*.94;v=f'{T[n][2]:.1f}"' if kind=='rain' else str(T[n][2]);st='n62' if len(v)>4 else 'n74'

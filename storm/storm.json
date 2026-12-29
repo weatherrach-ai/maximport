@@ -1,8 +1,10 @@
 {
  "_note": "One storm at a time. start and end are Eastern. After end, the pictures stop changing. Positions are label centers on the 1920 x 1080 basemap.",
- "name": "MONDAY STORM",
+ "name": "DECEMBER 28",
  "start": "2026-12-28T00:00",
- "end": "2026-12-29T04:00",
+ "end": "2026-12-29T00:00",
+ "final": true,
+ "_final": "true = the finished titles TOP GUSTS MONDAY and RAIN TOTALS MONDAY (the day is drawn into assets/frame_*_final.png). Set to false for the next storm: RAIN SO FAR and PEAK GUSTS SO FAR.",
  "alert": false,
  "_alert": "false = blue background and regular logo. true = red Weather Impact Alert look.",
  "airports": {"BDL": "Windsor Locks", "HFD": "Hartford", "IJD": "Willimantic", "MMK": "Meriden", "DXR": "Danbury", "OXC": "Oxford", "HVN": "New Haven", "BDR": "Bridgeport", "GON": "Groton", "SNC": null},
