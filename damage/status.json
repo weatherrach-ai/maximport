@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-28T19:58-05:00",
+ "checked": "2026-12-28T20:08-05:00",
  "end": "2026-12-28T23:30:00-05:00",
  "boxes": [
   "PLAINFIELD",
   "OXFORD",
+  "WOODBURY CENTER",
   "SEYMOUR",
   "HOPKINTON",
   "WATERFORD",
-  "NORWICH",
   "NIANTIC"
  ],
  "reports": [
@@ -179,6 +179,19 @@
    "remark": "Route 63 (Amity Road) at Round Hill Road is CLOSED because of tree down with wires.",
    "source": "Department of Hig",
    "time": "2026-12-28T15:06-05:00"
+  },
+  {
+   "town": "WOODBURY CENTER",
+   "county": "LITCHFIELD",
+   "place": "1 SW Woodbury Center",
+   "lat": 41.53,
+   "lon": -73.22,
+   "headline": "TREE ON HOUSE",
+   "detail": "",
+   "type": "NON-TSTM WND DMG",
+   "remark": "Reports of tree down on a house on Great Hollow Rd and another on Old Sherman Hill Rd in Woodbury.",
+   "source": "Broadcast Media",
+   "time": "2026-12-28T15:30-05:00"
   },
   {
    "town": "OXFORD",
