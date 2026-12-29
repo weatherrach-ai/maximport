@@ -1,6 +1,12 @@
 {
  "_note": "One snowstorm at a time. start and end are Eastern. Set start just before the first flakes. After end, the picture stops changing.",
- "name": "WINTER STORM",
- "start": "2026-01-01T00:00",
- "end": "2026-01-01T01:00"
+ "name": "DECEMBER 28-29",
+ "start": "2026-12-28T00:00",
+ "end": "2026-12-29T12:00",
+ "final": true,
+ "_final": "true = the finished title NOR’EASTER SNOW TOTALS (drawn into assets/frame_snow_final.png). Set to false for the next storm: SNOW SO FAR.",
+ "observers": [
+  "2026-12-29"
+ ],
+ "_observers": "Mornings to read from CoCoRaHS and co-op observers, zeros included. Use only once a storm is over; [] while it is snowing."
 }

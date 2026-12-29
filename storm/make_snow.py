@@ -22,7 +22,7 @@ TOWNS={'Hartford':(41.766,-72.673,965,364),'Danbury':(41.395,-73.454,518,580),'N
  'Waterbury':(41.558,-73.051,745,548),'Middletown':(41.562,-72.651,960,520),'Putnam':(41.915,-71.909,1390,285),'Torrington':(41.80,-73.12,745,390),
  'Storrs':(41.808,-72.249,1190,400),'Litchfield':(41.747,-73.189,672,415),'Meriden':(41.538,-72.807,918,538),'Colchester':(41.575,-72.332,1091,586),'Tolland':(41.872,-72.369,1130,320),
  'Bristol':(41.672,-72.946,820,440),'Thompson':(41.958,-71.863,1372,268),'Greenwich':(41.026,-73.628,398,880),'Newtown':(41.414,-73.304,615,700),'Oxford':(41.434,-73.117,722,600),
- 'Ridgefield':(41.281,-73.498,486,734),'Enfield':(41.976,-72.592,1000,247),'Manchester':(41.776,-72.521,1040,370),'Madison':(41.28,-72.60,1010,690),'Old Saybrook':(41.292,-72.376,1130,690)}
+ 'Ridgefield':(41.281,-73.498,486,734),'Enfield':(41.976,-72.592,1000,247),'Manchester':(41.776,-72.521,1040,370),'Madison':(41.28,-72.60,1010,690),'Old Saybrook':(41.292,-72.376,1130,690),'Warren':(41.743,-73.349,612,386),'Sherman':(41.579,-73.495,512,515)}
 NEAR=4*1.609 # a report counts for a town within 4 miles of its center
 # ---------- reports: dicts of lat, lon, v, t, src ----------
 def lines(t,office):
@@ -49,6 +49,23 @@ def reports():
             if p['typetext'].upper() in('SNOW','HEAVY SNOW') and p.get('magnitude') not in(None,''):out.append(dict(t=datetime.fromisoformat(p['valid'].replace('Z','+00:00')),lat=a,lon=o,v=float(p['magnitude']),place=p['city'],src=f"{p['source']}, {p['city']}, in an NWS storm report"))
     except Exception as e:print('::warning::storm reports',repr(e)[:100])
     if reached<2:sys.exit('NWS reports not reached. Keeping the last picture.')
+    return out
+def observers(get=js):
+    def js(u):
+        for i in range(3):
+            try:return get(u)
+            except Exception:
+                if i==2:raise
+
+    """CoCoRaHS and co-op observers for the mornings in "observers" in snow.json, zeros included, so color does not spread where no snow fell. A trace counts as zero."""
+    out=[]
+    for net in('CT_COCORAHS','CT_COOP','NY_COCORAHS','MA_COCORAHS','RI_COCORAHS'):
+        if not CFG.get('observers'):break
+        P={f['properties']['sid']:(f['properties']['sname'],f['geometry']['coordinates']) for f in js(f'https://mesonet.agron.iastate.edu/geojson/network/{net}.geojson')['features']}
+        for day in CFG['observers']:
+            for x in js(f'https://mesonet.agron.iastate.edu/api/1/daily.json?network={net}&date={day}')['data']:
+                if x.get('snow') is None or x['station'] not in P:continue
+                n,(o,a)=P[x['station']];v=float(x['snow']);out.append(dict(t=datetime.fromisoformat(day+'T07:00').replace(tzinfo=E),lat=a,lon=o,v=v if v>=.1 else 0.,place=n,src=f"{'CoCoRaHS' if 'COCO' in net else 'NWS co-op'} observer, {n}"))
     return out
 def clean(R,start,now):
     """storm reports on or near the map, one per spot (the highest: a storm total never goes down), without typos and out of date numbers"""
@@ -91,8 +108,9 @@ def steer(T):
             for j in(-30,10,45):lo,la=geo(np.array(float(x+i)),np.array(float(y+j)));out.append((float(la),float(lo),r['v']))
     return out
 def draw(T,R,sub):
-    im=Image.open(A/'frame_snow.png').convert('RGB');g=LET['geom']
-    if T:L=shade(field(R),steer(T),SCALE);im.paste(L,(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r)
+    im=Image.open(A/('frame_snow_final.png' if CFG.get('final') else 'frame_snow.png')).convert('RGB');g=LET['geom']
+    Z=[dict(r,v=-.6) for r in R if r['v']<.1] if CFG.get('observers') else [] # with zeros in hand, color stops where no snow fell
+    if T:L=shade(field([r for r in R if r['v']>=.1 or not Z]+Z),steer(T)+[(r['lat'],r['lon'],r['v']) for r in (Z+[r for r in R if r['v']>=.1] if Z else [])],SCALE);im.paste(L,(82,194),L);r=Image.open(A/'roads.png').convert('RGBA');im.paste(r,(82,194),r)
     text(im,'sub',sub,1230,140,BLUE);d=ImageDraw.Draw(im)
     for n,r in T.items():
         x,y=TOWNS[n][2:];x,y=82+(x-g['sx'])*.94,194+(y-g['sy'])*.94;v=inches(r['v']);st='n62' if len(v)>4 else 'n74'
@@ -101,13 +119,13 @@ def draw(T,R,sub):
 def main():
     out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
     if not START<=NOW<=END:print('Outside the storm dates in snow.json. Nothing changed.');return
-    R,off=clean(reports(),START,NOW);T=pick(R)
+    R,off=clean(reports()+observers(),START,NOW);T=pick([r for r in R if r['v']>=.1]) # zeros color the map but never take a label spot
     for r,why in off:print('left off:',r['v'],clock(r['t']),r['src'],'-',why)
     if len(T)<3:
         old=HERE/'snow-status.json';old=json.loads(old.read_text()) if old.exists() else {}
         if old.get('start')==iso(START) and old.get('towns'):sys.exit(f'Only {len(T)} towns. Keeping the last picture.')
         T,sub={},f"{CFG['name']} • WAITING FOR REPORTS" # so the last storm's numbers never show under a new storm
-    else:sub=f"{CFG['name']} • REPORTS AS OF {clock(max(r['t'] for r in R))}"
+    else:sub=f"{CFG['name']} • REPORTS {'THROUGH' if CFG.get('final') else 'AS OF'} {clock(max(r['t'] for r in R))}"
     draw(T,R,sub).save(out/'snow-so-far.jpg',quality=88,subsampling=0)
     (out/'snow-status.json').write_text(json.dumps(dict(storm=CFG['name'],start=iso(START),end=iso(END),made=iso(NOW),towns=[dict(town=n,value=r['v'],time=iso(r['t']),source=r['src']) for n,r in T.items()],reports=len(R),left_off=[dict(value=r['v'],time=iso(r['t']),source=r['src'],why=y) for r,y in off]),indent=1))
     print(sub);print({n:r['v'] for n,r in T.items()})

@@ -1,0 +1,47 @@
+{
+ "storm": "DECEMBER 28-29",
+ "start": "2026-12-28T05:00+00:00",
+ "end": "2026-12-29T23:00+00:00",
+ "made": "2026-12-29T17:34+00:00",
+ "towns": [
+  {
+   "town": "Norfolk",
+   "value": 1.6,
+   "time": "2026-12-29T13:00+00:00",
+   "source": "COOP, 2 SW Norfolk CT, in an NWS Albany report"
+  },
+  {
+   "town": "Warren",
+   "value": 1.5,
+   "time": "2026-12-29T12:00+00:00",
+   "source": "CoCoRaHS observer, Warren 2.4 WNW"
+  },
+  {
+   "town": "Sherman",
+   "value": 0.5,
+   "time": "2026-12-29T12:00+00:00",
+   "source": "CoCoRaHS observer, Sherman 1.2 E"
+  }
+ ],
+ "reports": 181,
+ "left_off": [
+  {
+   "value": 0.5,
+   "time": "2026-12-28T12:00+00:00",
+   "source": "COCORAHS, 6 WNW Westerlo NY, in an NWS Albany report",
+   "why": "out of date, newer reports nearby are about 5.0"
+  },
+  {
+   "value": 1.5,
+   "time": "2026-12-28T15:45+00:00",
+   "source": "COOP, 2 SW North Blenheim NY, in an NWS Albany report",
+   "why": "out of date, newer reports nearby are about 6.0"
+  },
+  {
+   "value": 3.5,
+   "time": "2026-12-28T21:44+00:00",
+   "source": "Broadcast Media, 3 SW Hunter, in an NWS storm report",
+   "why": "out of date, newer reports nearby are about 6.0"
+  }
+ ]
+}
