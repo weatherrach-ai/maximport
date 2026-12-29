@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 from PIL import Image,ImageDraw
 HERE=Path(__file__).resolve().parent;A=HERE/'assets';E=ZoneInfo('America/New_York');U=timezone.utc
 CFG=json.loads((HERE/'damage.json').read_text());LET=json.loads((A/'letters.json').read_text())
+ALERT='_alert' if CFG.get('alert') else '' # red alert background and logo, off unless damage.json says so
 NAVY,BLUE,LIGHT,WHITE,RED=(2,46,103),(40,93,163),(89,200,255),(255,255,255),(215,27,50)
 START,END=(datetime.fromisoformat(CFG[k]).replace(tzinfo=E) for k in('start','end'));NOW=datetime.now(U)
 clock=lambda t:t.astimezone(E).strftime('%-I:%M %p')
@@ -108,7 +109,7 @@ def dots(im,P):
         for q,c in((23,NAVY),(20,WHITE),(15,RED)):d.ellipse(((a-q)*z,(b-q)*z,(a+q)*z,(b+q)*z),fill=c)
     o=o.resize((1920,1080),Image.LANCZOS);im.paste(o,(0,0),o)
 def draw(R):
-    im=Image.open(A/'base.png').convert('RGB');n=len(R);by={}
+    im=Image.open(A/f'base{ALERT}.png').convert('RGB');n=len(R);by={}
     for r in R:r['x'],r['y']=xy(r['lat'],r['lon']);by.setdefault(r['town'],[]).append(r)
     B=[]
     for t,L in (by.items() if n>8 else [(r['town'],[r]) for r in R]): # one row per report until it gets busy
@@ -192,7 +193,7 @@ def closeup(county,R):
     for r in R:
         for k,c in((26,NAVY),(22,WHITE),(17,RED)):d.ellipse(((r['zx']-k)*z,(r['zy']-k)*z,(r['zx']+k)*z,(r['zy']+k)*z),fill=c)
     o=o.resize((1920,1080),Image.LANCZOS);im.paste(o,(0,0),o);d=ImageDraw.Draw(im)
-    im.paste(Image.open(A/'head.png'),(82,33));d.rectangle((82,172,1825,219),fill=NAVY);t=county+(' COUNTY FLOODING' if all(r.get('flood') for r in R) else ' COUNTY DAMAGE');text(im,fit(t,1080,'h1','h2'),t,1235,86,NAVY,'m');text(im,'t1',f"{START:%A, %B} {START.day}".upper(),1235,141,BLUE,'m')
+    im.paste(Image.open(A/f'head{ALERT}.png'),(82,33));d.rectangle((82,172,1825,219),fill=NAVY);t=county+(' COUNTY FLOODING' if all(r.get('flood') for r in R) else ' COUNTY DAMAGE');text(im,fit(t,1080,'h1','h2'),t,1235,86,NAVY,'m');text(im,'t1',f"{START:%A, %B} {START.day}".upper(),1235,141,BLUE,'m')
     src=(['NATIONAL WEATHER SERVICE'] if any(not r.get('by_hand') for r in R) else [])+sorted({r['label'] for r in R if r.get('by_hand')});text(im,'t2','SOURCE: '+' & '.join(src),112,196,WHITE);text(im,'t2',f"{n} REPORT{'' if n==1 else 'S'} • AS OF {clock(NOW)}",1796,196,LIGHT,'r')
     H=('h2','h3','h4') if big else ('h3','h4','t2');hs=max((fit(r['headline'],W-52,*H) for r,*_ in P),key=H.index) # same size in every box
     for r,x,y,_ in P:

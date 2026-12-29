@@ -2,6 +2,8 @@
  "_note": "One day at a time. start and end are Eastern. After end, the picture stops changing. hide: text found in a report's town or remark that keeps it off the map.",
  "start": "2026-12-28T00:00",
  "end": "2026-12-28T23:30",
+ "alert": false,
+ "_alert": "false = blue background and regular logo. true = red Weather Impact Alert look.",
  "hide": [],
  "_add": "Reports that are not from the National Weather Service. label is who said it. Each one is listed first and stays up until it is taken out of this list.",
  "add": [
