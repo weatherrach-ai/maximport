@@ -143,6 +143,9 @@ def storm_gusts(storm):
         if not START<=w<=NOW+timedelta(minutes=10) or not 20<=float(g)<=130:continue
         o,a=f['geometry']['coordinates'][:2];out.append((re.sub(r'^\d+(?:\.\d+)? [NSEW]+ ','',p['city']).strip(),a,o,round(float(g)),w,f"{p['source']}, {p['city']}, in an NWS storm report"))
     return out
+def added_gusts():
+    """gusts Rachel added by hand (gust_added in storm.json), only for the storm that starts on that date"""
+    return [(x['town'],x['lat'],x['lon'],x['mph'],None,x['source']) for x in CFG.get('gust_added',[]) if x['storm']==f'{START:%Y-%m-%d}']
 def local_gusts():
     """[(town, lat, lon, mph, time, source)], the best station for each town in storm.json that has recent data"""
     from concurrent.futures import ThreadPoolExecutor
@@ -279,7 +282,7 @@ def main():
     if len(fresh)<7:sys.exit(f'Only {len(fresh)} airports have reported in the last 2 hours. Keeping the last pictures.')
     good={s:r for s,r in fresh.items() if not r['nogauge']};rad=radar();fix=corrected(rad,[(r['lat'],r['lon'],r['rain']) for r in good.values()])
     rain,gust,src={},{},[]
-    def add(kind,n,a,o,v,w,s):(rain if kind=='rain' else gust)[n]=(a,o,v);src.append(dict(map=kind,town=n,value=v,time=iso(w),source=s))
+    def add(kind,n,a,o,v,w,s):(rain if kind=='rain' else gust)[n]=(a,o,v);src.append(dict(map=kind,town=n,value=v,time=iso(w) if w else None,source=s))
     for s,n in CFG['airports'].items():
         if not n:continue
         if s in good:r=good[s];add('rain',n,r['lat'],r['lon'],r['rain'],r['last'],f'{s} airport gauge')
@@ -343,14 +346,14 @@ def main():
     # more gusts, as long as the labels have room: storm reports first, then local stations from the highest down
     pos=CFG['positions']['gust'];mid=float(np.median([v[2] for v in gust.values()])) if gust else 0
     AIR[:]=[(n,a,o,v) for n,(a,o,v) in gust.items()]
-    for kind,f in(('storm',lambda:storm_gusts(storm)),('PNS',lambda:pns('gust')),('local',local_gusts)):
+    for kind,f in(('added',added_gusts),('storm',lambda:storm_gusts(storm)),('PNS',lambda:pns('gust')),('local',local_gusts)):
         try:L=sorted(f(),key=lambda x:-x[3])
         except Exception as e:print('extra gusts',kind,repr(e)[:150]);continue
         for n,a,o,v,w,s in L:
             m=next((k for k in gust if k.upper()==n.upper()),None)
             if m:
                 if v>gust[m][2] and kind!='local':
-                    gust[m]=(*gust[m][:2],v);[x.update(value=v,time=iso(w),source=s) for x in src if x['map']=='gust' and x['town']==m]
+                    gust[m]=(*gust[m][:2],v);[x.update(value=v,time=iso(w) if w else None,source=s) for x in src if x['map']=='gust' and x['town']==m]
                 continue
             if kind=='local' and v<mid*.75 and n not in CFG.get('gust_keep',[]):hidden.append((n,f'gust {v} looks sheltered next to the airports ({s})',0));continue
             if any(c.upper() not in LET['chars'] for c in n):hidden.append((n,'name cannot be drawn',0));continue
