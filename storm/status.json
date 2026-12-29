@@ -1,14 +1,14 @@
 {
  "storm": "MONDAY STORM",
- "asof": "2026-12-29T01:35+00:00",
- "made": "2026-12-29T01:50+00:00",
+ "asof": "2026-12-29T01:56+00:00",
+ "made": "2026-12-29T02:05+00:00",
  "end": "2026-12-29T09:00+00:00",
  "towns": [
   {
    "map": "rain",
    "town": "Windsor Locks",
-   "value": 0.95,
-   "time": "2026-12-29T01:26+00:00",
+   "value": 0.96,
+   "time": "2026-12-29T01:51+00:00",
    "source": "BDL airport gauge"
   },
   {
@@ -21,8 +21,8 @@
   {
    "map": "rain",
    "town": "Hartford",
-   "value": 0.88,
-   "time": "2026-12-29T00:53+00:00",
+   "value": 0.89,
+   "time": "2026-12-29T01:53+00:00",
    "source": "HFD airport gauge"
   },
   {
@@ -42,9 +42,9 @@
   {
    "map": "rain",
    "town": "Meriden",
-   "value": 1.37,
-   "time": "2026-12-29T00:53+00:00",
-   "source": "MMK airport gauge"
+   "value": 1.41,
+   "time": "2026-12-29T01:10+00:00",
+   "source": "DAVIS, 1 NE Meriden Airport, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -64,7 +64,7 @@
    "map": "rain",
    "town": "Oxford",
    "value": 1.39,
-   "time": "2026-12-29T00:56+00:00",
+   "time": "2026-12-29T01:56+00:00",
    "source": "OXC airport gauge"
   },
   {
@@ -77,9 +77,9 @@
   {
    "map": "rain",
    "town": "New Haven",
-   "value": 1.16,
-   "time": "2026-12-29T00:53+00:00",
-   "source": "HVN airport gauge"
+   "value": 1.22,
+   "time": "2026-12-29T01:00+00:00",
+   "source": "EARTH-NETWORKS, 1 E New Haven, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -91,9 +91,9 @@
   {
    "map": "rain",
    "town": "Bridgeport",
-   "value": 1.25,
-   "time": "2026-12-29T00:52+00:00",
-   "source": "BDR airport gauge"
+   "value": 1.42,
+   "time": "2026-12-29T00:59+00:00",
+   "source": "EARTH-NETWORKS, 3 W Bridgeport, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -113,36 +113,43 @@
    "map": "rain",
    "town": "Thomaston",
    "value": 1.11,
-   "time": "2026-12-29T00:30+00:00",
+   "time": "2026-12-29T01:30+00:00",
    "source": "TMSC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Thompson",
-   "value": 2.13,
-   "time": "2026-12-29T00:30+00:00",
+   "value": 2.14,
+   "time": "2026-12-29T01:30+00:00",
    "source": "WTHC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Norwich",
    "value": 1.8,
-   "time": "2026-12-29T00:45+00:00",
+   "time": "2026-12-29T01:45+00:00",
    "source": "YTCC3 river-network gauge (NOAA HADS)"
   },
   {
    "map": "rain",
    "town": "Ridgefield",
-   "value": 1.06,
-   "time": "2026-12-28T18:10+00:00",
+   "value": 1.6,
+   "time": "2026-12-29T00:55+00:00",
    "source": "EARTH-NETWORKS observer, 1 S Ridgefield, in an NWS report"
   },
   {
    "map": "rain",
    "town": "Monroe",
-   "value": 1.56,
-   "time": "2026-12-28T18:10+00:00",
+   "value": 1.98,
+   "time": "2026-12-29T00:55+00:00",
    "source": "EARTH-NETWORKS, 4 W Monroe, in an NWS New York report"
+  },
+  {
+   "map": "rain",
+   "town": "Danbury",
+   "value": 1.62,
+   "time": "2026-12-29T01:10+00:00",
+   "source": "DAVIS, 3 SW Danbury Airport, in an NWS New York report"
   },
   {
    "map": "rain",
@@ -160,10 +167,17 @@
   },
   {
    "map": "rain",
-   "town": "Danbury",
-   "value": 1.2,
-   "time": "2026-12-28T18:14+00:00",
-   "source": "EARTH-NETWORKS, 2 NE Danbury, in an NWS New York report"
+   "town": "Chester",
+   "value": 1.41,
+   "time": "2026-12-28T21:55+00:00",
+   "source": "ASOS/AWOS, 3 SW Chester, in an NWS New York report"
+  },
+  {
+   "map": "rain",
+   "town": "Stamford",
+   "value": 1.32,
+   "time": "2026-12-29T01:00+00:00",
+   "source": "HADS, 2 NE Stamford, in an NWS New York report"
   },
   {
    "map": "gust",
@@ -217,10 +231,6 @@
  ],
  "left_off": [
   {
-   "town": "Greenwich",
-   "why": "gauge not reporting"
-  },
-  {
    "town": "Norfolk",
    "why": "Falls Village has a live gauge in the same spot on the map"
   },
@@ -245,16 +255,24 @@
    "why": "rain 1.29: made room for the higher number in New London, 1.46"
   },
   {
+   "town": "Wolcott",
+   "why": "rain 1.45: no room on the map (DAVIS, 1 NE Wolcott, in an NWS New York report)"
+  },
+  {
+   "town": "North Branford",
+   "why": "rain 1.4: no room on the map (DAVIS, 4 NE North Branford, in an NWS New York report)"
+  },
+  {
+   "town": "Greenwich",
+   "why": "rain 1.08: made room for the higher number in Stamford, 1.32"
+  },
+  {
    "town": "Burlington",
    "why": "rain 1.28: no room on the map (704, 2 NE Burlington, in an NWS Boston report)"
   },
   {
    "town": "Plainville",
    "why": "rain 1.23: no room on the map (299, 2 N Plainville, in an NWS Boston report)"
-  },
-  {
-   "town": "Orange",
-   "why": "rain 1.21: no room on the map (CWOP, 1 W Orange, in an NWS New York report)"
   },
   {
    "town": "Farmington",
@@ -267,10 +285,6 @@
   {
    "town": "Newington",
    "why": "rain 1.02: no room on the map (86, 1 SW Newington, in an NWS Boston report)"
-  },
-  {
-   "town": "East Hampton",
-   "why": "rain 0.92: no room on the map (DAVIS, 3 SW East Hampton, in an NWS New York report)"
   },
   {
    "town": "Litchfield",
