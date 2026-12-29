@@ -1,7 +1,7 @@
 # United Illuminating numbers. Copy them from https://www.uinet.com/outages/reportviewoutage/viewoutagelist
 # Change the time AND the 'Current Num Out' for each town, then press Commit changes.
 # Numbers more than 80 minutes old are ignored, and the graphic says EVERSOURCE ONLY.
-TIME: 12/29/2026 4:55 AM
+TIME: 12/29/2026 5:57 AM
 ANSONIA 0
 BRIDGEPORT 0
 DERBY 0
