@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).parent
 A = HERE / 'assets'
 ET = ZoneInfo('America/New_York')
-UI_MAX_AGE = dt.timedelta(minutes=60)   # older UI numbers are not used
+UI_MAX_AGE = dt.timedelta(minutes=80)   # older UI numbers are not used (80 so hourly updates never leave a gap)
 EV_MAX_AGE = dt.timedelta(hours=2)      # older Eversource data: keep the last picture
 BASE = 'https://outagemap.eversource.com/resources/data/external/interval_generation_data/'
 UI_TOWNS = ['ANSONIA','BRIDGEPORT','DERBY','EAST HAVEN','EASTON','FAIRFIELD','HAMDEN','MILFORD','NEW HAVEN',
@@ -72,7 +72,7 @@ def ui_numbers(now, text=None):
     if when is None or len(towns) != len(UI_TOWNS):
         return None, 'the time line or a town is missing'
     if not dt.timedelta(minutes=-5) <= now - when <= UI_MAX_AGE:
-        return None, f'the UI time ({when:%m/%d %I:%M %p}) is not within the last hour'
+        return None, f'the UI time ({when:%m/%d %I:%M %p}) is more than 80 minutes old'
     return towns, when
 
 
