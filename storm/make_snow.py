@@ -108,13 +108,15 @@ def inside(o,a,rings):
     return c
 def pick_highest(R):
     """the highest report in each town, by the town's real borders, biggest totals placed first. New towns get their label at the report itself"""
+    FIX={k.upper():v for k,v in CFG.get('set',{}).items()}
     G=json.loads((HERE.parent/'damage/assets/town_lines.json').read_text());K={n.upper():n for n in TOWNS};B={};T={};boxes=[]
     M=np.array([[a,o,1] for a,o,_,_ in TOWNS.values()]);fx,fy=(np.linalg.lstsq(M,np.array([v[i] for v in TOWNS.values()]),rcond=None)[0] for i in(2,3))
     g=LET['geom'];shields=[((x-82)/.94+g['sx']-40,(y-194)/.94+g['sy']-38,(x-82)/.94+g['sx']+40,(y-194)/.94+g['sy']+38) for x,y in((877,475),(1053,705),(1208,513),(303,765),(1138,250))]
     for r in R:
         n=next((n for n,g in G.items() if inside(r['lon'],r['lat'],g)),None)
+        if n and n in FIX:r['v']=min(r['v'],FIX[n]);r['src']+=', set by Rachel' # changes the color too
         if n and (n not in B or r['v']>B[n]['v']):B[n]=r
-    for n,r in sorted(B.items(),key=lambda q:-q[1]['v']):
+    for n,r in sorted(B.items(),key=lambda q:(q[0] not in FIX,-q[1]['v'])):
         k=K.get(n,n.title())
         if k not in TOWNS:p=np.array([r['lat'],r['lon'],1]);TOWNS[k]=(r['lat'],r['lon'],int(p@fx),int(p@fy))
         X,Y=TOWNS[k][2:];w=max(width('tag',n)+22,150)/.94/2;hit=lambda b,L:any(b[0]<c[2] and c[0]<b[2] and b[1]<c[3] and c[1]<b[3] for c in L)
@@ -131,7 +133,7 @@ def steer(T):
     for n,r in T.items():
         x,y=TOWNS[n][2:]
         for i in(-60,0,60):
-            for j in(-30,10,45):lo,la=geo(np.array(float(x+i)),np.array(float(y+j)));out.append((float(la),float(lo),r['v']))
+            for j in(-30,10,45):lo,la=geo(np.array(float(x+i)),np.array(float(y+j)));out.append((float(la),float(lo),r['v']+(.25 if r['v'] in SCALE['t'] else 0))) # an even 2 sits on the edge of the 2 inch color, so lean into it
     return out
 def draw(T,R,sub):
     im=Image.open(A/('frame_snow_final.png' if CFG.get('final') else 'frame_snow.png')).convert('RGB');g=LET['geom']

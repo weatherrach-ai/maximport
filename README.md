@@ -50,6 +50,7 @@ Measured reports only, no forecasts. Between storms the picture does not change.
 - A town gets a number only from a report within 4 miles of its center. Reports named for the town itself and official NWS readings come first, then a neighbor's (West Hartford for Hartford). When labels would touch, the first town in the `TOWNS` list in `storm/make_snow.py` wins.
 - It says WAITING FOR REPORTS until 3 towns have one.
 - `"labels": "highest"` in `storm/snow.json` names the town each report is really in and places the biggest totals first. Remove it for the usual list of big towns.
+- To use your own number for a town, put it in `"set"` in `storm/snow.json`, like `{"Seymour": 2.0}`. It can only lower a report. Clear it for a new storm.
 - Totals covering more than 24 hours are left off when they could include snow from before the start time.
 - Reports far above their neighbors, or well behind newer ones nearby, are left off. `storm/snow-status.json` lists every number with its source and time, and what was left off.
 - AS OF is the time of the newest report. Others can be older.

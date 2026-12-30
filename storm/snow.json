@@ -10,5 +10,9 @@
  ],
  "_observers": "Mornings to read from CoCoRaHS and co-op observers, zeros included. Use only once a storm is over; [] while it is snowing.",
  "labels": "highest",
- "_labels": "highest = name the town each report is really in and place the biggest totals first. Remove for the usual big-towns-first list."
+ "_labels": "highest = name the town each report is really in and place the biggest totals first. Remove for the usual big-towns-first list.",
+ "set": {
+  "Seymour": 2.0
+ },
+ "_set": "Rachel's own number for a town, used in place of the report. {} for a new storm."
 }

@@ -2,13 +2,13 @@
  "storm": "DECEMBER 30",
  "start": "2026-12-30T01:00+00:00",
  "end": "2026-12-31T13:00+00:00",
- "made": "2026-12-30T14:01+00:00",
+ "made": "2026-12-30T15:29+00:00",
  "towns": [
   {
    "town": "Seymour",
-   "value": 2.5,
+   "value": 2.0,
    "time": "2026-12-30T11:35+00:00",
-   "source": "Trained Spotter, New Haven County CT, in an NWS New York report"
+   "source": "Trained Spotter, New Haven County CT, in an NWS New York report, set by Rachel"
   },
   {
    "town": "New Milford",
@@ -101,7 +101,7 @@
    "source": "CoCoRaHS observer, Suffield Depot 3.3 NNE"
   }
  ],
- "reports": 231,
+ "reports": 272,
  "left_off": [
   {
    "value": 0.0,
@@ -136,6 +136,12 @@
   {
    "value": 0.0,
    "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Millerton 3.0 N",
+   "why": "zero, but nearby reports are about 0.7"
+  },
+  {
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
    "source": "CoCoRaHS observer, East Rockaway 0.4 W",
    "why": "zero, but nearby reports are about 1.1"
   },
@@ -149,6 +155,12 @@
    "value": 0.0,
    "time": "2026-12-30T12:00+00:00",
    "source": "CoCoRaHS observer, Ridge 1.5 SE",
+   "why": "zero, but nearby reports are about 0.4"
+  },
+  {
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Charlestown 2.3 ENE",
    "why": "zero, but nearby reports are about 0.4"
   },
   {
