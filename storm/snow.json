@@ -1,12 +1,14 @@
 {
  "_note": "One snowstorm at a time. start and end are Eastern. Set start just before the first flakes. After end, the picture stops changing.",
- "name": "DECEMBER 28-29",
- "start": "2026-12-28T00:00",
- "end": "2026-12-29T12:00",
- "final": true,
+ "name": "DECEMBER 30",
+ "start": "2026-12-29T20:00",
+ "end": "2026-12-31T08:00",
+ "final": false,
  "_final": "true = the finished title NOR’EASTER SNOW TOTALS (drawn into assets/frame_snow_final.png). Set to false for the next storm: SNOW SO FAR.",
  "observers": [
-  "2026-12-29"
+  "2026-12-30"
  ],
- "_observers": "Mornings to read from CoCoRaHS and co-op observers, zeros included. Use only once a storm is over; [] while it is snowing."
+ "_observers": "Mornings to read from CoCoRaHS and co-op observers, zeros included. Use only once a storm is over; [] while it is snowing.",
+ "labels": "highest",
+ "_labels": "highest = name the town each report is really in and place the biggest totals first. Remove for the usual big-towns-first list."
 }

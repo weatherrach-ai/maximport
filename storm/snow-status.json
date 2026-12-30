@@ -1,47 +1,173 @@
 {
- "storm": "DECEMBER 28-29",
- "start": "2026-12-28T05:00+00:00",
- "end": "2026-12-29T23:00+00:00",
- "made": "2026-12-29T17:34+00:00",
+ "storm": "DECEMBER 30",
+ "start": "2026-12-30T01:00+00:00",
+ "end": "2026-12-31T13:00+00:00",
+ "made": "2026-12-30T14:01+00:00",
  "towns": [
   {
-   "town": "Norfolk",
-   "value": 1.6,
-   "time": "2026-12-29T13:00+00:00",
-   "source": "COOP, 2 SW Norfolk CT, in an NWS Albany report"
+   "town": "Seymour",
+   "value": 2.5,
+   "time": "2026-12-30T11:35+00:00",
+   "source": "Trained Spotter, New Haven County CT, in an NWS New York report"
   },
   {
-   "town": "Warren",
+   "town": "New Milford",
+   "value": 2.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, New Milford 5.3 SSW"
+  },
+  {
+   "town": "Redding",
+   "value": 2.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Bethel 4.5 SSE"
+  },
+  {
+   "town": "Fairfield",
    "value": 1.5,
-   "time": "2026-12-29T12:00+00:00",
-   "source": "CoCoRaHS observer, Warren 2.4 WNW"
+   "time": "2026-12-30T11:22+00:00",
+   "source": "Public, Fairfield County CT, in an NWS New York report"
   },
   {
-   "town": "Sherman",
+   "town": "Norfolk",
+   "value": 1.4,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "NWS co-op observer, REFERENCE CLIMATE STATION"
+  },
+  {
+   "town": "Chester",
+   "value": 1.3,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Chester Center 2.7 WNW"
+  },
+  {
+   "town": "New Hartford",
+   "value": 1.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "NWS co-op observer, New Harford 1E - Nepaug River"
+  },
+  {
+   "town": "Stamford",
+   "value": 0.9,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Stamford 1.0 S"
+  },
+  {
+   "town": "Manchester",
+   "value": 0.8,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Manchester 2.2 NE"
+  },
+  {
+   "town": "Waterbury",
+   "value": 0.8,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Waterbury 1.3 WNW"
+  },
+  {
+   "town": "Groton",
+   "value": 0.8,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Mystic 1.6 W"
+  },
+  {
+   "town": "Montville",
+   "value": 0.6,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Uncasville 2.4 NNW"
+  },
+  {
+   "town": "Branford",
    "value": 0.5,
-   "time": "2026-12-29T12:00+00:00",
-   "source": "CoCoRaHS observer, Sherman 1.2 E"
+   "time": "2026-12-30T12:51+00:00",
+   "source": "Public, New Haven County CT, in an NWS New York report"
+  },
+  {
+   "town": "Granby",
+   "value": 0.3,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Salmon Brook 4.9 WSW"
+  },
+  {
+   "town": "Killingly",
+   "value": 0.2,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Danielson 3.2 ESE"
+  },
+  {
+   "town": "Suffield",
+   "value": 0.1,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Suffield Depot 3.3 NNE"
   }
  ],
- "reports": 181,
+ "reports": 231,
  "left_off": [
   {
-   "value": 0.5,
-   "time": "2026-12-28T12:00+00:00",
-   "source": "COCORAHS, 6 WNW Westerlo NY, in an NWS Albany report",
-   "why": "out of date, newer reports nearby are about 5.0"
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, New Hartford Center 1.7 SSW",
+   "why": "zero, but nearby reports are about 0.4"
   },
   {
-   "value": 1.5,
-   "time": "2026-12-28T15:45+00:00",
-   "source": "COOP, 2 SW North Blenheim NY, in an NWS Albany report",
-   "why": "out of date, newer reports nearby are about 6.0"
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Middlefield 1.4 W",
+   "why": "zero, but nearby reports are about 0.5"
   },
   {
-   "value": 3.5,
-   "time": "2026-12-28T21:44+00:00",
-   "source": "Broadcast Media, 3 SW Hunter, in an NWS storm report",
-   "why": "out of date, newer reports nearby are about 6.0"
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Oxford 2.1 SW",
+   "why": "zero, but nearby reports are about 1.5"
+  },
+  {
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Niantic 1.1 SW",
+   "why": "zero, but nearby reports are about 0.5"
+  },
+  {
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "NWS co-op observer, NORWICH",
+   "why": "zero, but nearby reports are about 0.6"
+  },
+  {
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, East Rockaway 0.4 W",
+   "why": "zero, but nearby reports are about 1.1"
+  },
+  {
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, New York 4.0 NW",
+   "why": "zero, but nearby reports are about 0.4"
+  },
+  {
+   "value": 0.0,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "CoCoRaHS observer, Ridge 1.5 SE",
+   "why": "zero, but nearby reports are about 0.4"
+  },
+  {
+   "value": 0.001,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "Official NWS Obs, New York (Manhattan) County NY, in an NWS New York report",
+   "why": "zero, but nearby reports are about 0.3"
+  },
+  {
+   "value": 0.001,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "Official NWS Obs, Queens County NY, in an NWS New York report",
+   "why": "zero, but nearby reports are about 0.6"
+  },
+  {
+   "value": 0.001,
+   "time": "2026-12-30T12:00+00:00",
+   "source": "Official NWS Obs, Queens County NY, in an NWS New York report",
+   "why": "zero, but nearby reports are about 0.6"
   }
  ]
 }

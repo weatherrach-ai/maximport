@@ -49,6 +49,8 @@ Measured reports only, no forecasts. Between storms the picture does not change.
 - Reports come from NWS Boston, New York and Albany (spotters, CoCoRaHS, co-op, airports) and NWS storm reports. Snow has no automatic gauges, so the map changes only when people send new measurements. Expect few numbers early on and most of them in the morning.
 - A town gets a number only from a report within 4 miles of its center. Reports named for the town itself and official NWS readings come first, then a neighbor's (West Hartford for Hartford). When labels would touch, the first town in the `TOWNS` list in `storm/make_snow.py` wins.
 - It says WAITING FOR REPORTS until 3 towns have one.
+- `"labels": "highest"` in `storm/snow.json` names the town each report is really in and places the biggest totals first. Remove it for the usual list of big towns.
+- Totals covering more than 24 hours are left off when they could include snow from before the start time.
 - Reports far above their neighbors, or well behind newer ones nearby, are left off. `storm/snow-status.json` lists every number with its source and time, and what was left off.
 - AS OF is the time of the newest report. Others can be older.
 - Colors are the same as the snowfall map in Rachel's Connecticut Model Center (picked Dec 25, 2026), so a color means the same amount on both.

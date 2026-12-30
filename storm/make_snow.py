@@ -31,6 +31,7 @@ def lines(t,office):
     for l in t.split('\n'):
         q=[z.strip() for z in l.lstrip(':').split(',')];i=next((i for i,z in enumerate(q) if re.fullmatch(r'SNOW(_\d+)?',z)),None)
         if i is None or i<3 or len(q)<i+4 or not q[i+2].lower().startswith('in'):continue
+        if re.fullmatch(r'SNOW_\d+',z:=q[i]) and int(z[5:])>24 and START>NOW-timedelta(hours=int(z[5:])):continue # a 48 hour total can hold snow from before this storm
         try:out.append(dict(t=datetime.strptime(q[0]+' '+q[1],'%m/%d/%Y %I%M %p').replace(tzinfo=E),lat=float(q[i-2]),lon=float(q[i-1]),v=float(q[i+1]),place=q[4],src=f'{q[i+3]}, {q[4] or q[3]+" County"} {q[2]}, in an NWS {office} report'))
         except ValueError:continue # trace amounts and broken lines
     return out
@@ -78,6 +79,7 @@ def clean(R,start,now):
         new=[q['v'] for q in N[:12] if q['t']-r['t']>timedelta(hours=3)];new=sorted(new)[len(new)//2] if len(new)>=2 else None
         if m is not None and r['v']>m*2.5+3:off.append((r,f'far above nearby reports, about {m}'))
         elif new is not None and r['v']<new*.7-.3:off.append((r,f'out of date, newer reports nearby are about {new}'))
+        elif r['v']<.1 and len(Q:=sorted(q['v'] for q in N[:5]))>=3 and Q[len(Q)//2]>=.3:off.append((r,f'zero, but nearby reports are about {Q[len(Q)//2]}'))
         else:keep.append(r)
     return keep,off
 def field(R):
@@ -97,6 +99,30 @@ def pick(R):
         w=max(width('tag',n.upper())+22,150)/.94/2;b=(x-w-4,y-51,x+w+4,y+62)
         if any(b[0]<c[2] and c[0]<b[2] and b[1]<c[3] and c[1]<b[3] for c in boxes):continue
         boxes.append(b);T[n]=max(C,key=lambda r:(r['v'],r['t']))
+    return T
+def inside(o,a,rings):
+    c=False
+    for g in rings:
+        for (x1,y1),(x2,y2) in zip(g,g[1:]+g[:1]):
+            if (y1>a)!=(y2>a) and o<(x2-x1)*(a-y1)/(y2-y1)+x1:c=not c
+    return c
+def pick_highest(R):
+    """the highest report in each town, by the town's real borders, biggest totals placed first. New towns get their label at the report itself"""
+    G=json.loads((HERE.parent/'damage/assets/town_lines.json').read_text());K={n.upper():n for n in TOWNS};B={};T={};boxes=[]
+    M=np.array([[a,o,1] for a,o,_,_ in TOWNS.values()]);fx,fy=(np.linalg.lstsq(M,np.array([v[i] for v in TOWNS.values()]),rcond=None)[0] for i in(2,3))
+    g=LET['geom'];shields=[((x-82)/.94+g['sx']-40,(y-194)/.94+g['sy']-38,(x-82)/.94+g['sx']+40,(y-194)/.94+g['sy']+38) for x,y in((877,475),(1053,705),(1208,513),(303,765),(1138,250))]
+    for r in R:
+        n=next((n for n,g in G.items() if inside(r['lon'],r['lat'],g)),None)
+        if n and (n not in B or r['v']>B[n]['v']):B[n]=r
+    for n,r in sorted(B.items(),key=lambda q:-q[1]['v']):
+        k=K.get(n,n.title())
+        if k not in TOWNS:p=np.array([r['lat'],r['lon'],1]);TOWNS[k]=(r['lat'],r['lon'],int(p@fx),int(p@fy))
+        X,Y=TOWNS[k][2:];w=max(width('tag',n)+22,150)/.94/2;hit=lambda b,L:any(b[0]<c[2] and c[0]<b[2] and b[1]<c[3] and c[1]<b[3] for c in L)
+        spots=sorted(((dx,dy) for dx in range(-36,37,6) for dy in range(-36,37,6)),key=lambda d:d[0]**2+d[1]**2) # a label may move a little to fit, and never covers a highway shield
+        m=next((d for d in spots if not hit((X+d[0]-w-4,Y+d[1]-51,X+d[0]+w+4,Y+d[1]+62),boxes+shields)),None)
+        if not m:print('no room:',k,r['v']);continue
+        x,y=X+m[0],Y+m[1];b=(x-w-4,y-51,x+w+4,y+62);TOWNS[k]=(*TOWNS[k][:2],x,y)
+        boxes.append(b);T[k]=r
     return T
 def inches(v):return f'{v:.1f}'.removesuffix('.0')+'"'
 def steer(T):
@@ -119,7 +145,7 @@ def draw(T,R,sub):
 def main():
     out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
     if not START<=NOW<=END:print('Outside the storm dates in snow.json. Nothing changed.');return
-    R,off=clean(reports()+observers(),START,NOW);T=pick([r for r in R if r['v']>=.1]) # zeros color the map but never take a label spot
+    R,off=clean(reports()+observers(),START,NOW);T=(pick_highest if CFG.get('labels')=='highest' else pick)([r for r in R if r['v']>=.1]) # zeros color the map but never take a label spot
     for r,why in off:print('left off:',r['v'],clock(r['t']),r['src'],'-',why)
     if len(T)<3:
         old=HERE/'snow-status.json';old=json.loads(old.read_text()) if old.exists() else {}
